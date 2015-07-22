@@ -3,10 +3,10 @@ Windows
 
 $User is your user's home directory, e.g. C:\Users\user
 
-Preferences:
+Preferences:  
     $User/AppData/Local/cura/cura.cfg
 
-Settings:
+Settings:  
     $User/AppData/Local/cura/settings/
 
 
@@ -15,10 +15,10 @@ Mac OSX
 
 $User is your user's home directory, e.g. /Users/user
 
-Preferences:
+Preferences:  
     $User/.cura/cura.cfg
 
-Settings:
+Settings:  
     $User/.cura/settings/
 
 Linux
@@ -26,8 +26,8 @@ Linux
 
 $User is your user's home directory, e.g. /home/user
 
-Preferences:
+Preferences:  
     $User/.config/cura/cura.cfg
 
-Settings:
+Settings:  
     $User/.local/share/cura/settings/
