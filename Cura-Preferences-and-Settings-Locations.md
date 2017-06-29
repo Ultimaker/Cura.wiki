@@ -4,10 +4,10 @@ Windows
 $User is your user's home directory, e.g. C:\Users\user
 
 Preferences:  
-    $User/AppData/Local/cura/cura.cfg
+    $User/AppData/Roaming/cura/2.6/cura.cfg
 
 Settings:  
-    $User/AppData/Local/cura/settings/
+    $User/AppData/Roaming/cura/2.6/
 
 
 Mac OSX
