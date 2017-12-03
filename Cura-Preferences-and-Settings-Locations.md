@@ -1,33 +1,36 @@
 Windows
 -------
 
-$User is your user's home directory, e.g. C:\Users\user
+$User is your user's home directory, e.g. C:\Users\user.
+$CURA_VERSION is the current version of Cura that's installed. We also keep older config versions.
 
 Preferences:  
-    $User/AppData/Roaming/cura/2.6/cura.cfg
+    $User/AppData/Roaming/cura/$CURA_VERSION/cura.cfg
 
 Settings:  
-    $User/AppData/Roaming/cura/2.6/
+    $User/AppData/Roaming/cura/$CURA_VERSION/
 
 
 Mac OSX
 -------
 
-$User is your user's home directory, e.g. /Users/user
+$User is your user's home directory, e.g. /Users/user.
+$CURA_VERSION is the current version of Cura that's installed. We also keep older config versions.
 
 Preferences:  
-    $User/.cura/cura.cfg
+    $User/Library/Application Support/Cura/$CURA_VERSION/cura.cfg
 
 Settings:  
-    $User/.cura/settings/
+    $User/Library/Application Support/Cura/$CURA_VERSION/
 
 Linux
 ----
 
-$User is your user's home directory, e.g. /home/user
+$User is your user's home directory, e.g. /home/user.
+$CURA_VERSION is the current version of Cura that's installed. We also keep older config versions.
 
 Preferences:  
-    $User/.config/cura/cura.cfg
+    $User/.config/cura/$CURA_VERSION/cura.cfg
 
 Settings:  
-    $User/.local/share/cura/settings/
+    $User/.local/share/cura/$CURA_VERSION/settings/
