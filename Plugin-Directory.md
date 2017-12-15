@@ -1,3 +1,33 @@
+## Plugin browser
+Since Cura 2.7 there is a 'plugin browser' in Cura itself. You can find it in the menu when you have opened Cura. If you want your plugin to be added to the plugin browser, please contact us and we can put it on our server.
+
+## How to create a plugin?
+We made some example plugins to help people get started with creating their own plugins:
+
+* [Filereader Plugin](https://github.com/Ultimaker/UraniumExampleFileReaderPlugin)
+* [Tool Plugin](https://github.com/Ultimaker/UraniumExampleToolPlugin)
+* [OutputDevice Plugin](https://github.com/Ultimaker/UraniumExampleOutputDevicePlugin)
+* [Extension Plugin](https://github.com/Ultimaker/UraniumExampleExtensionPlugin)
+
+These contain documentation inside the plug-in repository itself. Apart from that you can also look into the GitHub repository of Cura: [Defaut Cura Plugins](https://github.com/Ultimaker/Cura/tree/master/plugins) here are a lot of examples.
+
+## When to send us your plugin for review
+We created a first checklist on what we check plugins for:
+ * When installing/installed Cura should never crash (also when there is no network or target application)
+ * It should be compatible with all operating systems Cura supports. You can 'disable' the plugin but no crashes.
+ * The plugin shouldn't update itself 'outside of' our plugin store. We do want to check what gets distributed with Cura.
+ * Check for virus/trojans.
+ * A plugin should not send user data.
+ * Plugins only touch their own preferences.
+ * It should have a license file.
+ * When a major update is done, there should be a changelog.
+ * What versions of Cura are compatible with the plugin.
+ * There should be a support e-mail address and website.
+ * Max of 50 MB.
+ * The owner of the plugin should be allowed to use all the software that is in the plugin.
+
+
+
 ## Output Devices
   * [OctoPrint Plugin](https://github.com/fieldofview/OctoPrintPlugin): Send printjobs directly to OctoPrint and monitor their progress in Cura.
   * [OctoprintUpload](https://github.com/ad1217/OctoprintUpload): uploads output gcode to an OctoPrint server.
