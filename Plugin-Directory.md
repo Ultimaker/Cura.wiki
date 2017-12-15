@@ -9,7 +9,7 @@ We made some example plugins to help people get started with creating their own 
 * [OutputDevice Plugin](https://github.com/Ultimaker/UraniumExampleOutputDevicePlugin)
 * [Extension Plugin](https://github.com/Ultimaker/UraniumExampleExtensionPlugin)
 
-These contain documentation inside the plug-in repository itself. Apart from that you can also look into the GitHub repository of Cura: [Delfaut Cura Plugins](https://github.com/Ultimaker/Cura/tree/master/plugins) here are a lot of examples.
+These contain documentation inside the plug-in repository itself. Apart from that you can also look into the GitHub repository of Cura: [Default Cura Plugins](https://github.com/Ultimaker/Cura/tree/master/plugins) here are a lot of examples.
 
 ## When to send us your plugin for review
 We created a first checklist on what we check plugins for:
