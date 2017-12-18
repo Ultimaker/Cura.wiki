@@ -9,7 +9,7 @@ We made some example plugins to help people get started with creating their own 
 * [OutputDevice Plugin](https://github.com/Ultimaker/UraniumExampleOutputDevicePlugin)
 * [Extension Plugin](https://github.com/Ultimaker/UraniumExampleExtensionPlugin)
 
-These contain documentation inside the plug-in repository itself. Apart from that you can also look into the GitHub repository of Cura: [Default Cura Plugins](https://github.com/Ultimaker/Cura/tree/master/plugins) here are a lot of examples.
+These contain documentation inside the plug-in repository itself. Apart from that you can also look into the GitHub repository of Cura: [Default Cura Plugins](https://github.com/Ultimaker/Cura/tree/master/plugins), here are a lot of examples.
 
 ## When to send us your plugin for review
 We created a first checklist on what we check plugins for:
@@ -26,14 +26,14 @@ We created a first checklist on what we check plugins for:
  * Max of 50 MB.
  * The owner of the plugin should be allowed to use all the software that is in the plugin.
 
-
-
 ## Output Devices
-  * [OctoPrint Plugin](https://github.com/fieldofview/OctoPrintPlugin): Send printjobs directly to OctoPrint and monitor their progress in Cura.
-  * [OctoprintUpload](https://github.com/ad1217/OctoprintUpload): uploads output gcode to an OctoPrint server.
+* [OctoPrint Plugin](https://github.com/fieldofview/OctoPrintPlugin): Send printjobs directly to OctoPrint and monitor their progress in Cura.
+* [OctoprintUpload](https://github.com/ad1217/OctoprintUpload): uploads output gcode to an OctoPrint server.
 
 ## Extensions
-  * [Print Cost Calculator](https://github.com/nallath/PrintCostCalculator): adds an extra window that shows the print cost
-  * [Post Processing Plugin](https://github.com/nallath/PostProcessingPlugin): allows for user created scripts for post processing
-  * [Barbarian Plugin](https://github.com/nallath/BarbarianPlugin): allows to quickly convert models in inches to metric
-  * [Auto orientation](https://github.com/nallath/CuraOrientationPlugin): Calculate the optimal orientation for a model.
+* [Print Cost Calculator](https://github.com/nallath/PrintCostCalculator): adds an extra window that shows the print cost
+* [Post Processing Plugin](https://github.com/nallath/PostProcessingPlugin): allows for user created scripts for post processing
+* [Barbarian Plugin](https://github.com/nallath/BarbarianPlugin): allows to quickly convert models in inches to metric
+* [Auto orientation](https://github.com/nallath/CuraOrientationPlugin): Calculate the optimal orientation for a model.
+* [X3G Writer](https://github.com/Ghostkeeper/X3GWriter): Adds support for exporting X3G files.
+* [Electric Print Cost Calculator Plugin](https://github.com/zoff99/ElectricPrintCostCalculator): Calculate the electric costs of a print.
