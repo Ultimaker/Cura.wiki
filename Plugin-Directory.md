@@ -1,18 +1,21 @@
 ## Plugin browser
 Since Cura 2.7 there is a 'plugin browser' in Cura itself. You can find it in the menu when you have opened Cura. If you want your plugin to be added to the plugin browser, please contact us and we can put it on our server.
 
-## How to create a plugin?
-We made some example plugins to help people get started with creating their own plugins:
+## Getting started
+We made some example plugins to help people get started with creating their own plugins. Each of these contains documentation and in-line comments about the functionality of the plugin.
 
 * [Filereader Plugin](https://github.com/Ultimaker/UraniumExampleFileReaderPlugin)
 * [Tool Plugin](https://github.com/Ultimaker/UraniumExampleToolPlugin)
 * [OutputDevice Plugin](https://github.com/Ultimaker/UraniumExampleOutputDevicePlugin)
 * [Extension Plugin](https://github.com/Ultimaker/UraniumExampleExtensionPlugin)
 
-These contain documentation inside the plug-in repository itself. Apart from that you can also look into the GitHub repository of Cura: [Default Cura Plugins](https://github.com/Ultimaker/Cura/tree/master/plugins), here are a lot of examples.
+You can also look into the [plugins directory](https://github.com/Ultimaker/Cura/tree/master/plugins) of Cura. These are the plugins we ship with Cura by default and contains a wide variety of plugin types and functionality.
 
-## When to send us your plugin for review
-We created a first checklist on what we check plugins for:
+Even more details can be found on the [Wiki](https://github.com/Ultimaker/Uranium/wiki/Creating-plugins) of the underlying Uranium framework.
+
+## Checklist
+Submitted plugins will be reviewed using the following checklist. To submit a plugin, send an email to <cura@ultimaker.com>.
+
  * When installing/installed Cura should never crash (also when there is no network or target application)
  * It should be compatible with all operating systems Cura supports. You can 'disable' the plugin but no crashes.
  * The plugin shouldn't update itself 'outside of' our plugin store. We do want to check what gets distributed with Cura.
