@@ -1,5 +1,5 @@
 ## Plugin browser
-Since Cura 2.7 there is a 'plugin browser' in Cura itself. You can find it in the menu when you have opened Cura. If you want your plugin to be added to the plugin browser, please contact us and we can put it on our server.
+Since Cura 2.7 there is a 'plugin browser' in Cura itself. You can find it in the menu when you have opened Cura. If you want your plugin to be added to the plugin browser, please contact us via <cura@ultimaker.com> and we can put it in the browser.
 
 ## Getting started
 We made some example plugins to help people get started with creating their own plugins. Each of these contains documentation and in-line comments about the functionality of the plugin.
@@ -29,11 +29,9 @@ Submitted plugins will be reviewed using the following checklist. To submit a pl
  * Max of 50 MB.
  * The owner of the plugin should be allowed to use all the software that is in the plugin.
 
-## Output Devices
+## 3rd party plugins
 * [OctoPrint Plugin](https://github.com/fieldofview/OctoPrintPlugin): Send printjobs directly to OctoPrint and monitor their progress in Cura.
 * [OctoprintUpload](https://github.com/ad1217/OctoprintUpload): uploads output gcode to an OctoPrint server.
-
-## Extensions
 * [Print Cost Calculator](https://github.com/nallath/PrintCostCalculator): adds an extra window that shows the print cost
 * [Post Processing Plugin](https://github.com/nallath/PostProcessingPlugin): allows for user created scripts for post processing
 * [Barbarian Plugin](https://github.com/nallath/BarbarianPlugin): allows to quickly convert models in inches to metric
