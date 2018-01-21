@@ -7,3 +7,4 @@
   * [Settings](https://github.com/Ultimaker/Cura/wiki/Cura-Settings)
   * [Machines](https://github.com/Ultimaker/Cura/wiki/Adding-new-machine-profiles-to-Cura)
   * [Plugins](https://github.com/Ultimaker/Cura/wiki/Plugin-Directory)
+  * [Translations](https://github.com/Ultimaker/Cura/wiki/Translating-Cura)
