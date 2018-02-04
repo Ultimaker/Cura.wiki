@@ -14,7 +14,7 @@ You can also look into the [plugins directory](https://github.com/Ultimaker/Cura
 Even more details can be found on the [Wiki](https://github.com/Ultimaker/Uranium/wiki/Creating-plugins) of the underlying Uranium framework.
 
 ## Checklist
-Submitted plugins will be reviewed using the following checklist. To submit a plugin, send an email to <cura@ultimaker.com>.
+Submitted plugins will be reviewed using the following checklist. To submit a plugin, send an email to <plugins@ultimaker.com>.
 
  * When installing/installed Cura should never crash (also when there is no network or target application)
  * It should be compatible with all operating systems Cura supports. You can 'disable' the plugin but no crashes.
