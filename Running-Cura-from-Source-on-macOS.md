@@ -123,7 +123,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 ## protobuf
 1. Clone the `protobuf` repository to a directory of your choosing (replace `[PROTOBUF PATH]`):
     ```
-    $ git clone google@github.com:protobuf /[PROTOBUF PATH]
+    $ git clone google@github.com:protobuf [PROTOBUF PATH]
     ```
     **Note:** This step assumes you have Git installed. If not, download and install it from [here](https://git-scm.com/download/mac).
 2. After you've cloned the repository, make sure you switch to a branch using at least version 3.2.0:
@@ -151,7 +151,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 ## Arcus
 1. Clone the `libArcus` repository to a directory of your choosing (replace `[LIBARCUS PATH]`):
     ```
-    $ git clone Ultimaker@github.com:libArcus /[LIBARCUS PATH]
+    $ git clone Ultimaker@github.com:libArcus [LIBARCUS PATH]
     ```
 2. Go to the repository directory, and create a build directory and switch to it:
     ```
@@ -175,16 +175,10 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ sudo ln -s /usr/local/lib/python3/site-packages/Arcus.so /usr/local/lib/python3.6/site-packages/Arcus.so
     ```
 
-## Uranium
-1. Uranium only needs to be cloned, and later included in the Python path, but not built. Clone the `Uranium` repository to a directory of your choosing (replace `[URANIUM PATH]`):
-    ```
-    $ git clone Ultimaker@github.com: Uranium /[URANIUM PATH]
-    ```
-
 ## CuraEngine
 1. Clone the `CuraEngine` repository to a directory of your choosing (replace `[CURAENGINE PATH]`):
     ```
-    $ git clone Ultimaker@github.com:CuraEngine /[CURAENGINE PATH]
+    $ git clone Ultimaker@github.com:CuraEngine [CURAENGINE PATH]
     ```
 2. Go to the repository directory, and create a build directory and switch to it:
     ```
@@ -207,9 +201,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 ## Cura & Uranium
 1. Clone the `Cura`, `Uranium`, and `fdm_materials` repositories to directories of your choosing (replace `[CURA PATH]`, `[URANIUM PATH]`, and `[FDM_MATERIALS PATH]`):
     ```
-    $ git clone Ultimaker@github.com:Cura /[CURA PATH]
-    $ git clone Ultimaker@github.com:Uranium /[URANIUM PATH]
-    $ git clone Ultimaker@github.com:fdm_materials /[FDM_MATERIALS PATH]
+    $ git clone Ultimaker@github.com:Cura [CURA PATH]
+    $ git clone Ultimaker@github.com:Uranium [URANIUM PATH]
+    $ git clone Ultimaker@github.com:fdm_materials [FDM_MATERIALS PATH]
     ```
 2. Go to the repository directory:
     ```
