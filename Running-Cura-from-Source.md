@@ -3,9 +3,9 @@ If you are interested in working on Cura you will probably want to run it from s
 > **Note:** It is _not_ necessary to do anything with the `cura-build` repository. This is used exclusively for building distributable binaries of the software.
 
 ## Set-Up Instructions
-- [Windows|Running Cura from Source on Windows]
-- [macOS|Running Cura from Source on macOS]
-- [Ubuntu|Running Cura from Source on Ubuntu]
+- [[Windows|Running Cura from Source on Windows]]
+- [[macOS|Running Cura from Source on macOS]]
+- [[Ubuntu|Running Cura from Source on Ubuntu]]
 
 ## Dependencies
 Each set-up page explains in detail how to install the required dependencies to build from source, however they are listed here to provide an overview of the ingredients we'll be using today.
