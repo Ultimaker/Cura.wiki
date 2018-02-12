@@ -15,6 +15,11 @@ $USER/AppData/Roaming/cura/$CURA_VERSION/
 $USER/AppData/Roaming/cura/$CURA_VERSION/cura.cfg
 ```
 
+**Cache**
+```
+$USER/AppData/Local/cura/$CURA_VERSION/
+```
+
 ## Mac OSX
 
 * `$USER` is your user's home directory, e.g. `/Users/user`.
