@@ -1,9 +1,9 @@
 ### Contents
 
-1. [Xcode & Command Line Tools](#xcode-command-line-tools)
-2. [CMake & Command Line Tools](#cmake-command-line-tools)
+1. [Xcode & Command Line Tools](#xcode--command-line-tools)
+2. [CMake & Command Line Tools](#cmake--command-line-tools)
 3. [Homebrew](#homebrew)
-4. [Python 3.6.4 & Virtual Environments](#python-364-virtual-environments)
+4. [Python 3.6.4 & Virtual Environments](#python-364--virtual-environments)
 5. [Additional Libraries](#additional-libraries)
 6. [SIP](#sip)
 7. [protobuf](#protobuf)
