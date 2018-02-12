@@ -13,7 +13,7 @@ This wiki is not a user manual for end users. That information can be found on t
         - [[Windows|Running Cura from Source on Windows]]
         - [[macOS|Running Cura from Source on macOS]]
         - [[Ubuntu|Running Cura from Source on Ubuntu]]
-    - [[QML Best Practices & Conventions|QML Best Practices Conventions]]
+    - [[QML Best Practices|QML Best Practices]]
     - [[Translating Cura|Translating Cura]]
     - [Settings](https://github.com/Ultimaker/Cura/wiki/Cura-Settings)
     - [Machines](https://github.com/Ultimaker/Cura/wiki/Adding-new-machine-profiles-to-Cura)
