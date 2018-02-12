@@ -1,15 +1,15 @@
 ### Contents
 
-1. [Xcode & Command Line Tools](##xcode-&-command-line-tools)
-2. [CMake & Command Line Tools]()
-3. [Homebrew]()
-4. [Python 3.6.4 & Virtual Environments]()
-5. [Additional Libraries]()
-6. [SIP]()
-7. [protobuf]()
+1. [Xcode & Command Line Tools](#xcode-command-line-tools)
+2. [CMake & Command Line Tools](#cmake-command-line-tools)
+3. [Homebrew](#homebrew)
+4. [Python 3.6.4 & Virtual Environments](#python-364-virtual-environments)
+5. [Additional Libraries](#additional-libraries)
+6. [SIP](#sip)
+7. [protobuf](#protobuf)
 8. [Arcus](#arcus)
 9. [CuraEngine](#curaengine)
-10. [Cura & Uranium](#cura&uranium)
+10. [Cura & Uranium](#cura-uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and trouble shooting, but is not necessary if you do not wish to do it.
