@@ -90,13 +90,7 @@ Before installing the main Cura dependencies, we must first install a few additi
     ```
 3. Configure and build `CuraEngine` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] ..
-    $ make -j4
-    $ make install
-    ```
-    **Note:** If you are not using workspaces, you can leave off some of the flags:
-    ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release ..
+    $ cmake ..
     $ make -j4
     $ make install
     ```
