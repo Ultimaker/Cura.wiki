@@ -11,3 +11,4 @@ This wiki is not a user manual for end users. That information can be found on t
     - [[macOS|Running Cura from Source on macOS]]
     - [[Ubuntu|Running Cura from Source on Ubuntu]]
 - [[QML Best Practices & Conventions|QML Best Practices & Conventions]]
+- [[Translating Cura|Translating Cura]]
