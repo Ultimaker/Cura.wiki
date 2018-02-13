@@ -215,11 +215,11 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
 4. Link the `fdm_materials` to Cura by running the following command:
     ```
-    $ ln -s [FDM_MATERIALS PATH] fdm_materials
+    $ ln -s [FDM_MATERIALS PATH] ./resources/materials/fdm_materials
     ```
 5. Add Uranium to the Python path by running the following command:
     ```
-    $ export PYTHONPATH=/Users/i.paschal/Code/Ultimaker/Uranium:${PYTHONPATH}
+    $ export PYTHONPATH=[URANIUM PATH]:${PYTHONPATH}
     ```
 6. Run Cura with the following command:
     ```
