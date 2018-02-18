@@ -16,7 +16,7 @@ Before installing the main Cura dependencies, we must first install a few additi
 
 1. To install, run the following commands in the Terminal:
     ```
-    sudo apt-get install python3-scipy
+    sudo apt-get install python3-scipy python3-pip
     sudo pip3 install pyserial PyQt5==5.8.2
     ```
     **Note:** We specify PyQt5's version as 5.8.2 as the current version, 5.9, has many bugs that prevent Cura from functioning properly.
@@ -38,7 +38,7 @@ Before installing the main Cura dependencies, we must first install a few additi
 ## protobuf
 1. Clone the `protobuf` repository to a directory of your choosing (replace `[PROTOBUF PATH]`):
     ```
-    $ git clone google@github.com:protobuf [PROTOBUF PATH]
+    $ git clone https://github.com/google/protobuf.git [PROTOBUF PATH]
     ```
     **Note:** This step assumes you have Git installed. If not, download and install it from [here](https://git-scm.com/download/mac).
 2. After you've cloned the repository, make sure you switch to a branch using at least version 3.2.0:
@@ -60,7 +60,7 @@ Before installing the main Cura dependencies, we must first install a few additi
 ## Arcus
 1. Clone the `libArcus` repository to a directory of your choosing (replace `[LIBARCUS PATH]`):
     ```
-    $ git clone Ultimaker@github.com:libArcus [LIBARCUS PATH]
+    $ git clone https://github.com/Ultimaker/libArcus.git [LIBARCUS PATH]
     ```
 2. Go to the repository directory, and create a build directory and switch to it:
     ```
@@ -81,7 +81,7 @@ Before installing the main Cura dependencies, we must first install a few additi
 ## CuraEngine
 1. Clone the `CuraEngine` repository to a directory of your choosing (replace `[CURAENGINE PATH]`):
     ```
-    $ git clone Ultimaker@github.com:CuraEngine [CURAENGINE PATH]
+    $ git clone https://github.com/Ultimaker/CuraEngine.git [CURAENGINE PATH]
     ```
 2. Go to the repository directory, and create a build directory and switch to it:
     ```
@@ -98,9 +98,9 @@ Before installing the main Cura dependencies, we must first install a few additi
 ## Cura & Uranium
 1. Clone the `Cura`, `Uranium`, and `fdm_materials` repositories to directories of your choosing (replace `[CURA PATH]`, `[URANIUM PATH]`, and `[FDM_MATERIALS PATH]`):
     ```
-    $ git clone Ultimaker@github.com:Cura [CURA PATH]
-    $ git clone Ultimaker@github.com:Uranium [URANIUM PATH]
-    $ git clone Ultimaker@github.com:fdm_materials [FDM_MATERIALS PATH]
+    $ git clone https://github.com/Ultimaker/Cura.git [CURA PATH]
+    $ git clone https://github.com/Ultimaker/Uranium.git [URANIUM PATH]
+    $ git clone https://github.com/Ultimaker/fdm_materials.git [FDM_MATERIALS PATH]
     ```
 2. Go to the repository directory:
     ```
