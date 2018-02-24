@@ -8,6 +8,7 @@ This wiki is not a user manual for end users. That information can be found on t
 - [Welcome](https://github.com/Ultimaker/Cura/wiki)
 - Configuration
     - [User data](https://github.com/Ultimaker/Cura/wiki/Cura-Preferences-and-Settings-Locations)
+- [Plugin Directory](https://github.com/Ultimaker/Cura/wiki/Plugin-Directory)
 - Development
     - [[Running Cura from Source|Running Cura from Source]]
         - [[Windows|Running Cura from Source on Windows]]
