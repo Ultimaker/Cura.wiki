@@ -3,11 +3,11 @@ If your make of printer is not in the list of supported printers, and using the 
 
 * Change the machine ID to something unique
 * Change the machine_name to your printer's name
-* If you have a 3D model of your platform you can put it in resources/meshes and put its name under platform
-* Set your machine's dimensions with machine_width, machine_depth, and machine_height
-* If your printer's origin is in the center of the bed, set machine_center_is_zero to true.
-* Set your print head dimensions with the machine_head_shape parameters
-* Set the start and end gcode in machine_start_gcode and machine_end_gcode
+* If you have a 3D model of your platform you can put it in `resources/meshes` and put its name under platform
+* Set your machine's dimensions with `machine_width`, `machine_depth`, and `machine_height`
+* If your printer's origin is in the center of the bed, set `machine_center_is_zero` to true.
+* Set your print head dimensions with the `machine_head_shape` parameters
+* Set the start and end gcode in `machine_start_gcode` and `machine_end_gcode`
 
 Once you are done, put the profile you have made into `resources/definitions`, or in `definitions` the user settings folder.
 
