@@ -215,7 +215,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
 4. Link the `fdm_materials` to Cura by running the following command:
     ```
-    $ ln -s [FDM_MATERIALS PATH] ./resources/materials/fdm_materials
+    $ ln -s [FDM_MATERIALS PATH] ./resources/materials
     ```
 5. Add Uranium to the Python path by running the following command:
     ```
