@@ -88,7 +88,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ...you will see that the global version is now set to 3.6.3.
 8. We will now create a virtual workspace for working on Cura. Give it a descriptive name:
     ```
-    $ mkvirtualenv Python_3.6.4-PyQt_5.8.2
+    $ mkvirtualenv Python_3.6.4-PyQt_5.8.2 --always-copy
     ```
     **Note:** We will be installing PyQt 5.8.2 in the next section.
     To deactivate your current workspace, simply run:
