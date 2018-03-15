@@ -160,10 +160,6 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ make -j4
     $ make install
     ```
-4. Make sure you link Arcus to the Python 3.6 directory by running:
-    ```
-    $ sudo ln -s /usr/local/lib/python3/site-packages/Arcus.so /usr/local/lib/python3.6/site-packages/Arcus.so
-    ```
 
 ## CuraEngine
 1. Clone the `CuraEngine` repository to a directory of your choosing (replace `[CURAENGINE PATH]`):
