@@ -12,7 +12,7 @@
 10. [Cura & Uranium](#cura--uranium)
 
 ### Notes
-- These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and trouble shooting, but is not necessary if you do not wish to do it.
+- These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
 - These instructions also use bracketed text in all-capitals to signify places where you should type your own information. For example, a path might be written as: `~/[USERNAME]` or `[PATH TO CURA REPO]` and should have the text (including brackets) be replaced.
 
 ## Xcode & Command Line Tools
@@ -91,6 +91,8 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ mkvirtualenv Python_3.6.4-PyQt_5.8.2 --always-copy
     ```
     **Note:** We will be installing PyQt 5.8.2 in the next section.
+
+    **Info:**
     To deactivate your current workspace, simply run:
     ```
     $ deactivate
@@ -141,12 +143,6 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ make -j4
     $ make install
     ```
-    **Note:** If you are not using workspaces, you can leave off some of the flags:
-    ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF ../cmake
-    $ make -j4
-    $ make install
-    ```
 
 ## Arcus
 1. Clone the `libArcus` repository to a directory of your choosing (replace `[LIBARCUS PATH]`):
@@ -161,12 +157,6 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 3. Configure and build `libArcus` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
     ```
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
-    $ make -j4
-    $ make install
-    ```
-    **Note:** If you are not using workspaces, you can leave off some of the flags:
-    ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
     $ make -j4
     $ make install
     ```
@@ -191,12 +181,6 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ make -j4
     $ make install
     ```
-    **Note:** If you are not using workspaces, you can leave off some of the flags:
-    ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release ..
-    $ make -j4
-    $ make install
-    ```
 
 ## Cura & Uranium
 1. Clone the `Cura`, `Uranium`, and `fdm_materials` repositories to directories of your choosing (replace `[CURA PATH]`, `[URANIUM PATH]`, and `[FDM_MATERIALS PATH]`):
@@ -209,9 +193,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
     $ cd [CURA PATH]
     ```
-3. Link `CuraEngine` to Cura by running the following command:
+3. Link `CuraEngine` to Cura by running the following command (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment):
     ```
-    $ ln -s /usr/local/bin/CuraEngine .
+    $ ln -s [WORKSPACE]/[VIRTUALENV]/bin/CuraEngine .
     ```
 4. Link the `fdm_materials` to Cura by running the following command:
     ```
