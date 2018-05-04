@@ -1,0 +1,1 @@
+Hello there! I have my own model configuration file! I want him to appear in the next official installation package of CURA software! What should I do?
