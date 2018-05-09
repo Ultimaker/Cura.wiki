@@ -3,7 +3,7 @@
 1. [Xcode & Command Line Tools](#xcode--command-line-tools)
 2. [CMake & Command Line Tools](#cmake--command-line-tools)
 3. [Homebrew](#homebrew)
-4. [Python 3.6.4 & Virtual Environments](#python-364--virtual-environments)
+4. [Python 3.5.2 & Virtual Environments](#python-352--virtual-environments)
 5. [Additional Libraries](#additional-libraries)
 6. [SIP](#sip)
 7. [protobuf](#protobuf)
@@ -41,7 +41,7 @@ To install Homebrew, run the following command in Terminal:
 $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-## Python 3.6.4 & Virtual Environments
+## Python 3.5.2 & Virtual Environments
 `pyenv` is used to install, remove, and switch between different versions of Python. This is very useful for the macOS development set-up because by default macOS comes with and uses Python 2.7, which is now legacy (vs. Python 3.x, the current version). We will also install two more packages to facilitate the sandboxing of the dependencies.
 
 1. To install pyenv, run the following command in Terminal:
@@ -68,9 +68,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ pyenv
     ```
     You should see an output with the pyenv version, and usage commands.
-6. Although macOS includes Python, it uses version 2.7 which is getting quite old. We will install version 3.6.4 and force macOS to use that version, using `pyenv`. To install Python 3.6.4, run the following command in Terminal:
+6. Although macOS includes Python, it uses version 2.7 which is getting quite old. We will install version 3.5.2 and force macOS to use that version, using `pyenv`. To install Python 3.5.2, run the following command in Terminal:
     ```
-    $ pyenv install 3.6.4
+    $ pyenv install 3.5.2
     ```
     If you now run...
     ```
@@ -79,16 +79,16 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ...you will see that the `system` version is still the default global version.
 7. To set 3.6.4 as our default global, run the following command:
     ```
-    $ pyenv global 3.6.4
+    $ pyenv global 3.5.2
     ```
     If you now run...
     ```
     $ pyenv global
     ```
-    ...you will see that the global version is now set to 3.6.3.
+    ...you will see that the global version is now set to 3.5.2.
 8. We will now create a virtual workspace for working on Cura. Give it a descriptive name:
     ```
-    $ mkvirtualenv Python_3.6.4-PyQt_5.8.2 --always-copy
+    $ mkvirtualenv Python_3.5.2-PyQt_5.8.2 --always-copy
     ```
     **Note:** We will be installing PyQt 5.8.2 in the next section.
 
