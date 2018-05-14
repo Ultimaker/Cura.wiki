@@ -6,10 +6,9 @@
 4. [Python 3.5.2 & Virtual Environments](#python-352--virtual-environments)
 5. [Additional Libraries](#additional-libraries)
 6. [SIP](#sip)
-7. [protobuf](#protobuf)
-8. [Arcus](#arcus)
-9. [CuraEngine](#curaengine)
-10. [Cura & Uranium](#cura--uranium)
+7. [Arcus](#arcus)
+8. [CuraEngine](#curaengine)
+9. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
@@ -104,7 +103,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
 2. You can then install the dependencies simply using `pip3`:
     ```
-    $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.8.2
+    $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.8.2 protobuf==3.5.2
     ```
     **Note:** We specify PyQt5's version as 5.8.2 as the current version, 5.9, has many bugs that prevent Cura from functioning properly.
 
