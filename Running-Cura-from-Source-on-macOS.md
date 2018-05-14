@@ -121,28 +121,6 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ make install
     ```
 
-## protobuf
-1. Clone the `protobuf` repository to a directory of your choosing (replace `[PROTOBUF PATH]`):
-    ```
-    $ git clone google@github.com:protobuf [PROTOBUF PATH]
-    ```
-    **Note:** This step assumes you have Git installed. If not, download and install it from [here](https://git-scm.com/download/mac).
-2. After you've cloned the repository, make sure you switch to a branch using at least version 3.2.0:
-    ```
-    $ git checkout 3.5.x
-    ```
-3. Go to the repository directory, and create a build directory and switch to it (there is already a `build` directory so we call ours `build-dir`):
-    ```
-    $ cd [PROTOBUF PATH]
-    $ mkdir build-dir && cd build-dir
-    ```
-4. Configure and build `protobuf` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment):
-    ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] -Dprotobuf_BUILD_TESTS=OFF ../cmake
-    $ make -j4
-    $ make install
-    ```
-
 ## Arcus
 1. Clone the `libArcus` repository to a directory of your choosing (replace `[LIBARCUS PATH]`):
     ```
