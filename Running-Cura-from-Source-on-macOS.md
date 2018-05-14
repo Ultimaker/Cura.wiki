@@ -138,6 +138,23 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ make install
     ```
 
+## Savitar
+1. clone the `libSavitar` repository to a directory of your choosing (replace `[LIBSAVITAR PATH]`):
+    ```
+    $ git clone Ultimaker@github.com:libSavitar [LIBSAVITAR PATH]
+    ```
+2. Go to the repository directory, and create a build directory and switch to it:
+    ```
+    $ cd [LIBSAVITAR PATH]
+    $ mkdir build && cd build
+    ```
+3. Configure and build `libSavitar` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
+    ```
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
+    $ make -j4
+    $ make install
+    ```
+
 ## CuraEngine
 1. Clone the `CuraEngine` repository to a directory of your choosing (replace `[CURAENGINE PATH]`):
     ```
