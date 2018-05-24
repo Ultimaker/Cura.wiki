@@ -7,8 +7,9 @@
 5. [Additional Libraries](#additional-libraries)
 6. [SIP](#sip)
 7. [Arcus](#arcus)
-8. [CuraEngine](#curaengine)
-9. [Cura & Uranium](#cura--uranium)
+8. [Savitar](#savitar)
+9. [CuraEngine](#curaengine)
+10. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
