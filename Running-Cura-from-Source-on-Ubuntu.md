@@ -53,7 +53,7 @@ Before installing the main Cura dependencies, we must first install a few additi
     $ cd [PROTOBUF PATH]
     $ mkdir build-dir && cd build-dir
     $ cmake .
-4. In the newly created `CMakeCash.txt` file, change the `CMAKE_CXX_FLAGS:FLAGS` property to `-fPIC`.
+4. In the newly created `CMakeCache.txt` file, change the `CMAKE_CXX_FLAGS:FLAGS` property to `-fPIC`.
 5. Build `protobuf`:
     ```
     $ make
