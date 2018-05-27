@@ -55,10 +55,13 @@ Before installing the main Cura dependencies, we must first install a few additi
     $ cmake .
     ```
 OR
+
     ```
     $ cmake --build ../cmake --target ./
     ```
+
 OR
+
     Install cmake-gui .
 
 4. In the newly created `CMakeCache.txt` file, change the `CMAKE_CXX_FLAGS:FLAGS` property to `-fPIC`.
