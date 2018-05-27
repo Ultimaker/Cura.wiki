@@ -37,8 +37,9 @@ Before installing the main Cura dependencies, we must first install a few additi
     ```
 
 ## protobuf
-1. Clone the `protobuf` repository to a directory of your choosing (replace `[PROTOBUF PATH]`):
+1. Clone the `protobuf` repository to a directory of your choosing (replace `[PROTOBUF PATH]`). On Ubuntu, suggested location for user programs is in /usr/lib/, i.e. /usr/lib/protobuf/.  :
     ```
+    $ mkdir [PROTOBUF PATH]
     $ git clone https://github.com/google/protobuf.git [PROTOBUF PATH]
     ```
     **Note:** This step assumes you have Git installed. If not, download and install it from [here](https://git-scm.com/download/mac).
