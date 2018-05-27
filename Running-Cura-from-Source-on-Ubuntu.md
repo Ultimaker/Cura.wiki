@@ -17,6 +17,7 @@ Before installing the main Cura dependencies, we must first install a few additi
 1. To install, run the following commands in the Terminal:
     ```
     sudo apt-get install git
+    sudo apt-get install cmake
     sudo apt-get install python3-scipy python3-pip
     sudo pip3 install pyserial PyQt5==5.8.2
     ```
