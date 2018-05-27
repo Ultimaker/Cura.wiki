@@ -81,7 +81,7 @@ OR
     ```
 3. Configure and build `libArcus` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
     ```
-    $ cmake .. --Protobuf_INCLUDE_DIR [PROTOBUF build-dir]
+    $ cmake .. 
     $ make -j4
     $ sudo make install
     ```
