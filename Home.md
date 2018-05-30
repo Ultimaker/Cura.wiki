@@ -4,6 +4,8 @@ This wiki is intended to be used by contributors to the open source project Cura
 
 This wiki is not a user manual for end users. That information can be found on the [Ultimaker website](https://ultimaker.com/en/resources/51947-interface-overview).
 
+Engine specific details can be found in The [Wiki of CuraEngine](https://github.com/Ultimaker/CuraEngine/wiki).
+
 ## Contents
 - [Welcome](https://github.com/Ultimaker/Cura/wiki)
 - Configuration
