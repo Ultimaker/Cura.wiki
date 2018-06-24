@@ -1,4 +1,3 @@
-## Plugin browser
 Since Cura 2.7 there is a 'plugin browser' in Cura itself. It is renamed to 'Toolbox' in Cura 3.4. You can find it in the menu when you have opened Cura. If you want your plugin to be added to the Toolbox, please contact us via <plugins@ultimaker.com> and we can put it in the Toolbox.
 
 ## Getting started
