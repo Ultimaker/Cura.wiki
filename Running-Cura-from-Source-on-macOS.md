@@ -8,8 +8,9 @@
 6. [SIP](#sip)
 7. [Arcus](#arcus)
 8. [Savitar](#savitar)
-9. [CuraEngine](#curaengine)
-10. [Cura & Uranium](#cura--uranium)
+9. [Charon](#charon)
+10. [CuraEngine](#curaengine)
+11. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
@@ -152,6 +153,23 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 3. Configure and build `libSavitar` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
     ```
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
+    $ make -j4
+    $ make install
+    ```
+
+## Charon
+1. clone the `libCharon` repository to a directory of your choosing (replace `[LIBCHARON PATH]`):
+    ```
+    $ git clone Ultimaker@github.com:libCharon [LIBCHARON PATH]
+    ```
+2. Go to the repository directory, and create a build directory and switch to it:
+    ```
+    $ cd [LIBCHARON PATH]
+    $ mkdir build && cd build
+    ```
+3. Configure and build `libCharon` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
+    ```
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] ..
     $ make -j4
     $ make install
     ```
