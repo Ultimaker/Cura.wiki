@@ -18,6 +18,6 @@ Engine specific details can be found in The [Wiki of CuraEngine](https://github.
     - [[QML Best Practices|QML Best Practices]]
     - [[Translating Cura|Translating Cura]]
     - [Settings](https://github.com/Ultimaker/Cura/wiki/Cura-Settings)
-    - [Machines](https://github.com/Ultimaker/Cura/wiki/Adding-new-machine-profiles-to-Cura)
+    - [Machines](https://github.com/Ultimaker/Cura/wiki/Adding-new-machine-profiles-to-Cura)/[Definition Files](https://github.com/Ultimaker/Cura/wiki/Definition-Files-Explained)
     - [Plugin Directory](https://github.com/Ultimaker/Cura/wiki/Plugin-Directory)
   
