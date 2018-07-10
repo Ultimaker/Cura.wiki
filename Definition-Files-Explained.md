@@ -1,5 +1,3 @@
-# Definition Files
-
 This page describes how to create and modify definition files.
 
 ## Definition File Types and the Base Definition Files
