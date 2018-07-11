@@ -51,11 +51,6 @@ Below is an example of a package.json file for a package containing a plugin.
     "package_type": "plugin",
     "package_version": "2.2.0",
     "sdk_version": 4,
-    "tags": [
-        "example",
-        "plugin",
-        "ultimaker"
-    ],
     "website": "https://github.com/ultimaker/exampleplugin"
 }
 ```
