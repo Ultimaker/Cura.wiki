@@ -89,9 +89,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ...you will see that the global version is now set to 3.5.2.
 8. We will now create a virtual workspace for working on Cura. Give it a descriptive name:
     ```
-    $ mkvirtualenv Python_3.5.2-PyQt_5.8.2 --always-copy
+    $ mkvirtualenv Python_3.5.2-PyQt_5.10 --always-copy
     ```
-    **Note:** We will be installing PyQt 5.8.2 in the next section.
+    **Note:** We will be installing PyQt 5.10 in the next section.
 
     **Info:**
     To deactivate your current workspace, simply run:
@@ -105,9 +105,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
 2. You can then install the dependencies simply using `pip3`:
     ```
-    $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.8.2 protobuf==3.5.2
+    $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.10 protobuf==3.5.2
     ```
-    **Note:** We specify PyQt5's version as 5.8.2 as the current version, 5.9, has many bugs that prevent Cura from functioning properly.
+    **Note:** We specify PyQt5's version as 5.10 as the current version.
 
 ## SIP
 1. Download SIP 4.19 from [here](https://pypi.python.org/pypi/SIP/4.19#downloads).
