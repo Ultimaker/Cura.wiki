@@ -19,9 +19,9 @@ Before installing the main Cura dependencies, we must first install a few additi
     sudo apt-get install git
     sudo apt-get install cmake
     sudo apt-get install python3-scipy python3-pip
-    sudo pip3 install pyserial PyQt5==5.8.2
+    sudo pip3 install pyserial PyQt5==5.10
     ```
-    **Note:** We specify PyQt5's version as 5.8.2 as the current version, 5.9, has many bugs that prevent Cura from functioning properly.
+    **Note:** We specify PyQt5's version as 5.10 as the current version.
 
 ## SIP
 1. Download SIP 4.19 from [here](https://pypi.python.org/pypi/SIP/4.19#downloads).
