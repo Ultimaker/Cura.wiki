@@ -75,11 +75,10 @@ In the future, we hope to migrate towards an open platform with user accounts th
 - The owner of the package should be allowed to use all the software that is in the package.
 
 ## Future Requirements (for Cura v4.0.0)
-### SDK Version
-Version 4.0 of Cura will likely bump the SDK version meaning plugins will need to be updated in order to function correctly.
+Ultimaker will release an automated way to build and distribute packages. Package authors will only have to fill out some forms and upload their source files. Please contact us via plugins@ultimaker.com to get early access to this functionality.
 
-### Authors
-The creation of package.json will be handled automatically through our package publishing infrastructure. Author information will be defined by that author's user account.
+### SDK Version
+Version 4.0 of Cura will likely bump the SDK version (to 5) meaning plugins will need to be updated in order to function correctly.
 
 ### Naming
 Packages should not include the package type. Plugins however can include the plugin type. For example:
