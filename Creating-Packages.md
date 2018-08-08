@@ -1,17 +1,18 @@
 > **Note:** Cura 3.4 introduces a new package system as a means of distributing plugins but also other resources in the future. The release of Cura 4.0 in mid- to late-2018 will finalize the transition from the old plugins infrastructure to the new packages infrastructure.
 
-## Creating Packages
-
-### Getting Started
+## Getting Started
 How to get started depends a lot on what kind of resources you want to include in your package. Below are some links to the specific wiki pages for each type of resource:
 
-#### Available in Cura 3.4 and later
+### Available in Cura 3.4 and later
 - [[Plugins|Plugin Directory]]
 
-#### Available in Cura 4.0 and later
+### Available in Cura 4.0 and later
 - Check back in the future!
 
-### Package Structure
+### Building packages
+Ultimaker provides an online tool to manage, build and distribute packages for Ultimaker Cura. This tool will be made public soon.
+
+## Package Structure
 Packages should contain the following structure:
 
 ```
@@ -59,7 +60,6 @@ Below is an example of a package.json file for a package containing a plugin.
 The key difference is that packages may contain plugins, but may contain other resources as well. This means packages are a sort of wrapper for plugins, and shouldn't affect how your plugin works, only how it is distributed to users.
 
 ## Publishing Packages
-
 In the future, we hope to migrate towards an open platform with user accounts that allow package creators to publish their work directly, similar to app stores or package management systems. In the meantime, you can submit your package to the platform by emailing it to [plugins@ultimaker.com](plugins@ultimaker.com).
 
 ### Checklist
