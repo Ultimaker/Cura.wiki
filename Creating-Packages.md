@@ -10,7 +10,7 @@ How to get started depends a lot on what kind of resources you want to include i
 - Check back in the future!
 
 ### Building packages
-Ultimaker provides an online tool to manage, build and distribute packages for Ultimaker Cura. This tool will be made public soon.
+Ultimaker will release an automated way to build and distribute packages. Package authors will only have to fill out some forms and upload their source files. Please contact us via plugins@ultimaker.com to get early access to this functionality.
 
 ## Package Structure
 Packages should contain the following structure:
@@ -59,8 +59,7 @@ Below is an example of a package.json file for a package containing a plugin.
 ### Differences from Plugins
 The key difference is that packages may contain plugins, but may contain other resources as well. This means packages are a sort of wrapper for plugins, and shouldn't affect how your plugin works, only how it is distributed to users.
 
-## Publishing Packages
-In the future, we hope to migrate towards an open platform with user accounts that allow package creators to publish their work directly, similar to app stores or package management systems. In the meantime, you can submit your package to the platform by emailing it to [plugins@ultimaker.com](plugins@ultimaker.com).
+## Requirements
 
 ### Checklist
 - When installing/installed Cura should never crash (also when there is no network or target application).
@@ -73,9 +72,6 @@ In the future, we hope to migrate towards an open platform with user accounts th
 - When a major update is done, there should be a changelog included in the package.
 - Max of 50 MB.
 - The owner of the package should be allowed to use all the software that is in the package.
-
-## Future Requirements (for Cura v4.0.0)
-Ultimaker will release an automated way to build and distribute packages. Package authors will only have to fill out some forms and upload their source files. Please contact us via plugins@ultimaker.com to get early access to this functionality.
 
 ### SDK Version
 Version 4.0 of Cura will likely bump the SDK version (to 5) meaning plugins will need to be updated in order to function correctly.
