@@ -133,9 +133,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ cd [LIBARCUS PATH]
     $ mkdir build && cd build
     ```
-3. Configure and build `libArcus` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
+3. Configure and build `libArcus` using the following commands: 
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
     $ make -j4
     $ make install
     ```
@@ -150,9 +150,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ cd [LIBSAVITAR PATH]
     $ mkdir build && cd build
     ```
-3. Configure and build `libSavitar` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
+3. Configure and build `libSavitar` using the following commands: 
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
     $ make -j4
     $ make install
     ```
@@ -167,9 +167,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ cd [LIBCHARON PATH]
     $ mkdir build && cd build
     ```
-3. Configure and build `libCharon` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
+3. Configure and build `libCharon` using the following commands: 
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] ..
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
     $ make -j4
     $ make install
     ```
@@ -184,9 +184,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ cd [CURAENGINE PATH]
     $ mkdir build && cd build
     ```
-3. Configure and build `CuraEngine` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
+3. Configure and build `CuraEngine` using the following commands: 
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=[WORKSPACE]/[VIRTUALENV] -DCMAKE_PREFIX_PATH=[WORKSPACE]/[VIRTUALENV] ..
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
     $ make -j4
     $ make install
     ```
@@ -202,9 +202,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
     $ cd [CURA PATH]
     ```
-3. Link `CuraEngine` to Cura by running the following command (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment):
+3. Link `CuraEngine` to Cura by running the following command:
     ```
-    $ ln -s [WORKSPACE]/[VIRTUALENV]/bin/CuraEngine .
+    $ ln -s $VIRTUAL_ENV/bin/CuraEngine .
     ```
 4. Link the `fdm_materials` to Cura by running the following command:
     ```
