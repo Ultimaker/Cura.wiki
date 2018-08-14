@@ -10,7 +10,7 @@ How to get started depends a lot on what kind of resources you want to include i
 - Check back in the future!
 
 ### Building packages
-Ultimaker will release an automated way to build and distribute packages. Package authors will only have to fill out some forms and upload their source files. Please contact us via plugins@ultimaker.com to get early access to this functionality.
+Ultimaker will release an automated way to build and distribute packages. Package authors will only have to fill out some forms and upload their source files as zip. Please contact us via plugins@ultimaker.com to get early access to this functionality.
 
 ## Package Structure
 Packages should contain the following structure:
