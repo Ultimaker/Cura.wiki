@@ -1,19 +1,23 @@
 > **Note:** Cura 3.4 introduces a new package system as a means of distributing plugins but also other resources in the future. The release of Cura 4.0 in mid- to late-2018 will finalize the transition from the old plugins infrastructure to the new packages infrastructure.
 
+> **Note:** Ultimaker will release an automated way to build and distribute packages. This document refers to this tool several times. Package authors will only have to fill out some forms and upload their source files as zip. Please contact us via `plugins@ultimaker.com` to get early access to this functionality.
+
+----
+
 ## Getting Started
-How to get started depends a lot on what kind of resources you want to include in your package. Below are some links to the specific wiki pages for each type of resource:
+How to get started depends a lot on what kind of resources you want to include in your package.
 
-### Available in Cura 3.4 and later
-- [[Plugins|Plugin Directory]]
+### Making Plugins
+To submit a plugin, first write and 'build' your plugin. You can find more information about this on [[Plugins|Plugin Directory]]. If you're already familiar with writing plugins, nothing has changed for you.
 
-### Available in Cura 4.0 and later
-- Check back in the future!
+To publish a plugin, just make a zip archive from the root folder of your plugin. The root folder should have the same name as your package ID. Then use the Ultimaker portal to upload the source files in the "Edit release" screen.
 
-### Building packages
-Ultimaker will release an automated way to build and distribute packages. Package authors will only have to fill out some forms and upload their source files as zip. Please contact us via plugins@ultimaker.com to get early access to this functionality.
+----
 
-## Package Structure
-Packages should contain the following structure:
+## Internal details
+
+### Package structure
+Packages contain the following structure (either self-created or automatically created by Ultimaker's building tool).
 
 ```
 /
@@ -56,12 +60,7 @@ Below is an example of a package.json file for a package containing a plugin.
 }
 ```
 
-### Differences from Plugins
-The key difference is that packages may contain plugins, but may contain other resources as well. This means packages are a sort of wrapper for plugins, and shouldn't affect how your plugin works, only how it is distributed to users.
-
-## Requirements
-
-### Checklist
+### Requirements
 - When installing/installed Cura should never crash (also when there is no network or target application).
 - The package should be compatible with all operating systems Cura supports. In the case of a plugin, it can be 'disabled' by default on certain operating systems, but never crash.
 - The package shouldn't update itself 'outside of' our package infrastructure. We do want to check what gets distributed with Cura.
@@ -95,6 +94,8 @@ Packages should not have other metadata such as author names or version numbers 
 
 Additional guidelines to follow in the future
 
----
+----
 
-> **NOTE:** Ultimaker reserves the right to request changes
+> **Note:** The key difference is that packages may contain plugins, but may contain other resources as well. This means packages are a sort of wrapper for plugins, and shouldn't affect how your plugin works, only how it is distributed to users.
+
+> **Note:** Ultimaker reserves the right to request changes
