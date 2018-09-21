@@ -13,20 +13,7 @@ You can also look into the [plugins directory](https://github.com/Ultimaker/Cura
 Even more details can be found on the [Wiki](https://github.com/Ultimaker/Uranium/wiki/Creating-plugins) of the underlying Uranium framework.
 
 ## Checklist
-Submitted plugins will be reviewed using the following checklist. To submit a plugin, send an email to <plugins@ultimaker.com>.
-
- * When installing/installed Cura should never crash (also when there is no network or target application)
- * It should be compatible with all operating systems Cura supports. You can 'disable' the plugin but no crashes.
- * The plugin shouldn't update itself 'outside of' our plugin store. We do want to check what gets distributed with Cura.
- * Check for virus/trojans.
- * A plugin should not send user data.
- * Plugins only touch their own preferences.
- * If you want you plugin to have a license you should add a license file. It can be Open Source or closed, up to you. No license is also a [license](https://choosealicense.com/no-permission/)
- * When a major update is done, there should be a changelog.
- * What versions of Cura are compatible with the plugin.
- * There should be a support e-mail address and website.
- * Max of 50 MB.
- * The owner of the plugin should be allowed to use all the software that is in the plugin.
+Plugins have the same [requirements as packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages#requirements).
 
 ## 3rd party plugins
 * [OctoPrint Plugin](https://github.com/fieldofview/OctoPrintPlugin): Send printjobs directly to OctoPrint and monitor their progress in Cura.
