@@ -15,7 +15,7 @@ Even more details can be found on the [Wiki](https://github.com/Ultimaker/Uraniu
 ## Checklist
 Plugins have the same [requirements as packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages#requirements).
 
-## 3rd party plugins
+## Examples of 3rd party plugins
 * [OctoPrint Plugin](https://github.com/fieldofview/OctoPrintPlugin): Send printjobs directly to OctoPrint and monitor their progress in Cura.
 * [OctoprintUpload](https://github.com/ad1217/OctoprintUpload): uploads output gcode to an OctoPrint server.
 * [Print Cost Calculator](https://github.com/nallath/PrintCostCalculator): adds an extra window that shows the print cost
