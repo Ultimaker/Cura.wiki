@@ -1,6 +1,6 @@
 ### Contents
 
-1. [Additional Libraries](#additional-libraries)
+1. [Additional Dependencies](#additional-dependencies)
 2. [SIP](#sip)
 3. [protobuf](#protobuf)
 4. [Arcus](#arcus)
