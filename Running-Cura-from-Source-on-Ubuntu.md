@@ -8,8 +8,8 @@
 6. [Cura & Uranium](#cura--uranium)
 
 ### Notes
-- These instructions use a work in progress and will be updated in the future.
-- These instructions also use bracketed text in all-capitals to signify places where you should type your own information. For example, a path might be written as: `~/[USERNAME]` or `[PATH TO CURA REPO]` and should have the text (including brackets) be replaced.
+- These instructions are a work in progress and will be updated in the future.
+- These instructions use bracketed text in all-capitals to signify places where you should type your own information. For example, a path might be written as: `~/[USERNAME]` or `[PATH TO CURA REPO]` and should have the text (including brackets) be replaced.
 
 ## Additional Dependencies
 Before installing the main Cura dependencies, we must first install a few additional dependencies.
