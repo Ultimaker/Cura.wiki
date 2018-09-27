@@ -51,7 +51,7 @@ api.account.accessToken
 
 Be sure to add this token as Authorization header to your HTTP request as type Bearer. More details about using the Ultimaker Cloud APIs can be found at https://api.ultimaker.com/docs/.
 
-## Sing out
+## Sign out
 Now that you're all done, you might want to sign the user out:
 
 ```python
