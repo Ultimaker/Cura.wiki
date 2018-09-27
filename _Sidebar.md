@@ -16,3 +16,4 @@
     * [Plugin Directory](https://github.com/Ultimaker/Cura/wiki/Plugin-Directory)
 * Plugins SDK
   * [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
+  * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
