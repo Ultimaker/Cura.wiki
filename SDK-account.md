@@ -66,7 +66,7 @@ import Cura 1.1 as Cura
 
 ...
 
-Cura.api.account.login()
+Cura.API.account.login()
 ```
 
 ## Examples
