@@ -18,6 +18,23 @@ To have a user sign in with their Ultimaker Account, call the `account.login` me
 api.account.login()
 ```
 
+This will start a secure OAuth2 login flow where the user will give permission to Cura to access their data. After this flow is complete, a signal will be emitted with the updated login state:
+
+```python
+def onLoginStateChanged(logged_in: bool = False):
+    print("logged in", logged_in)
+
+...
+
+api.account.onLoginStateChanged(onLoginStateChanged)
+```
+
+You can also check the `isLoggedIn` property at any time:
+
+```python
+api.account.isLoggedIn
+```
+
 ## Profile
 Now that the user is signed in, you can get some basic information about them to show in your plugin or interface:
 
