@@ -58,5 +58,16 @@ Now that you're all done, you might want to sign the user out:
 api.account.logout()
 ```
 
+## QML
+You can also use any of these methods and properties in QML:
+
+```qml
+import Cura 1.1 as Cura
+
+...
+
+Cura.api.account.login()
+```
+
 ## Examples
 * [CuraDrivePlugin](https://github.com/Ultimaker/CuraDrivePlugin) - Uses the Ultimaker Account and Cloud APIs to backup and restore your Cura configuration.
