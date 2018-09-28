@@ -1,15 +1,4 @@
-The Ultimaker Cura SDK (also known as the plugins API) has functionality to use the Ultimaker Account functionality.
-
-## Setup
-Start by creating an instance of the Cura API
-
-```python
-from cura.API import CuraAPI
-
-...
-
-api = CuraAPI()
-```
+The SDK has functionality to use the Ultimaker Account functionality.
 
 ## Sign in
 To have a user sign in with their Ultimaker Account, call the `account.login` method:
