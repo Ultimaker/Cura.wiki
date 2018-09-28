@@ -1,5 +1,18 @@
 Cura offers an SDK for plugins to interact with the software. Previously, plugins called a variety of Python methods exposed in Cura. From now on, we want to move functionality to an SDK layer that is more stable to use between Cura releases. Internally, this layer is known as `Cura.API`.
 
+## Getting started
+To use the API in your plugin, simply create a new instance of it:
+
+```python
+from Cura.API import CuraAPI
+api = CuraAPI()
+```
+
+Now you can use the public properties on `api`.
+
 ## Functionality
 * [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
 * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
+
+## Feature requests
+Do you want to stably use a functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported.
