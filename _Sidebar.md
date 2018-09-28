@@ -14,6 +14,6 @@
   * [Machines](https://github.com/Ultimaker/Cura/wiki/Adding-new-machine-profiles-to-Cura) / [Definition Files](https://github.com/Ultimaker/Cura/wiki/Definition-Files-Explained)
   * [Creating Packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages)
     * [Plugin Directory](https://github.com/Ultimaker/Cura/wiki/Plugin-Directory)
-* Plugins SDK
+* [Plugins SDK](https://github.com/Ultimaker/Cura/wiki/SDK)
   * [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
   * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
