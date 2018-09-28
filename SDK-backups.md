@@ -1,15 +1,4 @@
-The Ultimaker Cura SDK (also known as the plugins API) has functionality to create and restore configuration backups.
-
-## Setup
-Create an instance of the API:
-
-```python
-from Cura.API import CuraAPI
-
-...
-
-api = CuraApi()
-```
+The SDK has functionality to create and restore configuration backups.
 
 ## Creating a backup
 Tell the API to generate a backup file:
