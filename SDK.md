@@ -4,7 +4,20 @@ Cura offers an SDK for plugins to interact with the software. Previously, plugin
 To use the API in your plugin, simply create a new instance of it:
 
 ```python
-from Cura.API import CuraAPI
+# The application instance is often already passed into the main class of your plugin.
+def __init__(application: "CuraApplication") -> None:
+    self._api = application.getCuraAPI()
+
+# or
+
+# Otherwise, just call getInstance() on the CuraApplication class to get it.
+from cura.CuraApplication import CuraApplication
+api = CuraApplication.getInstance().getCuraAPI()
+
+# or
+
+# As final resort, you can also create a new instance of CuraAPI yourself, but this is deprecated.
+from cura.API import CuraAPI
 api = CuraAPI()
 ```
 
