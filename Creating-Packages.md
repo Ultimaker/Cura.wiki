@@ -85,19 +85,19 @@ Version 4.0 of Cura will likely bump the SDK version (to 5) meaning plugins will
 ### Naming
 Packages should not include the package type. Plugins however can include the plugin type. For example:
 
-- **Bad:** Octoprint Plugin
-- **Good:** Octoprint Integration
+- **Bad:** OctoprintPlugin
+- **Good:** OctoprintIntegration
 
-- **Bad:** Rotate Plugin
-- **Good:** Rotate Tool
+- **Bad:** RotatePlugin
+- **Good:** RotateTool
 
 Packages should not have other metadata such as author names or version numbers included in the name. For example:
 
 - **Bad:** Custom Support by Ian
-- **Good:** Custom Support
+- **Good:** CustomSupport
 
-- **Bad:** Printology PLA v3
-- **Good:** Printology PLA
+- **Bad:** PrintologyPLA v3
+- **Good:** PrintologyPLA
 
 Additional guidelines to follow in the future
 
