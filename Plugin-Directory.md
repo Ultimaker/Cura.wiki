@@ -1,4 +1,4 @@
-Plugins are a type of package. They are available through the Ultimaker Cura Toolbox since Cura 3.4.
+Plugins are a type of package. They are available through the Ultimaker Cura Toolbox since Cura 3.4. For more details on packages and their distribution, have a look at [creating packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages)
 
 ## Getting started
 We made some example plugins to help people get started with creating their own plugins. Each of these contains documentation and in-line comments about the functionality of the plugin.
