@@ -21,53 +21,7 @@ For more information about the Ultimaker material support program, please contac
 
 ----
 
-## Internal details
-
-### Package structure
-Packages contain the following structure (either self-created or automatically created by Ultimaker's building tool).
-
-```
-/
-├── files               // All sub-folders are optional, include as needed for your package contents
-│   ├── plugins
-│   │   └── MyPlugin
-│   │       └── ...     // Your plugin contents
-│   │
-│   └── ...             // In the future, more resource types will be possible here
-│
-├── LICENSE             // A typical license file
-│
-├── icon.png            // .png representing your package (typically a logo)
-│
-├── images
-│   └── ...             // .png or .jpg files with screen shots, product photos (for materials), etc.
-│
-└── package.json        // [MANDATORY] This is the only mandatory file, containing important package
-                        // information. See below for structure.
-```
-
-### Package.json
-Below is an example of a package.json file for a package containing a plugin.
-
-```json
-{
-    "author": {
-        "author_id": "ultimaker",
-        "display_name": "Ultimaker B.V.",
-        "email": "plugins@ultimaker.com",
-        "website": "https://github.com/ultimaker"
-    },
-    "description": "An example package containing a plugin.",
-    "display_name": "Example Package",
-    "package_id": "ExamplePackage",
-    "package_type": "plugin",
-    "package_version": "2.2.0",
-    "sdk_version": 4,
-    "website": "https://github.com/ultimaker/exampleplugin"
-}
-```
-
-### Requirements
+## Requirements
 - When installing/installed Cura should never crash (also when there is no network or target application).
 - The package should be compatible with all operating systems Cura supports. In the case of a plugin, it can be 'disabled' by default on certain operating systems, but never crash.
 - The package shouldn't update itself 'outside of' our package infrastructure. We do want to check what gets distributed with Cura.
@@ -79,10 +33,7 @@ Below is an example of a package.json file for a package containing a plugin.
 - Max of 50 MB.
 - The owner of the package should be allowed to use all the software that is in the package.
 
-### SDK Version
-Version 4.0 of Cura will likely bump the SDK version (to 5) meaning plugins will need to be updated in order to function correctly.
-
-### Naming
+## Naming
 Packages should not include the package type. Plugins however can include the plugin type. For example:
 
 - **Bad:** OctoprintPlugin
