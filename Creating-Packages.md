@@ -52,4 +52,4 @@ Additional guidelines to follow in the future
 
 > **Note:** The key difference is that packages may contain plugins, but may contain other resources as well. This means packages are a sort of wrapper for plugins, and shouldn't affect how your plugin works, only how it is distributed to users.
 
-> **Note:** Ultimaker reserves the right to request changes
+> **Note:** Ultimaker reserves the right to request changes via the portal.
