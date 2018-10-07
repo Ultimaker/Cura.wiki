@@ -5,9 +5,9 @@
   * [User data](https://github.com/Ultimaker/Cura/wiki/Cura-Preferences-and-Settings-Locations)
 * [Packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages)
   * [Plugins](https://github.com/Ultimaker/Cura/wiki/Plugin-Directory)
-  * [SDK](https://github.com/Ultimaker/Cura/wiki/SDK)
-    * [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
-    * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
+* [SDK](https://github.com/Ultimaker/Cura/wiki/SDK)
+  * [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
+  * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
 * Core Development
   * [Running Cura from Source](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source)
     * [Running Cura from Source on Windows](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source-on-Windows)
