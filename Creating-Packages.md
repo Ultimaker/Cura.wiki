@@ -19,8 +19,6 @@ To publish a material/quality set, just make a zip archive from a folder contain
 
 For more information about the Ultimaker material support program, please contact plugins@ultimaker.com.
 
-----
-
 ## Requirements
 - When installing/installed Cura should never crash (also when there is no network or target application).
 - The package should be compatible with all operating systems Cura supports. In the case of a plugin, it can be 'disabled' by default on certain operating systems, but never crash.
