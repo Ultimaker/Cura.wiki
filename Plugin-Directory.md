@@ -12,6 +12,9 @@ You can also look into the [plugins directory](https://github.com/Ultimaker/Cura
 
 Even more details can be found on the [Wiki](https://github.com/Ultimaker/Uranium/wiki/Creating-plugins) of the underlying Uranium framework.
 
+## SDK
+For details on how to interact with Cura from your plugin, have a look at our [SDK section](https://github.com/Ultimaker/Cura/wiki/SDK).
+
 ## Checklist
 Plugins have the same [requirements as packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages#requirements).
 
