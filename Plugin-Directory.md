@@ -1,4 +1,4 @@
-Since Cura 2.7 there is a 'plugin browser' in Cura itself. It is renamed to 'Toolbox' in Cura 3.4. You can find it in the menu when you have opened Cura. If you want your plugin to be added to the Toolbox, please contact us via <plugins@ultimaker.com> and we can put it in the Toolbox.
+Plugins are a type of package. They are available through the Ultimaker Cura Toolbox since Cura 3.4.
 
 ## Getting started
 We made some example plugins to help people get started with creating their own plugins. Each of these contains documentation and in-line comments about the functionality of the plugin.
