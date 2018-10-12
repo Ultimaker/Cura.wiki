@@ -11,6 +11,7 @@ of the software.
 - [[Windows|Running Cura from Source on Windows]]
 - [[macOS|Running Cura from Source on macOS]]
 - [[Ubuntu|Running Cura from Source on Ubuntu]]
+- [[openSUSE|Running Cura from Source on openSUSE]]
 
 ## Dependencies
 Each set-up page explains in detail how to install the required
