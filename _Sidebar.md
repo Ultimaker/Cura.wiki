@@ -13,6 +13,7 @@
     * [Windows](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source-on-Windows)
     * [macOS](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source-on-macOS)
     * [Ubuntu](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source-on-Ubuntu)
+    * [openSUSE](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source-on-openSUSE)
   * [QML Best Practices](https://github.com/Ultimaker/Cura/wiki/QML-Best-Practices)
   * [Translations](https://github.com/Ultimaker/Cura/wiki/Translating-Cura)
   * [Settings](https://github.com/Ultimaker/Cura/wiki/Cura-Settings)
