@@ -117,9 +117,8 @@ git clone https://github.com/Ultimaker/fdm_materials.git
 ```
 
 ### Cura
-my fork, so I can easily commit changes later. To simply run it the origin works just as well
 ```
-git clone git@github.com:joba-1/Cura.git
+git clone https://github.com/Ultimaker/Cura.git
 cd Cura
 ln -s /usr/local/bin/CuraEngine .
 ln -s ../fdm_materials fdm_materials
@@ -127,7 +126,6 @@ ln -s ../fdm_materials fdm_materials
 ```
  
 ### Start the app
-and finally...
 ```
 PYTHONPATH=$PWD/../Uranium:$PYTHONPATH python3 cura_app.py
 ```
@@ -135,7 +133,5 @@ PYTHONPATH=$PWD/../Uranium:$PYTHONPATH python3 cura_app.py
 ### Configuration of the app
 The appImage seems to have some things preconfigured, it looked a bit different than this source version.
 * I had to start the app twice to have some working directories and config files.
-* I had to setup my Anycubic Kossel Pulley as deltaBot or Kossel Pro printer with other geometry and nozzle, as usual...
 * There were no materials configured. I had to import them all from the fdm_materials directory.
 * A screen size of 1600x900 is too small. Would be nice to have a display space saving theme. How?
-* more?
