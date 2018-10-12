@@ -40,7 +40,7 @@ sudo python3 setup.py install
 cd ..
 ```
 
-### sipc
+### sip
 ```
 wget https://sourceforge.net/projects/pyqt/files/sip/sip-4.19.13/sip-4.19.13.tar.gz
 tar xzvf sip-4.19.13.tar.gz 
