@@ -29,10 +29,13 @@ Now you can use the public properties on `api`.
 
 ## Change log
 
-### Cura 3.5
+### Cura 3.5.0 (SDK 5)
 * The official Cura API class is made available to make upgrading between versions more stable.
 
-### Cura 3.6
+### Cura 3.5.1 (SDK 5)
+* No SDK changes in this release.
+
+### Cura 3.6 (SDK 5.1?)
 * The [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account) functionality was added to the SDK. Developers can use the API class in Cura to interact with this functionality.
 
 ## Feature requests
