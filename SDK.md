@@ -27,5 +27,13 @@ Now you can use the public properties on `api`.
 * [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
 * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
 
+## Change log
+
+### Cura 3.5
+* The official Cura API class is made available to make upgrading between versions more stable.
+
+### Cura 3.6
+* The [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account) functionality was added to the SDK. Developers can use the API class in Cura to interact with this functionality.
+
 ## Feature requests
 Do you want to stably use a functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
