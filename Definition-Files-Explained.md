@@ -97,7 +97,7 @@ Here we use Ultimaker 3 as an example. In a machine definition file, you will ty
         "has_machine_quality": true,
 
         # The extruder definitions this machine has.
-        # The names are the file names of your extruder definition files without file extensions.
+        # The names are the file names of your extruder definition files without (.def.json) file extensions.
         "machine_extruder_trains":
         {
             "0": "ultimaker3_extruder_left",
