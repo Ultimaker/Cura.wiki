@@ -52,7 +52,7 @@ Before installing the main Cura dependencies, we must first install a few additi
     ```
     $ cd [PROTOBUF PATH]
     $ mkdir build-dir && cd build-dir
-    $ cmake ../cmake
+    $ cmake ../cmake -Dprotobuf_BUILD_TESTS=OFF
     ```
 OR
     ```
