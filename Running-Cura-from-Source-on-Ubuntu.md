@@ -5,8 +5,9 @@
 3. [protobuf](#protobuf)
 4. [Arcus](#arcus)
 5. [Savitar](#savitar)
-6. [CuraEngine](#curaengine)
-7. [Cura & Uranium](#cura--uranium)
+6. [Charon](#charon)
+7. [CuraEngine](#curaengine)
+8. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions are a work in progress and will be updated in the future.
@@ -106,6 +107,23 @@ OR
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
     $ make -j4
     $ sudo make install
+    ```
+
+## Charon
+1. clone the `libCharon` repository to a directory of your choosing (replace `[LIBCHARON PATH]`):
+    ```
+    $ git clone https://github.com/Ultimaker/libCharon.git [LIBCHARON PATH]
+    ```
+2. Go to the repository directory, and create a build directory and switch to it:
+    ```
+    $ cd [LIBCHARON PATH]
+    $ mkdir build && cd build
+    ```
+3. Configure and build `libCharon` using the following commands: 
+    ```
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
+    $ make -j4
+    $ make install
     ```
 
 ## CuraEngine
