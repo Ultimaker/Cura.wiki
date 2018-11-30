@@ -100,11 +100,11 @@ OR
     $ cd [CURAENGINE PATH]
     $ mkdir build && cd build
     ```
-3. Configure and build `CuraEngine` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
+3. Configure and build `CuraEngine` using the following commands: 
     ```
     $ cmake ..
     $ make -j4
-    $ make install
+    $ sudo make install
     ```
 
 ## Cura & Uranium
