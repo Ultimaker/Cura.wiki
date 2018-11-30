@@ -128,7 +128,7 @@ OR
     ```
 5. Add Uranium to the Python path by running the following command:
     ```
-    $ export PYTHONPATH=/Users/i.paschal/Code/Ultimaker/Uranium:${PYTHONPATH}
+    $ export PYTHONPATH=[URANIUM_PATH]:${PYTHONPATH}
     ```
 6. Run Cura with the following command:
     ```
