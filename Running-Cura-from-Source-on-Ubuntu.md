@@ -25,7 +25,7 @@ Before installing the main Cura dependencies, we must first install a few additi
     **Note:** We specify PyQt5's version as 5.10 as the current version.
 
 ## SIP
-1. Download SIP 4.19 [here](https://www.riverbankcomputing.com/software/sip/download) or [here](https://pypi.python.org/pypi/SIP/4.19#downloads).
+1. Download SIP 4.19.2+ [here](https://www.riverbankcomputing.com/software/sip/download) or [here](https://pypi.python.org/pypi/SIP/4.19#downloads).
 2. Extract the archive.
 3. In the Terminal, navigate to the extracted folder:
     ```
