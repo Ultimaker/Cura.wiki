@@ -4,8 +4,9 @@
 2. [SIP](#sip)
 3. [protobuf](#protobuf)
 4. [Arcus](#arcus)
-5. [CuraEngine](#curaengine)
-6. [Cura & Uranium](#cura--uranium)
+5. [Savitar](#savitar)
+6. [CuraEngine](#curaengine)
+7. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions are a work in progress and will be updated in the future.
@@ -88,6 +89,23 @@ OR
 4. Make sure you link Arcus to the Python 3.6 directory by running:
     ```
     $ sudo ln -s /usr/local/lib/python3/dist-packages/Arcus.so /usr/local/lib/python3.6/dist-packages/Arcus.so
+    ```
+
+## Savitar
+1. clone the `libSavitar` repository to a directory of your choosing (replace `[LIBSAVITAR PATH]`):
+    ```
+    $ git clone https://github.com/Ultimaker/libSavitar.git [LIBSAVITAR PATH]
+    ```
+2. Go to the repository directory, and create a build directory and switch to it:
+    ```
+    $ cd [LIBSAVITAR PATH]
+    $ mkdir build && cd build
+    ```
+3. Configure and build `libSavitar` using the following commands: 
+    ```
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
+    $ make -j4
+    $ sudo make install
     ```
 
 ## CuraEngine
