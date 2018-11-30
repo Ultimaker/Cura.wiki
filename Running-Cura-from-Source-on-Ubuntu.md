@@ -17,7 +17,7 @@ Before installing the main Cura dependencies, we must first install a few additi
 1. To install, run the following commands in the Terminal:
     ```
     sudo apt-get install git
-    sudo apt-get install cmake
+    sudo apt-get install cmake zlib1g-dev
     sudo apt-get install python3-scipy python3-pip
     sudo pip3 install pyserial PyQt5==5.10
     ```
@@ -44,7 +44,7 @@ Before installing the main Cura dependencies, we must first install a few additi
     $ git clone https://github.com/google/protobuf.git [PROTOBUF PATH]
     ```
     **Note:** This step assumes you have Git installed. If not, download and install it from [here](https://git-scm.com/download/mac).
-2. After you've cloned the repository, make sure you switch to a branch using at least version 3.2.0:
+2. After you've cloned the repository, make sure you switch to a branch using at least version 3.5.0:
     ```
     $ git checkout 3.5.x
     ```
@@ -52,7 +52,7 @@ Before installing the main Cura dependencies, we must first install a few additi
     ```
     $ cd [PROTOBUF PATH]
     $ mkdir build-dir && cd build-dir
-    $ cmake .
+    $ cmake ..
     ```
 OR
     ```
@@ -81,7 +81,7 @@ OR
     ```
 3. Configure and build `libArcus` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
     ```
-    $ cmake .. 
+    $ cmake ../cmake
     $ make -j4
     $ sudo make install
     ```
