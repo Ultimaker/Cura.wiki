@@ -41,6 +41,7 @@ Now you can use the public properties on `api`.
 ### Cura 4.0 (SDK 6.0.0)
 * The UI has gotten a major overhaul, all plugins doing something with the UI (QML) should be updated.
 * The settings 'Minimum support area' and 'minimum support interface' have been added.
+* Output devices can now specify which type of output they are (USB, networking, cloud).
 * More info to be added soon...
 
 ## Feature requests
