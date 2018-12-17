@@ -38,5 +38,10 @@ Now you can use the public properties on `api`.
 ### Cura 3.6 (SDK 5)
 * The [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account) functionality was added to the SDK. Developers can use the API class in Cura to interact with this functionality. No SDK version change was done as the SDK version is not yet semantic (but will be from the next release onward) and the new functionality is only used by a single plugin from Ultimaker.
 
+### Cura 4.0 (SDK 6.0.0)
+* The UI has gotten a major overhaul, all plugins doing something with the UI (QML) should be updated.
+* The settings 'Minimum support area' and 'minimum support interface' have been added.
+* More info to be added soon...
+
 ## Feature requests
 Do you want to stably use a functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
