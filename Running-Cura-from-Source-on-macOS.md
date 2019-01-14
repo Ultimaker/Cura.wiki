@@ -63,6 +63,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     export PATH="${PYENV_ROOT}/bin:${PATH}"
     export PATH="/Applications/CMake.app/Contents/bin":"${PATH}"
     export PYENV_VIRTUALENVWRAPPER_PREFER_PYVENV="true"
+    source "/usr/bin/virtualenvwrapper.sh"
     export WORKON_HOME="/Users/[USERNAME]/[WORKSPACE]"
     eval "$(pyenv init -)"
     pyenv virtualenvwrapper
