@@ -94,7 +94,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ...you will see that the global version is now set to 3.5.2.
 8. We will now create a virtual workspace for working on Cura. Give it a descriptive name:
     ```
-    $ mkvirtualenv Python_3.5.2-PyQt_5.10 --always-copy
+    $ mkvirtualenv Python_3.5.2-PyQt_5.10 --copies
     ```
     **Note:** We will be installing PyQt 5.10 in the next section.
 
