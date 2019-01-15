@@ -41,12 +41,6 @@ Now you can use the public properties on `api`.
 
 ## Change log
 
-### Cura 4.0.0 BETA (SDK 6.0.0)
-* TODO.
-
-### Cura 3.6.0 (SDK 5)
-* TODO.
-
 ### Cura 3.5.0 (SDK 5)
 * The official Cura API class is made available to make upgrading between versions more stable.
 
