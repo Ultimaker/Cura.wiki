@@ -2,7 +2,7 @@ Cura offers an SDK for plugins to interact with the software. Previously, plugin
 
 ## SDK Versioning
 
-Each Cura release can have changes in its API, and this will be accompanied with a change in the SDK version. In the **Change log** section below, you can find all SDK versions and the corresponding Cura release versions.
+Each Cura release can have changes in its API, and this will be accompanied with a change in the SDK version. In the [Change log](https://github.com/Ultimaker/Cura/wiki/CuraAPI-and-SDK-Versions#change-log) section below, you can find all SDK versions and the corresponding Cura release versions.
 
 Since Cura 4.0, the SDK version starting using semantic versioning, i.e. a number like `1.2.3`. Below is a few examples showing which SDK versions of a plugin is considered _compatible_ with a Cura SDK version:
 
