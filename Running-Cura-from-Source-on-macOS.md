@@ -115,7 +115,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     **Note:** We specify PyQt5's version as 5.10 as the current version.
 
 ## SIP
-1. Download SIP 4.19 from [here](https://pypi.python.org/pypi/SIP/4.19#downloads).
+1. Download SIP 4.19 from [here](https://www.riverbankcomputing.com/software/sip/download).
 2. Extract the archive.
 3. In the Terminal, navigate to the extracted folder:
     ```
