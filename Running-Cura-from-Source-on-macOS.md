@@ -110,7 +110,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
 2. You can then install the dependencies simply using `pip3`:
     ```
-    $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.10 protobuf==3.5.2
+    $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.10 protobuf==3.5.2 requests shapely
     ```
     **Note:** We specify PyQt5's version as 5.10 as the current version.
 
