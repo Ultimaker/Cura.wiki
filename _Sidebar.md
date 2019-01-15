@@ -6,7 +6,7 @@
 * [Packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages)
   * [Plugins](https://github.com/Ultimaker/Cura/wiki/Plugin-Directory)
     * [plugin.json](https://github.com/Ultimaker/Cura/wiki/plugin.json)
-* [CuraAPI and SDK Versions](https://github.com/Ultimaker/Cura/wiki/SDK)
+* [CuraAPI and SDK Versions](https://github.com/Ultimaker/Cura/wiki/CuraAPI-and-SDK-Versions)
   * [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
   * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
 * Core Development
