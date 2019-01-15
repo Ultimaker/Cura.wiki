@@ -1,5 +1,17 @@
 Cura offers an SDK for plugins to interact with the software. Previously, plugins called a variety of Python methods exposed in Cura. From now on, we want to move functionality to an SDK layer that is more stable to use between Cura releases. Internally, this layer is known as `Cura.API`.
 
+## SDK Versioning
+
+Each Cura release can have changes in its API, and this will be accompanied with a change in the SDK version. In the **Change log** section below, you can find all SDK versions and the corresponding Cura release versions.
+
+Since Cura 4.0, the SDK version starting using semantic versioning, i.e. a number like `1.2.3`. Below is a few examples showing which SDK versions of a plugin is considered _compatible_ with a Cura SDK version:
+
+Suppose Cura has SDK version `6.5.0`.
+* Only plugins that support SDK versions `6.5.x` is **compatible** because it's a patch version and it should not contain API-breaking changes.
+* SDK versions such as `6.7.x` and `6.8.x` are **not compatible** with `6.5.0` because they have minor version changes which can introduce new features. Those new features will not be present in `6.5.0`.
+* SDK versions such as `6.1.0` and `6.4.0` are **compatible** because `6.5.0` contains all features in those versoins.
+* SDK versions such as `5.x.y` and `7.a.b` are **not compatible** because their different major version numbers suggest breaking changes in the API.
+
 ## Getting started
 To use the API in your plugin, simply create a new instance of it:
 
