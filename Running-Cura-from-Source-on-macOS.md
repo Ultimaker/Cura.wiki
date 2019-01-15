@@ -209,7 +209,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
 3. Link `CuraEngine` to Cura by running the following command:
     ```
-    $ ln -s $VIRTUAL_ENV/bin/CuraEngine .
+    $ ln -s /usr/local/bin/CuraEngine .
     ```
 4. Link the `fdm_materials` to Cura by running the following command:
     ```
