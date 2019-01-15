@@ -11,4 +11,4 @@
 }
 ```
 
-Note that `supported_sdk_versions` is list of discrete CURA SDK versions the plugin supports. Only the versions specified in the list are considered supported. All other versions are considered NOT supported.
+> Note that `supported_sdk_versions` is list of discrete CURA SDK versions the plugin supports. Only the versions specified in the list are considered supported. All other versions are considered **NOT** supported. The format of each SDK version should be SemVer.
