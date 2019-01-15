@@ -7,7 +7,7 @@
     "version": "1.0.0",          # mandatory, version of the plugin
     "api": 4,                    # deprecated since Cura 4.0, use "supported_sdk_versions" instead
     "supported_sdk_versions": ["2.0.0", "3.0.0", "8.1.0"],  # mandatory, this is a list of Cura SDK versions this plugin supports.
-    "description": "Misc Debugging Tools for Cura"  # mandatory, description of the plugin
+    "description": "My Cura plugin."  # mandatory, description of the plugin
 }
 ```
 
