@@ -19,9 +19,9 @@ Before installing the main Cura dependencies, we must first install a few additi
 1. To install, run the following commands in the Terminal:
     ```
     sudo apt-get install git
-    sudo apt-get install cmake zlib1g-dev Shapely libssl1.0-dev
+    sudo apt-get install cmake zlib1g-dev libssl1.0-dev
     sudo apt-get install python3-scipy python3-pip
-    sudo pip3 install pyserial PyQt5==5.10
+    sudo pip3 install pyserial PyQt5==5.10 shapely
     ```
     **Note:** We specify PyQt5's version as 5.10 as the current version.
 
