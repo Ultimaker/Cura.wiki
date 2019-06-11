@@ -32,7 +32,7 @@ For compiling the libraries on Windows, Microsoft Visual Studio C++ is required.
 ## MinGW-w64
 MinGW-w64 is needed if you are building the CuraEngine. If only the libraries are being compiled, this can be skipped.
 1. Download mingw-w64 from [here](https://sourceforge.net/projects/mingw-w64).
-2. Run the installer. The architecture should be left as i686 (aka x86).
+2. Run the installer. The architecture should be left as i686 (aka x86). The threading architecture should be posix (pthread).
 3. Add MinGW to the PATH environment containg the `bin` directory (ex: `C:/Program Files (x86)/mingw-w64/i686-8.1.0-posix-dwarf-rt_v6-rev0/mingw32/bin`).
 
 ## Git (Optional)
@@ -45,10 +45,10 @@ Git is recommended for cloning the other repositiories using the command line. G
 The libraries are supported on Python 3.5, but require 3.5.2 for the `TYPE_ENABLED` import in `typing`.
 1. Download Python 3.5.X from [here (3.5.2)](https://www.python.org/downloads/release/python-352/), [here (3.5.3)](https://www.python.org/downloads/release/python-353/), or [here (3.5.4)](https://www.python.org/downloads/release/python-354/). A 32-bit version should be used.
 2. Before using `Install Now` or `Customize installation`, check `Add Python 3.5 to PATH` so it can be referenced in the command line.
-3. Verify the install of Python by opening up a command window and typing `python --version`. Also verify that `pip3` (the tool for installing packages) is installed by typing `pip3 --version`. If either of them aren't working, make sure the Windows `PATH` variable contains both the root directory of Python (like `%localappdata%/Programs/Python/Python35/`) and the `Scripts` folder (like `%localappdata%/Programs/Python/Python35/Scripts`).
+3. Verify the install of Python by opening up a command window and typing `python --version`. Also verify that `pip3` (the tool for installing packages) is installed by typing `python -m pip --version`. If either of them aren't working, make sure the Windows `PATH` variable contains both the root directory of Python (like `%localappdata%/Programs/Python/Python35/`) and the `Scripts` folder (like `%localappdata%/Programs/Python/Python35/Scripts`).
 4. Install the required libraries using:
     ```
-    $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.10 requests
+    $ python -m pip install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.10 requests
     ```
     **Note:** PyQt5 Version 5.10 is specificly required.
 5. Download the Shapely library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) using the `cp35‑cp35m‑win32.whl` version for 32-bit installs and the `cp35‑cp35m‑win_amd64.whl` version for 64-bit installs. It can be installed using `pip3 install [WHL FILE]` in the command line.
