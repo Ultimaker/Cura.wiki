@@ -1,1 +1,257 @@
-Coming soon!
+### Contents
+
+1. [Microsoft Visual Studio](#microsoft-visual-studio)
+2. [CMake](#cmake)
+3. [mingw-w64](#mingw-w64)
+4. [Git (Optional)](#git-optional)
+5. [Python 3.5.2](#python-352)
+7. [Compiled Libraries](#compiling-libraries)
+8. [Uranium](#uranium)
+9. [CuraEngine](#curaengine)
+10. [Cura](#cura)
+
+## Microsoft Visual Studio
+For compiling the libraries on Windows, Microsoft Visual Studio C++ is required. Microsoft Visual Studio 2015 (14) is supported, although newer versions like 2017 (15) and 2019 may work.
+
+### Microsoft Visual Studio 2015 (Recommended)
+1. Download Microsoft Visual Studio from [here (Web Installer)](https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409) or 
+[here (ISO Image)](https://go.microsoft.com/fwlink/?LinkId=615448&clcid=0x409).
+2. Run the installer. To save on space, Custom can be selected with only `Visual C++` selected in Programming Languages. The complete installation will be large (>12 GB) and will take a while to complete.
+
+### Microsoft Visual Studio 2019
+1. Download Microsoft Visual Studio from [here (Web Installer)](https://visualstudio.microsoft.com/). The free version is the Community edition.
+2. Run the web installer. It will take some time to download everything needed.
+3. When the installer loads, check `Desktop development with C++` under `Windows`. The complete installation will be large (>6 GB) and will take a while to complete.
+
+## CMake
+1. Download CMake for Windows "win64-x64" from [here](https://cmake.org/download/).
+2. Run the installer.
+3. When selecting the PATH option, select either `Add CMake to system PATH for all users` or `Add CMake to the system PATH for the current user`. The allows the `cmake` command to be run from the command line.
+4. Verify the installation of CMake by opening up a command window and typing `cmake --version`.
+
+## MinGW-w64
+MinGW-w64 is needed if you are building the CuraEngine. If only the libraries are being compiled, this can be skipped.
+1. Download mingw-w64 from [here](https://sourceforge.net/projects/mingw-w64).
+2. Run the installer. The architecture should be left as i686 (aka x86).
+3. Add MinGW to the PATH environment containg the `bin` directory (ex: `C:/Program Files (x86)/mingw-w64/i686-8.1.0-posix-dwarf-rt_v6-rev0/mingw32/bin`).
+
+## Git (Optional)
+Git is recommended for cloning the other repositiories using the command line. Git is not required since all of the files can be downloaded repositories.
+1. Download Git for Windows from [here](https://git-scm.com/downloads).
+2. Run the installer. Select either `Git from command line and also from 3rd-party software` (default) or `Use Git and optional Unix tools from the Command Prompt` are selected in the `Adjusting your PATH environment` section.
+3. Verify the installation of git by opening up a command window and typing `git --version`.
+
+## Python 3.5.2
+The libraries are supported on Python 3.5, but require 3.5.2 for the `TYPE_ENABLED` import in `typing`.
+1. Download Python 3.5.X from [here (3.5.2)](https://www.python.org/downloads/release/python-352/), [here (3.5.3)](https://www.python.org/downloads/release/python-353/), or [here (3.5.4)](https://www.python.org/downloads/release/python-354/). A 32-bit version should be used.
+2. Before using `Install Now` or `Customize installation`, check `Add Python 3.5 to PATH` so it can be referenced in the command line.
+3. Verify the install of Python by opening up a command window and typing `python --version`. Also verify that `pip3` (the tool for installing packages) is installed by typing `pip3 --version`. If either of them aren't working, make sure the Windows `PATH` variable contains both the root directory of Python (like `%localappdata%/Programs/Python/Python35/`) and the `Scripts` folder (like `%localappdata%/Programs/Python/Python35/Scripts`).
+4. Install the required libraries using:
+    ```
+    $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.10 requests
+    ```
+    **Note:** PyQt5 Version 5.10 is specificly required.
+5. Download the Shapely library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) using the `cp35‑cp35m‑win32.whl` version for 32-bit installs and the `cp35‑cp35m‑win_amd64.whl` version for 64-bit installs. It can be installed using `pip3 install [WHL FILE]` in the command line.
+
+## Compiled Libraries
+Compiling the libraries requires using the `Developer Command Prompt` that is installed with Microsoft Visual Studio. This allows the `nmake` command to be used. Since compling some of the libraries requires referencing other libraries, the steps will us a `C:/dev` directory. Any directory can be used as long as the changes are made when running the commands.
+
+### Protobuf
+1. Download Protobuf 3.0.0 from [here](https://github.com/google/protobuf/archive/v3.0.0.zip).
+2. Extract it to `C:/dev` so it creates a `C:/dev/protobuf-3.0.0` directory.
+3. Navigate to the `protobuf-3.0.0` directory:
+    ```
+    $ cd C:/dev/protobuf-3.0.0
+    ```
+4. Create the build and install directories.
+    ```
+    $ mkdir install_dir
+    $ mkdir cmake_build && cd cmake_build
+    ```
+5. Build and install Protobuf:
+    ```
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_INSTALL_LIBDIR=lib -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ../cmake
+    $ nmake
+    $ nmake install
+    ```
+
+### SIP
+1. Download SIP 4.19 from [here](https://www.riverbankcomputing.com/software/sip/download).
+2. Extract it to `C:/dev` so it creates a `C:/dev/sip-4.19` directory. The last part of the version should be removed from the name. 
+3. Navigate to the `sip-4.19` directory:
+    ```
+    cd C:/dev/sip-4.19
+    ```
+4. Build and install SIP:
+    ```
+    $ python configure.py
+    $ nmake
+    $ nmake install
+    ```
+
+### Arcus
+1. Clone the `libArcus` repository:
+    ```
+    $ git clone https://github.com/Ultimaker/libArcus.git C:/dev/libArcus
+    ```
+2. Navigate to the `libArcus` directory:
+    ```
+    $ cd C:/dev/libArcus
+    ```
+3. Create the build directory:
+    ```
+    $ mkdir install_dir
+    $ mkdir build && cd build
+    ```
+4. Set the environment variables for Protobuf:
+    ```
+    $ set PROTOBUF_SRC=C:/dev/protobuf-3.0.0/
+    $ set PROTOBUF_INSTALL=%PROTOBUF_SRC%/install_dir/
+    ```
+5. Build and install `libArcus`:
+    ```
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_INSTALL%/lib/libprotobuf.lib  -DPROTOBUF_INCLUDE_DIR=%PROTOBUF_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_INSTALL%/bin/protoc.exe -DBUILD_EXAMPLES=OFF -DBUILD_STATIC=ON -DMSVC_STATIC_RUNTIME=ON -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
+    $ nmake
+    $ nmake install
+    ```
+
+### Savitar
+1. Clone the `libSavitar` repository:
+    ```
+    $ git clone https://github.com/Ultimaker/libSavitar.git C:/dev/libSavitar
+    ```
+2. Navigate to the `libSavitar` directory:
+    ```
+    $ cd C:/dev/libSavitar
+    ```
+3. Create the build and install directories:
+    ```
+    $ mkdir install_dir
+    $ mkdir build && cd build
+    ```
+4. Build and install `libSavitar`:
+    ```
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DBUILD_STATIC=ON -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
+    $ nmake
+    $ nmake install
+    ```
+
+### Charon
+1. Clone the `libCharon` repository:
+    ```
+    $ git clone https://github.com/Ultimaker/libCharon.git C:/dev/libCharon
+    ```
+2. Navigate to the `libCharon` directory:
+    ```
+    $ cd C:/dev/libCharon
+    ```
+3. Create the build and install directories:
+    ```
+    $ mkdir install_dir
+    $ mkdir build && cd build
+    ```
+4. Build and install `libCharon`:
+    ```
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
+    $ nmake
+    $ nmake install
+    ```
+
+## Uranium
+Uranium, or `UM`, is a required library, but does not need to be compiled.
+1. Clone the `Uranium` repository:
+    ```
+    $ git clone https://github.com/Ultimaker/Uranium.git C:/dev/Uranium
+    ```
+2. Add the `Uranium` directory to your `PYTHONPATH` environment variable. It can be done with the following command, even if `PYTHONPATH` is not set up:
+    ```
+    set PYTHONPATH=%PYTHONPATH%;C:\dev\Uranium
+    ```
+If you decide to add `UM` to the main Python install, the contents of the `plugins` and `resources` directories will need to be copied to the `C:/dev/Cura/plugins` and `C:/dev/Cura/resources` directories respectively when the `Cura` repository is cloned.
+
+## CuraEngine
+1. Download Protobuf 3.0.0 from [here](https://github.com/google/protobuf/archive/v3.0.0.zip).
+2. Extract it to `C:/dev` with a `-mingw` suffix so it creates a `C:/dev/protobuf-3.0.0-mingw` directory.
+3. Navigate to the `protobuf-3.0.0-mingw` directory:
+    ```
+    $ cd C:/dev/protobuf-3.0.0-mingw
+    ```
+4. Create the build and install directories.
+    ```
+    $ mkdir install_dir
+    $ mkdir cmake_build && cd cmake_build
+    ```
+5. Build and install Protobuf:
+    ```
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_PREFIX_PATH=../install_dir -DCMAKE_INSTALL_LIBDIR=lib -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_FLAGS="-std=c++11" -DCMAKE_BUILD_TYPE=Release -G "MinGW Makefiles" ../cmake
+    $ mingw32-make
+    $ mingw32-make install
+    ```
+6. Clone the `libArcus` repository with a `-mingw` suffix:
+    ```
+    $ git clone https://github.com/Ultimaker/libArcus.git C:/dev/libArcus-mingw
+    ```
+7. Navigate to the `libArcus-mingw` directory:
+    ```
+    $ cd C:/dev/libArcus-mingw
+    ```
+8. Create the build directory:
+    ```
+    $ mkdir install_dir
+    $ mkdir build && cd build
+    ```
+9. Set the environment variables for Protobuf:
+    ```
+    $ set PROTOBUF_MINGW_SRC=C:/dev/protobuf-3.0.0-mingw/
+    $ set PROTOBUF_MINGW_INSTALL=%PROTOBUF_MINGW_SRC%/install_dir/
+    ```
+10. Build and install `libArcus`:
+    ```
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DPROTOBUF_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc -DBUILD_EXAMPLES=OFF -DBUILD_STATIC=ON -DBUILD_PYTHON=OFF -DCMAKE_BUILD_TYPE=Release -G "MinGW Makefiles" ..
+    $ mingw32-make
+    $ mingw32-make install
+11. Clone the `CuraEngine` repository:
+    ```
+    $ git clone https://github.com/Ultimaker/CuraEngine.git C:/dev/CuraEngine
+    ```
+12. Navigate to the `CuraEngine` directory:
+    ```
+    $ cd C:/dev/CuraEngine
+    ```
+13. Create the build and install directories.
+    ```
+    $ mkdir install_dir
+    $ mkdir cmake_build && cd cmake_build
+    ```
+14. Set the environment variables for Arcus:
+    ```
+    $ set ARCUS_DIR=C:/dev/libArcus-mingw/install_dir/lib/cmake/Arcus
+    ```
+15. Build and install `CuraEngine`:
+    ```
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -DArcus_DIR=%ARCUS_DIR% -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DProtobuf_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -G "MinGW Makefiles" ..
+    $ mingw32-make
+    $ mingw32-make install
+    ```
+
+## Cura
+1. Clone the `Cura` repository:
+    ```
+    $ git clone https://github.com/Ultimaker/Cura.git C:/dev/Cura
+    ```
+2. Clone the `fdm_materials` in the `resources/materials` directory of `Cura`:
+    ```
+    $ git clone https://github.com/Ultimaker/fdm_materials.git C:/dev/Cura/resources/materials
+    ```
+3. Navigate to the `Cura` directory:
+    ```
+    $ cd "C:/dev/Cura"
+    ```
+3. Add the `CuraEngine` executable:
+    ```
+    $ copy "C:\dev\CuraEngine\install_dir\bin\CuraEngine.exe" CuraEngine.exe
+    ```
+4. Run Cura:
+    ```
+    $ python cura_app.py
+    ```
