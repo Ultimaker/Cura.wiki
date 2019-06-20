@@ -21,7 +21,8 @@ For compiling the libraries on Windows, Microsoft Visual Studio C++ is required.
 ### Microsoft Visual Studio 2019
 1. Download Microsoft Visual Studio from [here (Web Installer)](https://visualstudio.microsoft.com/). The free version is the Community edition.
 2. Run the web installer. It will take some time to download everything needed.
-3. When the installer loads, check `Desktop development with C++` under `Windows`. The complete installation will be large (>6 GB) and will take a while to complete.
+3. When the installer loads, check `Desktop development with C++` under `Windows`. Also select `MSVC v140 - VS 2015 C++ build tools (v14.00)` under `Installation details`. The complete installation will be large (>6 GB) and will take a while to complete.
+4. When building files (using cmake or nmake) in the steps below be sure to use the 'VS2015 x64 Native Tools Command Prompt'. This ensures that the Visual Studio 2015 build tools are used.  
 
 ## CMake
 1. Download CMake for Windows "win64-x64" from [here](https://cmake.org/download/).
