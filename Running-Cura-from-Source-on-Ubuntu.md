@@ -81,12 +81,14 @@ OR
     $ cd [LIBARCUS PATH]
     $ mkdir build && cd build
     ```
-3. Configure and build `libArcus` using the following commands (make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment): 
+3. Configure and build `libArcus` using the following commands:  
     ```
     $ cmake ..
     $ make -j4
     $ sudo make install
     ```
+**Note:** if you are using virtual environments make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment.
+
 4. Make sure you link Arcus to the Python 3.6 directory by running:
     ```
     $ sudo ln -s /usr/local/lib/python3/dist-packages/Arcus.so /usr/local/lib/python3.6/dist-packages/Arcus.so
