@@ -32,8 +32,8 @@ For more information about the Ultimaker material support program, please contac
 ## Naming
 Packages should not include the package type. Plugins however can include the plugin type. For example:
 
-- **Bad:** OctoprintPlugin
-- **Good:** OctoprintIntegration
+- **Bad:** WebPrintingPlugin
+- **Good:** WebPrintingIntegration
 
 - **Bad:** RotatePlugin
 - **Good:** RotateTool
@@ -43,8 +43,8 @@ Packages should not have other metadata such as author names or version numbers 
 - **Bad:** Custom Support by Ian
 - **Good:** CustomSupport
 
-- **Bad:** PrintologyPLA v3
-- **Good:** PrintologyPLA
+- **Bad:** FilamentHousePLA v3 (Updated)
+- **Good:** FilamentHousePLA
 
 Additional guidelines to follow in the future
 
