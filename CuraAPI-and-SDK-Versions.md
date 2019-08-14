@@ -54,7 +54,16 @@ Now you can use the public properties on `api`.
 * The UI has gotten a major overhaul, all plugins doing something with the UI (QML) should be updated.
 * The settings 'Minimum support area' and 'minimum support interface' have been added.
 * Output devices can now specify which type of output they are (USB, networking, cloud).
-* More info to be added soon...
+* New login functionality with an Ultimaker Account was added.
+
+### Cura 4.1 (SDK 6.1.0)
+* In order to connect Cura to printers, plug-ins can use the DiscoveredPrintersModel. The plug-in finds a bunch of printers, user can select a printer and then the plug-in can register the printer in Cura and make it active.
+* The flow when first time users run Ultimaker Cura has changed. Now it shows a wizard-like dialog showing some pages one after the other. If a plug-in wants to make use of it, the best option is to create a model based on the WelcomePagesModel (as an example, take a look at AddPrinterPagesModel).
+
+### Cura 4.2 (SDK 6.2.0)
+* Orthogonal view has been added and plug-ins can display things differently depending on this view.
+* There is now a list model for all the objects on the build plate: ObjectsModel.
+* New settings were added to control the flow of different parts of the prints, such as infill, walls, skin, and so on. The print profiles can now make use of these settings.
 
 ## Feature requests
 Do you want to stably use a functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
