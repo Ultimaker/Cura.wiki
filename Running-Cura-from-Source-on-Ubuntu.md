@@ -125,7 +125,7 @@ OR
     $ cd [LIBCHARON PATH]
     $ mkdir build && cd build
     ```
-3. Configure and build `libCharon` using the following commands: 
+3. Configure and build `libCharon` using the following commands. We'll use pip3 to install the library to prevent file ownership problems associated with a `sudo make install`: 
     ```
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
     $ make -j4
