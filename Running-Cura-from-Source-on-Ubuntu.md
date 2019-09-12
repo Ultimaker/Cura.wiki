@@ -26,6 +26,10 @@ Before installing the main Cura dependencies, we must first install a few additi
     **Note:** We specify PyQt5's version as 5.10 as the current version.
 
 ## SIP
+0. Remove the SIP package that might be in your python environment:
+    ```
+    $ pip3 uninstall sip
+    ```
 1. Download SIP 4.19.2+ [here](https://www.riverbankcomputing.com/software/sip/download) or [here](https://pypi.python.org/pypi/SIP/4.19#downloads).
 2. Extract the archive.
 3. In the Terminal, navigate to the extracted folder:
@@ -54,7 +58,7 @@ Before installing the main Cura dependencies, we must first install a few additi
     ```
     $ cd [PROTOBUF PATH]
     $ mkdir build-dir && cd build-dir
-    $ cmake ../cmake -Dprotobuf_BUILD_TESTS=OFF
+    $ cmake ../cmake -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_FLAGS=-fPIC
     ```
 OR
     ```
@@ -125,8 +129,15 @@ OR
     ```
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
     $ make -j4
-    $ make install
+    $ pip3 install ..
     ```
+
+## Binary dependencies
+
+    ```
+    $ pip3 install trimesh
+    ```
+
 
 ## CuraEngine
 1. Clone the `CuraEngine` repository to a directory of your choosing (replace `[CURAENGINE PATH]`):
@@ -171,5 +182,5 @@ OR
     ```
 6. Run Cura with the following command:
     ```
-    $ python cura_app.py
+    $ python3 cura_app.py
     ```
