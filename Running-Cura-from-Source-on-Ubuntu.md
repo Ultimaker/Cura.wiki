@@ -21,7 +21,7 @@ Before installing the main Cura dependencies, we must first install a few additi
     sudo apt-get install git
     sudo apt-get install cmake zlib1g-dev libssl1.0-dev
     sudo apt-get install python3-scipy python3-pip
-    sudo pip3 install pyserial PyQt5==5.10 shapely zeroconf
+    sudo pip3 install pyserial PyQt5==5.10 shapely zeroconf trimesh
     ```
     **Note:** We specify PyQt5's version as 5.10 as the current version.
 
@@ -68,7 +68,7 @@ OR
 OR
     Install cmake-gui .
 
-4. In the newly created `CMakeCache.txt` file, change the `CMAKE_CXX_FLAGS:FLAGS` property to `-fPIC`.
+4. In the newly created `CMakeCache.txt` file, make sure the `CMAKE_CXX_FLAGS:FLAGS` property is set to `-fPIC`.
 5. Build `protobuf`:
     ```
     $ make
@@ -131,13 +131,6 @@ OR
     $ make -j4
     $ pip3 install ..
     ```
-
-## Binary dependencies
-
-    ```
-    $ pip3 install trimesh
-    ```
-
 
 ## CuraEngine
 1. Clone the `CuraEngine` repository to a directory of your choosing (replace `[CURAENGINE PATH]`):
