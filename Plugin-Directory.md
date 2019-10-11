@@ -1,4 +1,4 @@
-Plugins are a type of package. They are available through the Ultimaker Cura Toolbox since Cura 3.4. For more details on packages and their distribution, have a look at [creating packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages)
+Plugins are a type of package. They are available through the Ultimaker Cura Marketplace since Cura 3.4. For more details on packages and their distribution, have a look at [creating packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages)
 
 ## Getting started
 We made some example plugins to help people get started with creating their own plugins. Each of these contains documentation and in-line comments about the functionality of the plugin.
@@ -23,7 +23,7 @@ See the following examples of plugins for more coding details:
 
 * [OctoPrint Plugin](https://github.com/fieldofview/OctoPrintPlugin): Send print jobs directly to OctoPrint and monitor their progress in Cura.
 * [Print Cost Calculator](https://github.com/nallath/PrintCostCalculator): adds an extra window that shows the print cost
-* [Post Processing Plugin](https://github.com/nallath/PostProcessingPlugin): allows for user created scripts for post processing
+* [Post Processing Plugin](https://github.com/nallath/PostProcessingPlugin): allows for user-created scripts for post-processing
 * [Barbarian Plugin](https://github.com/nallath/BarbarianPlugin): allows to quickly convert models in inches to metric
 * [Auto orientation](https://github.com/nallath/CuraOrientationPlugin): Calculate the optimal orientation for a model.
 * [X3G Writer](https://github.com/Ghostkeeper/X3GWriter): Adds support for exporting X3G files.
