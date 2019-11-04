@@ -1,17 +1,35 @@
 ### Contents
 
-1. [Additional Dependencies](#additional-dependencies)
-2. [SIP](#sip)
-3. [protobuf](#protobuf)
-4. [Arcus](#arcus)
-5. [Savitar](#savitar)
-6. [Charon](#charon)
-7. [CuraEngine](#curaengine)
-8. [Cura & Uranium](#cura--uranium)
+1. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
+2. [Additional Dependencies](#additional-dependencies)
+3. [SIP](#sip)
+4. [protobuf](#protobuf)
+5. [Arcus](#arcus)
+6. [Savitar](#savitar)
+7. [Charon](#charon)
+8. [CuraEngine](#curaengine)
+9. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions are a work in progress and will be updated in the future.
 - These instructions use bracketed text in all-capitals to signify places where you should type your own information. For example, a path might be written as: `~/[USERNAME]` or `[PATH TO CURA REPO]` and should have the text (including brackets) be replaced.
+
+## Cura-build CMake workflow
+You can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
+1. Clone the [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository.
+2. Create a `build` subdirectory in that repository.
+3. Open CMake and point its source directory to your `cura-build-environment` repository and the build directory to the `build` subdirectory.
+4. Configure and generate. Use the GCC make files to compile these.
+5. Open a terminal and run `make` in the build directory. If all goes well, this should build all dependencies.
+6. Run `make install` to install the dependencies.
+7. Clone the [cura-build](https://github.com/Ultimaker/cura-build) repository.
+8. Create a `build` subdirectory in that repository.
+9. Open CMake and point its source directory to your `cura-build` repository and the build directory to the `build` subdirectory.
+10. Configure and generate. Use the GCC make files to compile these.
+11. Open a terminal and run `make` in the build directory. If all goes well, this should build Cura's main components.
+12. Find your source folders in the `-prefix` subdirectories of the `build` directory.
+
+If this workflow doesn't work out for you, you can proceed below by installing the dependencies manually.
 
 ## Additional Dependencies
 Before installing the main Cura dependencies, we must first install a few additional dependencies.
