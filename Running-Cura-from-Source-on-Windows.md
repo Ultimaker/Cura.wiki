@@ -4,7 +4,8 @@
 2. [CMake](#cmake)
 3. [mingw-w64](#mingw-w64)
 4. [Git (Optional)](#git-optional)
-5. [Python 3.5.2](#python-352)
+5. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
+6. [Python 3.5.2](#python-352)
 7. [Compiled Libraries](#compiling-libraries)
 8. [Uranium](#uranium)
 9. [CuraEngine](#curaengine)
@@ -41,6 +42,23 @@ Git is recommended for cloning the other repositiories using the command line. G
 1. Download Git for Windows from [here](https://git-scm.com/downloads).
 2. Run the installer. Select either `Git from command line and also from 3rd-party software` (default) or `Use Git and optional Unix tools from the Command Prompt` are selected in the `Adjusting your PATH environment` section.
 3. Verify the installation of git by opening up a command window and typing `git --version`.
+
+## Cura-build CMake workflow
+At this point, you can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
+1. Clone the [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository.
+2. Create a `build` subdirectory in that repository.
+3. Open CMake and point its source directory to your `cura-build-environment` repository and the build directory to the `build` subdirectory.
+4. Configure and generate. Use the NMake make files to compile these.
+5. Open a terminal and run NMake in the build directory. If all goes well, this should build all dependencies.
+6. Run `nmake install` to install the dependencies.
+7. Clone the [cura-build](https://github.com/Ultimaker/cura-build) repository.
+8. Create a `build` subdirectory in that repository.
+9. Open CMake and point its source directory to your `cura-build` repository and the build directory to the `build` subdirectory.
+10. Configure and generate. Use the NMake make files to compile these.
+11. Open a terminal and run NMake in the build directory. If all goes well, this should build Cura's main components.
+12. Find your source folders in the `-prefix` subdirectories of the `build` directory.
+
+If this workflow doesn't work out for you, you can proceed below by installing the dependencies manually.
 
 ## Python 3.5.2
 The libraries are supported on Python 3.5, but require 3.5.2 for the `TYPE_ENABLED` import in `typing`.
