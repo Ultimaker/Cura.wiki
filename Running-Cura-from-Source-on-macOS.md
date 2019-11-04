@@ -4,13 +4,14 @@
 2. [CMake & Command Line Tools](#cmake--command-line-tools)
 3. [Homebrew](#homebrew)
 4. [Python 3.5.2 & Virtual Environments](#python-352--virtual-environments)
-5. [Additional Libraries](#additional-libraries)
-6. [SIP](#sip)
-7. [Arcus](#arcus)
-8. [Savitar](#savitar)
-9. [Charon](#charon)
-10. [CuraEngine](#curaengine)
-11. [Cura & Uranium](#cura--uranium)
+5. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
+6. [Additional Libraries](#additional-libraries)
+7. [SIP](#sip)
+8. [Arcus](#arcus)
+9. [Savitar](#savitar)
+10. [Charon](#charon)
+11. [CuraEngine](#curaengine)
+12. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
@@ -103,6 +104,24 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
     $ deactivate
     ```
+
+## Cura-build CMake workflow
+At this point, you can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
+1. Clone the [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository.
+2. Create a `build` subdirectory in that repository.
+3. Open CMake and point its source directory to your `cura-build-environment` repository and the build directory to the `build` subdirectory.
+4. Configure and generate. Use the GCC make files to compile these.
+5. Open a terminal and run `make` in the build directory. If all goes well, this should build all dependencies.
+6. Run `make install` to install the dependencies.
+7. Clone the [cura-build](https://github.com/Ultimaker/cura-build) repository.
+8. Create a `build` subdirectory in that repository.
+9. Open CMake and point its source directory to your `cura-build` repository and the build directory to the `build` subdirectory.
+10. Configure and generate. Use the GCC make files to compile these.
+11. Open a terminal and run `make` in the build directory. If all goes well, this should build Cura's main components.
+12. Find your source folders in the `-prefix` subdirectories of the `build` directory.
+
+If this workflow doesn't work out for you, you can proceed below by installing the dependencies manually.
+
 ## Additional Libraries
 1. Make sure you're in your `pyenv` workspace by running (replace `[VIRTUALENV]` with the name supplied in step 8 above:
     ```
