@@ -70,5 +70,12 @@ Now you can use the public properties on `api`.
 * There is now a list model for all the objects on the build plate: ObjectsModel.
 * New settings were added to control the flow of different parts of the prints, such as infill, walls, skin, and so on. The print profiles can now make use of these settings.
 
+### Cura 4.3 (SDK 6.3.0)
+* Some modifications have been made to be able to select a single triangle in a model. (Used for instance in the 'lay flat by face' option.)
+* Architectural changes to allow display information about peripherals in the printer output device.
+
+### Cura 4.4 (SDK 7.0.0)
+* Major refactor to the Container system, which had to result in API rework to facilitate the Intent profiles. (For a lot of actions, instead of `...Manager`, please now use `ContainerTree`.)
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
