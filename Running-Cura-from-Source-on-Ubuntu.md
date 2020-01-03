@@ -48,6 +48,7 @@ Before installing the main Cura dependencies, we must first install a few additi
     ```
     $ pip3 uninstall sip
     ```
+Make sure this step completes successfully: either nothing has to be done because sip isn't installed, or the uninstall completed successfully. You may need `sudo pip3 uninstall sip` in case you run into permission problems.
 1. Download SIP 4.19.2+ [here](https://www.riverbankcomputing.com/software/sip/download) or [here](https://pypi.python.org/pypi/SIP/4.19#downloads).
 2. Extract the archive.
 3. In the Terminal, navigate to the extracted folder:
