@@ -23,7 +23,7 @@ For compiling the libraries on Windows, Microsoft Visual Studio C++ is required.
 1. Download Microsoft Visual Studio from [here (Web Installer)](https://visualstudio.microsoft.com/). The free version is the Community edition.
 2. Run the web installer. It will take some time to download everything needed.
 3. When the installer loads, check `Desktop development with C++` under `Windows`. Also select `MSVC v140 - VS 2015 C++ build tools (v14.00)` under `Installation details`. The complete installation will be large (>6 GB) and will take a while to complete.
-4. When building files (using cmake or nmake) in the steps below be sure to use the 'VS2015 x64 Native Tools Command Prompt'. This ensures that the Visual Studio 2015 build tools are used.  
+4. When building files (using cmake or nmake) in the steps below _**be sure to use the 'VS2015 x64 Native Tools Command Prompt'**_. This ensures that the Visual Studio 2015 build tools are used.  
 
 ## CMake
 1. Download CMake for Windows "win64-x64" from [here](https://cmake.org/download/).
@@ -33,7 +33,7 @@ For compiling the libraries on Windows, Microsoft Visual Studio C++ is required.
 
 ## MinGW-w64
 MinGW-w64 is needed if you are building the CuraEngine. If only the libraries are being compiled, this can be skipped.
-1. Download mingw-w64 from [here](https://sourceforge.net/projects/mingw-w64).
+1. Download the mingw-w64 installer (not the zip) from [here](https://sourceforge.net/projects/mingw-w64).
 2. Run the installer. The architecture should be left as i686 (aka x86). The threading architecture should be posix (pthread).
 3. Add MinGW to the PATH environment containg the `bin` directory (ex: `C:/Program Files (x86)/mingw-w64/i686-8.1.0-posix-dwarf-rt_v6-rev0/mingw32/bin`).
 
