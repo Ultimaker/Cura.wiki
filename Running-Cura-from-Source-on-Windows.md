@@ -47,6 +47,7 @@ Git is recommended for cloning the other repositiories using the command line. G
 At this point, you can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
 1. Clone the [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository.
 2. Create a `build` subdirectory in that repository.
+2. Make sure SVN is installed, it seems `cura-build-environment` needs it. [Tortiose-SVN](https://tortoisesvn.net/) (make sure to select the command-line option during installation) seems to work.
 3. Open CMake and point its source directory to your `cura-build-environment` repository and the build directory to the `build` subdirectory.
 4. Configure and generate. Use the NMake make files to compile these.
 5. Open a terminal and run NMake in the build directory. If all goes well, this should build all dependencies.
