@@ -68,7 +68,7 @@ The libraries are supported on Python 3.5, but require 3.5.2 for the `TYPE_ENABL
 3. Verify the install of Python by opening up a command window and typing `python --version`. Also verify that `pip3` (the tool for installing packages) is installed by typing `python -m pip --version`. If either of them aren't working, make sure the Windows `PATH` variable contains both the root directory of Python (like `%localappdata%/Programs/Python/Python35/`) and the `Scripts` folder (like `%localappdata%/Programs/Python/Python35/Scripts`).
 4. Install the required libraries using:
     ```
-    $ python -m pip install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.10 requests
+    $ python -m pip install numpy scipy cryptography colorlog netifaces zeroconf pyserial PyQt5==5.10 requests
     ```
     **Note:** PyQt5 Version 5.10 is specificly required.
 5. Download the Shapely library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) using the `cp35‑cp35m‑win32.whl` version for 32-bit installs and the `cp35‑cp35m‑win_amd64.whl` version for 64-bit installs. It can be installed using `pip3 install [WHL FILE]` in the command line.
