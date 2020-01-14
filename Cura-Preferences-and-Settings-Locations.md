@@ -37,15 +37,15 @@ $User/Library/Application\ Support/Cura/$CURA_VERSION/
 
 ## Linux
 
-* `$USER` is your user's home directory, e.g. `/home/user`.
+* `$HOME` is your user's home directory, e.g. `/home/user`.
 * `$CURA_VERSION` is the current version of Cura that's installed.
 
 **Preferences**
 ``` 
-$USER/.config/cura/$CURA_VERSION/cura.cfg
+$HOME/.config/cura/$CURA_VERSION/cura.cfg
 ```
 
 **Settings**
 ```
-$USER/.local/share/cura/$CURA_VERSION/settings/
+$HOME/.local/share/cura/$CURA_VERSION/settings/
 ```
