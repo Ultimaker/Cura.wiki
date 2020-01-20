@@ -2,22 +2,22 @@ On this page you can find the location of user settings and preferences for each
 
 ## Windows
 
-* `$USER` is your user's home directory, e.g. `C:\Users\user`.
+* `%HOMEPATH%` is your user's home directory, e.g. `C:\Users\user`.
 * `$CURA_VERSION` is the current version of Cura that's installed.
 
 **Settings**
 ```
-$USER/AppData/Roaming/cura/$CURA_VERSION/
+%APPDATA%/cura/$CURA_VERSION/
 ```
 
 **Preferences**
 ```
-$USER/AppData/Roaming/cura/$CURA_VERSION/cura.cfg
+%APPDATA%/cura/$CURA_VERSION/cura.cfg
 ```
 
 **Cache**
 ```
-$USER/AppData/Local/cura/$CURA_VERSION/
+%LOCALAPPDATA%/cura/$CURA_VERSION/
 ```
 
 ## Mac OSX
