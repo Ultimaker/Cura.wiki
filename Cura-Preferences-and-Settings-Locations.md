@@ -2,7 +2,7 @@ On this page you can find the location of user settings and preferences for each
 
 ## Windows
 
-* `$CURA_VERSION` is the current version of Cura that's installed.
+`$CURA_VERSION` is the current version of Cura that's installed.
 
 **Settings**
 ```
