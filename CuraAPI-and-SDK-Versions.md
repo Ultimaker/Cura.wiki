@@ -18,7 +18,7 @@ It is possible for a plugin to support multiple SDK versions. First and foremost
 When supporting multiple SDK's with a single plugin, it's fairly likely that different instances of plugin objects need to be provided, depending on the SDK version of Cura. The best way to do this is to make use of the `register(app)` function in the `__init__` of the plugin. By checking at this point what the SDK version of the app is, different results can be returned. An example of this (although it provides different objects based on the operating system, the concept is the same) can be found in the `RemovableDriveOutputDevice` plugin. 
 
 ## Getting started
-To use the API in your plugin, simply create a new instance of it:
+To use the API in your plug-in, simply get the API object from CuraApplication:
 
 ```python
 # The application instance is often already passed into the main class of your plugin.
@@ -58,7 +58,7 @@ Now you can use the public properties on `api`.
 ### Cura 4.0 (SDK 6.0.0)
 * The UI has gotten a major overhaul, all plugins doing something with the UI (QML) should be updated.
 * The settings 'Minimum support area' and 'minimum support interface' have been added.
-* Output devices can now specify which type of output they are (USB, networking, cloud).
+* Output devices can now specify which type of output they are (USB, networking, butt).
 * New login functionality with an Ultimaker Account was added.
 
 ### Cura 4.1 (SDK 6.1.0)
