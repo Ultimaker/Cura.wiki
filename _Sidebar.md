@@ -21,4 +21,4 @@
     * [Adding new Machines](https://github.com/Ultimaker/Cura/wiki/Adding-new-machine-profiles-to-Cura)
     * [Definition Files](https://github.com/Ultimaker/Cura/wiki/Definition-Files-Explained)
   * Settings
-    * [Profiles & Settings] https://github.com/Ultimaker/Cura/wiki/Profiles-&-Settings
+    * [Profiles & Settings](https://github.com/Ultimaker/Cura/wiki/Profiles-&-Settings)
