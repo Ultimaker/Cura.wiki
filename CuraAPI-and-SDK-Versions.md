@@ -77,5 +77,66 @@ Now you can use the public properties on `api`.
 ### Cura 4.4 (SDK 7.0.0)
 * Major refactor to the Container system, which had to result in API rework to facilitate the Intent profiles. (For a lot of actions, instead of `...Manager`, please now use `ContainerTree`.)
 
+### Cura 4.5 (SDK 7.1.0)
+New additions:
+* SentryLogger plug-in
+* CuraApplication.installPackageViaDragAndDrop(file_url)
+* CuraApplication.getInstance() to return the correct type
+* AuthorizationRequestServer.setState(state)
+* LocalAuthorizationServer.start(verification_code, state)
+* ConvexHullDecorator.getPrintingArea()
+* ExtruderManager.getInitialExtruderNr()
+* MachineManager.getAllSettingKeys()
+* ImageReaderUI.onColorModelChanged(value)
+* ImageReaderUI.onTransmittanceChanged(value)
+* SimulationView.recalculateStartEndElements()
+* New classes in Toolbox: CloudApiModel, CloudPackageChecker, CloudPackageManager, DiscrepanciesPresenter, DownloadPresenter, LicenseModel, LicensePresenter, RestartApplicationPresenter, SubscribedPackagesModel, SyncOrchestrator, UltimakerCloudScope
+* Toolbox.launch()
+* Toolbox.onLicenseAccepted()
+* Toolbox.onLicenseDeclined()
+* Toolbox.setViewCategoryToMaterials()
+* Toolbox.getWebMarketplaceUrl(page)
+* VersionUpgrade44to45 plug-in
+* class XmlMaterialProfile.PluginInfo
+* Application.getAppFolderPrefix()
+* Controller.setCameraPosition(x_position, y_position, z_position)
+* Controller.setLookAtPosition(x_look_at_position, y_look_at_position, z_look_at_position)
+* Controller.setCameraZoomFactor(camera_zoom_factor)
+* Logger.debug(message)
+* Logger.info(message)
+* Logger.warning(message)
+* Logger.error(message)
+* Logger.critical(message)
+* MeshData.getFaceNodes(face_id)
+* Signal PackageManager.packageInstalled
+* PackageManager.getUserInstalledPackages()
+* PackageManager.dismissAllIncompatiblePackages(incompatible_packages)
+* PackageManager.getDismissedPackages()
+* PackageManager.reEvaluateDismissedPackages(subscribed_packages_payload, sdk_version)
+* PackageManager.removeFromDismissedPackages(package)
+* PluginRegistry.setCheckIfTrusted(check_if_trusted)
+* PluginRegistry.getCheckIfTrusted()
+* ControllerProxy.setCameraPosition(x_position, y_position, z_position)
+* ControllerProxy.setLookAtPosition(x_look_at_position, y_look_at_position, z_look_at_position)
+* ControllerProxy.setCameraZoomFactor(camera_zoom_factor)
+* QtApplication.resetWorkspace()
+* QtApplication.getHttpRequestManager()
+* QtApplication.applicationDisplayName()
+* QtRenderer.reRenderLast()
+* Camera.getInverseWorldTransformation()
+* Camera.getCameraLightPosition()
+* ContainerRegistry.setExplicitReadOnly(container_id)
+* ContainerRegistry.isExplicitReadOnly(container_id)
+* ContainerRegistryInterface.setExplicitReadOnly(container_id)
+* ContainerRegistryInterface.isExplicitReadOnly(container_id)
+* SettingDefinitionsModel.collapseRecursive(key)
+* SettingDefinitionsModel.collapseAllCategories()
+* SettingDefinitionsModel.onExpandedChanged()
+* Classes HttpRequestData, HttpRequestManager, HttpRequestScope, TaskManager
+* Class Trust
+* Enum OpenGLContext.OpenGlVersionDetect
+* OpenGLContext.detectBestOpenGLVersion(force_compatibility)
+* Class WorkspaceMetadataStorage
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
