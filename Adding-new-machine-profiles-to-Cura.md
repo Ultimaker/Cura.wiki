@@ -33,6 +33,7 @@ If you want to make a definition for a multi-extrusion printer, have a look at [
  * Other printer definitions can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/definitions)
  * Different extruders can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/extruders)
  * Material and Quality profiles (for the UM3) can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/quality/ultimaker3)
+ * Examples of custom nozzle profiles can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/variants)
 
 ## Publishing
 To publish your new machine definition and qualities, please submit a pull request on the `master` branch of the [Ultimaker/Cura](https://github.com/Ultimaker/Cura) repository.
