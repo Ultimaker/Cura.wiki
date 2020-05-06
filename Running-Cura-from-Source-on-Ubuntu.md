@@ -1,18 +1,22 @@
 ### Contents
 
-1. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
-2. [Additional Dependencies](#additional-dependencies)
-3. [SIP](#sip)
-4. [protobuf](#protobuf)
-5. [Arcus](#arcus)
-6. [Savitar](#savitar)
-7. [Charon](#charon)
-8. [CuraEngine](#curaengine)
-9. [Cura & Uranium](#cura--uranium)
+1. [Introduction](#introduction)
+2. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
+3. [Additional Dependencies](#additional-dependencies)
+4. [SIP](#sip)
+5. [protobuf](#protobuf)
+6. [Arcus](#arcus)
+7. [Savitar](#savitar)
+8. [Charon](#charon)
+9. [CuraEngine](#curaengine)
+10. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions are a work in progress and will be updated in the future.
-- These instructions use bracketed text in all-capitals to signify places where you should type your own information. For example, a path might be written as: `~/[USERNAME]` or `[PATH TO CURA REPO]` and should have the text (including brackets) be replaced.
+- These instructions use bracketed text in all-capitals to signify places where you should type your own information. For example, a path might be written as: `/home/[USERNAME]/` or `[PATH TO CURA REPO]` and should have the text (including brackets) be replaced.
+
+## Introduction
+There are two ways in which you could set up a development environment: Using the individual repositories and linking those together, or by running a CMake script that tries to find all dependencies automatically. Both have advantages and disadvantages. Generally the CMake workflow is more automatic but more error-prone as well, while the alternative requires some more manual typing in the terminal.
 
 ## Cura-build CMake workflow
 You can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
