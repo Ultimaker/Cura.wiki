@@ -22,9 +22,6 @@ Plugins have the same [requirements as packages](https://github.com/Ultimaker/Cu
 See the following examples of plugins for more coding details:
 
 * [OctoPrint Plugin](https://github.com/fieldofview/OctoPrintPlugin): Send print jobs directly to OctoPrint and monitor their progress in Cura.
-* [Print Cost Calculator](https://github.com/nallath/PrintCostCalculator): adds an extra window that shows the print cost
-* [Post Processing Plugin](https://github.com/nallath/PostProcessingPlugin): allows for user-created scripts for post-processing
 * [Barbarian Plugin](https://github.com/nallath/BarbarianPlugin): allows to quickly convert models in inches to metric
 * [Auto orientation](https://github.com/nallath/CuraOrientationPlugin): Calculate the optimal orientation for a model.
 * [X3G Writer](https://github.com/Ghostkeeper/X3GWriter): Adds support for exporting X3G files.
-* [Electric Print Cost Calculator Plugin](https://github.com/zoff99/ElectricPrintCostCalculator): Calculate the electric costs of a print.
