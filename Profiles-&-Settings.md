@@ -1,5 +1,5 @@
 Cura uses a stacked profile system. A schematic overview of this can be seen in the image below.
-![](https://github.com/Ultimaker/Cura/blob/master/docs/Profile%20Stack.png)
+![](https://github.com/Ultimaker/Cura/blob/master/docs/resources/machine_instance.svg)
 
 ## Settings
 Each of the entries in the stack (eg; User, Quality, Material, etc) describes a profile. When we want to find out how much infill percentage should be used ("infill_sparse_density"), we simply ask the extruder stack what value it has. The extruder stack will then ask each of the profiles that it has (in sequence) if they have a value for the requested setting. The first profile to give an answer will define what the result is. 
