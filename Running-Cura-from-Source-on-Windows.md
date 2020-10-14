@@ -61,6 +61,8 @@ At this point, you can make a choice: There is a simplified workflow available t
 
 If this workflow doesn't work out for you, you can proceed below by installing the dependencies manually.
 
+***
+
 ## Python 3.5.2
 The libraries are supported on Python 3.5, but require 3.5.2 for the `TYPE_ENABLED` import in `typing`.
 1. Download Python 3.5.X from [here (3.5.2)](https://www.python.org/downloads/release/python-352/), [here (3.5.3)](https://www.python.org/downloads/release/python-353/), or [here (3.5.4)](https://www.python.org/downloads/release/python-354/).
@@ -73,6 +75,8 @@ The libraries are supported on Python 3.5, but require 3.5.2 for the `TYPE_ENABL
     **Note:** PyQt5 Version 5.10 is specificly required.
 5. Download the Numpy library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy) using the `MKL` version for your Python version (3.5) and using the 64-bit version of the installation for 64-bit installations. It can be installed using `pip3 install [WHL FILE]` in the command line.
 6. Download the Shapely library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) using the `cp35‑cp35m‑win32.whl` version for 32-bit installs and the `cp35‑cp35m‑win_amd64.whl` version for 64-bit installs. It can be installed using `pip3 install [WHL FILE]` in the command line.
+
+***
 
 ## Compiled Libraries
 Compiling the libraries requires using the `Developer Command Prompt` that is installed with Microsoft Visual Studio. This allows the `nmake` command to be used. Since compling some of the libraries requires referencing other libraries, the steps will us a `C:/dev` directory. Any directory can be used as long as the changes are made when running the commands.
@@ -96,6 +100,8 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     $ nmake install
     ```
 
+***
+
 ### SIP
 1. Download SIP 4.19 from [here](https://www.riverbankcomputing.com/software/sip/download).
 2. Extract it to `C:/dev` so it creates a `C:/dev/sip-4.19` directory. The last part of the version should be removed from the name. 
@@ -109,6 +115,8 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     $ nmake
     $ nmake install
     ```
+
+***
 
 ### Arcus
 1. Clone the `libArcus` repository:
@@ -136,6 +144,8 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     $ nmake install
     ```
 
+***
+
 ### Savitar
 1. Clone the `libSavitar` repository:
     ```
@@ -157,6 +167,8 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     $ nmake install
     ```
 
+***
+
 ### Charon
 1. Clone the `libCharon` repository:
     ```
@@ -177,6 +189,62 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     $ nmake
     $ nmake install
     ```
+
+***
+
+### Pynest2D
+1. Clone the Ultimaker `libnest2d` repository:
+    ```
+    $ git clone https://github.com/Ultimaker/libnest2d.git C:/dev/libnest2d
+    ```
+2. Navigate to the `libnest2d` directory:
+    ```
+    $ cd C:/dev/libnest2d
+    ```
+3. Create the build and install directories:
+    ```
+    $ mkdir install_dir
+    $ mkdir build && cd build
+    ```
+4. _(Optional)_ If you already have boost in your system make sure that it doesn't appear when building libnest2D:
+    ```
+    $ set BOOST_ROOT=
+    ```
+5. Build and install libnest2d, instructing it to download and build its dependencies too (-DRP_ENABLE_DOWNLOADING=ON):
+    ```
+    $ cmake .. -DLIBNEST2D_HEADER_ONLY=OFF -DRP_ENABLE_DOWNLOADING=ON -DCMAKE_INSTALL_PREFIX=..\install_dir
+    $ cmake --build . --target install
+    ```
+    **Note:** If you don't want libnest2d to automatically download and install the necessary dependencies (boost, NLopt, Clipper), then remove the flag `-DRP_ENABLE_DOWNLOADING=ON` and make sure you have these dependencies installed in your system
+
+6. Clone the `pynest2d` repository:
+    ```
+    $ git clone https://github.com/Ultimaker/pynest2d.git C:/dev/pynest2d
+    ```
+7. Navigate to the `pynest2d` directory:
+    ```
+    $ cd C:/dev/pynest2d
+    ```
+8. Create the build and install directories:
+    ```
+    $ mkdir install_dir
+    $ mkdir build && cd build
+    ```
+9. Set the required environment variables:
+    ```
+    $ set CLIPPER_PATH=C:\dev\libnest2d\build\dependencies
+    $ set NLopt_PATH=C:\dev\libnest2d\build\dependencies
+    $ set BOOST_ROOT=C:\dev\libnest2d\build\dependencies
+    ```
+    **Note:** If you did not download these dependencies using libnest2d, then set the correct paths in your system
+10. Build and install `pynest2d`:
+    ```
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DLIBNEST2D_INCLUDE_DIRS=C:\dev\libnest2d\install_dir\include -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
+    $ nmake
+    $ nmake install
+    ```
+
+***
 
 ## Uranium
 Uranium, or `UM`, is a required library, but does not need to be compiled.
@@ -254,6 +322,8 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
     $ mingw32-make
     $ mingw32-make install
     ```
+
+***
 
 ## Cura
 1. Clone the `Cura` repository:
