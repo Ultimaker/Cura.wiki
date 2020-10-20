@@ -155,16 +155,30 @@ OR
     ```
 
 ## pynest2d
-1. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
+1. Clone the `libnest2d` repository to a directory of your choosing (replace `[LIBNEST2D PATH]`):
+    ```
+    $ git clone https://github.com/Ultimaker/libnest2d.git [LIBNEST2D PATH]
+    ```
+2. Go to the repository's directory, create a build directory and switch to it.
+    ```
+    cd [LIBNEST2D PATH]
+    mkdir build && cd build
+    ```
+3. Install this library to your environment.
+    ```
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV
+    make install
+    ```
+4. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
     ```
     $ git clone https://github.com/Ultimaker/pynest2d.git [PYNEST2D PATH]
     ```
-2. Go to the repository's directory, create a build directory and switch to it.
+5. Go to the repository's directory, create a build directory and switch to it.
     ```
     $ cd [PYNEST2D PATH]
     $ mkdir build && cd build
     ```
-3. Configure and build `pynest2d` using the following commands:
+6. Configure and build `pynest2d` using the following commands:
     ```
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON ..
     $ make -j4
