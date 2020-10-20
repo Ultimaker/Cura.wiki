@@ -105,7 +105,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ deactivate
     ```
 
-## Cura-build CMake workflow
+## Alternative: Cura-build CMake workflow
 At this point, you can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
 1. Clone the [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository.
 2. Create a `build` subdirectory in that repository.
@@ -194,6 +194,23 @@ If this workflow doesn't work out for you, you can proceed below by installing t
 3. Configure and build `libCharon` using the following commands: 
     ```
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
+    $ make -j4
+    $ make install
+    ```
+
+## pynest2d
+1. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
+    ```
+    $ git clone Ultimaker@github.com:pynest2d [PYNEST2D PATH]
+    ```
+2. Go to the repository's directory, create a build directory and switch to it.
+    ```
+    $ cd [PYNEST2D PATH]
+    $ mkdir build && cd build
+    ```
+3. Configure and build `pynest2d` using the following commands:
+    ```
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON ..
     $ make -j4
     $ make install
     ```
