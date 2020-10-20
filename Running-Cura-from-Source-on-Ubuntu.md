@@ -18,7 +18,7 @@
 ## Introduction
 There are two ways in which you could set up a development environment: Using the individual repositories and linking those together, or by running a CMake script that tries to find all dependencies automatically. Both have advantages and disadvantages. Generally the CMake workflow is more automatic but more error-prone as well, while the alternative requires some more manual typing in the terminal.
 
-## Cura-build CMake workflow
+## Alternative: Cura-build CMake workflow
 You can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
 1. Clone the [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository.
 2. Create a `build` subdirectory in that repository.
@@ -40,8 +40,7 @@ Before installing the main Cura dependencies, we must first install a few additi
 
 1. To install, run the following commands in the Terminal:
     ```
-    sudo apt-get install git
-    sudo apt-get install cmake zlib1g-dev libssl1.0-dev
+    sudo apt-get install git cmake zlib1g-dev libssl1.0-dev libboost-dev libclipper-dev libnlopt-dev
     sudo apt-get install python3-scipy python3-pip
     sudo pip3 install pyserial PyQt5==5.10 shapely zeroconf trimesh
     ```
@@ -139,7 +138,7 @@ OR
     ```
 
 ## Charon
-1. clone the `libCharon` repository to a directory of your choosing (replace `[LIBCHARON PATH]`):
+1. Clone the `libCharon` repository to a directory of your choosing (replace `[LIBCHARON PATH]`):
     ```
     $ git clone https://github.com/Ultimaker/libCharon.git [LIBCHARON PATH]
     ```
@@ -153,6 +152,23 @@ OR
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
     $ make -j4
     $ pip3 install ..
+    ```
+
+## pynest2d
+1. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
+    ```
+    $ git clone https://github.com/Ultimaker/pynest2d.git [PYNEST2D PATH]
+    ```
+2. Go to the repository's directory, create a build directory and switch to it.
+    ```
+    $ cd [PYNEST2D PATH]
+    $ mkdir build && cd build
+    ```
+3. Configure and build `pynest2d` using the following commands:
+    ```
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON ..
+    $ make -j4
+    $ make install
     ```
 
 ## CuraEngine
