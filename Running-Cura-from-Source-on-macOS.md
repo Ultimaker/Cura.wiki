@@ -10,7 +10,7 @@
 8. [Arcus](#arcus)
 9. [Savitar](#savitar)
 10. [Charon](#charon)
-11. [CLipper](#clipper)
+11. [Clipper](#clipper)
 12. [pynest2d](#pynest2d)
 13. [CuraEngine](#curaengine)
 14. [Cura & Uranium](#cura--uranium)
@@ -213,7 +213,7 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     ```
 4. Install this library to your environment.
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DCMAKE_CXX_FLAGS=-fPIC -DBUILD_SHARED_LIBS=OFF ..
     make
     make install
     ```
