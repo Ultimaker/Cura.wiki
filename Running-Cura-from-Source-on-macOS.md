@@ -10,9 +10,10 @@
 8. [Arcus](#arcus)
 9. [Savitar](#savitar)
 10. [Charon](#charon)
-11. [pynest2d](#pynest2d)
-11. [CuraEngine](#curaengine)
-12. [Cura & Uranium](#cura--uranium)
+11. [CLipper](#clipper)
+12. [pynest2d](#pynest2d)
+13. [CuraEngine](#curaengine)
+14. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
@@ -197,6 +198,24 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
     $ make -j4
     $ make install
+    ```
+
+## Clipper
+1. Clipper cannot be installed via homebrew on OS X, so we have to download it and build it ourselves. The library can be downloaded from:
+https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
+2. Extract the archive to a [CLIPPER PATH] and navigate to:
+    ```
+    $ cd [CLIPPER PATH]/cpp
+    ```
+3. Create a build directory and switch to it:
+    ```
+    $ mkdir build && cd build
+    ```
+4. Install this library to your environment.
+    ```
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
+    make
+    make install
     ```
 
 ## pynest2d
