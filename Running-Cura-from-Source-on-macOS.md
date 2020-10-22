@@ -10,10 +10,9 @@
 8. [Arcus](#arcus)
 9. [Savitar](#savitar)
 10. [Charon](#charon)
-11. [Clipper](#clipper)
-12. [pynest2d](#pynest2d)
-13. [CuraEngine](#curaengine)
-14. [Cura & Uranium](#cura--uranium)
+11. [pynest2d](#pynest2d)
+12. [CuraEngine](#curaengine)
+13. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
@@ -200,49 +199,52 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     $ make install
     ```
 
-## Clipper
-1. Clipper cannot be installed via homebrew on OS X, so we have to download it and build it ourselves. The library can be downloaded from:
+## pynest2d
+In order to build pynest2d, we first need to install nlopt, clipper and the linest2d library.
+1. nlopt can easily be installed via homebrew using the below command:
+    ```
+    brew install nlopt
+    ```
+2. Clipper cannot be installed via homebrew on OS X, so we have to download it and build it ourselves. The library can be downloaded from:
 https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
-2. Extract the archive to a [CLIPPER PATH] and navigate to:
+3. Extract the archive to a [CLIPPER PATH] and navigate to:
     ```
     $ cd [CLIPPER PATH]/cpp
     ```
-3. Create a build directory and switch to it:
+4. Create a build directory and switch to it:
     ```
     $ mkdir build && cd build
     ```
-4. Install this library to your environment.
+5. Install this library to your environment.
     ```
     cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DCMAKE_CXX_FLAGS=-fPIC -DBUILD_SHARED_LIBS=OFF ..
     make
     make install
     ```
-
-## pynest2d
-1. Clone the `libnest2d` repository to a directory of your choosing (replace `[LIBNEST2D PATH]`):
+6. Clone the `libnest2d` repository to a directory of your choosing (replace `[LIBNEST2D PATH]`):
     ```
     $ git clone Ultimaker@github.com:libnest2d [LIBNEST2D PATH]
     ```
-2. Go to the repository's directory, create a build directory and switch to it.
+7. Go to the repository's directory, create a build directory and switch to it.
     ```
     cd [LIBNEST2D PATH]
     mkdir build && cd build
     ```
-3. Install this library to your environment.
+8. Install this library to your environment.
     ```
     cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV
     make install
     ```
-4. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
+9. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
     ```
     $ git clone Ultimaker@github.com:pynest2d [PYNEST2D PATH]
     ```
-5. Go to the repository's directory, create a build directory and switch to it.
+10. Go to the repository's directory, create a build directory and switch to it.
     ```
     $ cd [PYNEST2D PATH]
     $ mkdir build && cd build
     ```
-6. Configure and build `pynest2d` using the following commands:
+11. Configure and build `pynest2d` using the following commands:
     ```
     $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON ..
     $ make -j4
