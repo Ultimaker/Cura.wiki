@@ -36,7 +36,7 @@ is what is responsible for sending your models to the slicer and
 returning the G-Code to the user interface.
 
 ### Savitar, pynest2d, Charon
-These are Python packages developed in-house for Cura. They are only necessary for the Python environment, and used by Cura to speed things up in C or just to separate the development process and have a cleaner API.
+[Savitar](https://github.com/Ultimaker/libSavitar), [pynest2d](https://github.com/Ultimaker/pynest2d) and [libCharon](https://github.com/Ultimaker/libCharon) are Python packages developed in-house for Cura. They are only necessary for the Python environment, and used by Cura to speed things up in C or just to separate the development process and have a cleaner API.
 
 ***
 
