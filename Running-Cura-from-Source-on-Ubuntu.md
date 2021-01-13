@@ -41,7 +41,7 @@ Before installing the main Cura dependencies, we must first install a few additi
 
 1. To install, run the following commands in the Terminal:
     ```
-    sudo apt-get install git cmake zlib1g-dev libssl1.0-dev libboost-dev libclipper-dev libnlopt-dev
+    sudo apt-get install git cmake zlib1g-dev libssl1.0-dev libboost-dev libclipper-dev libnlopt-dev libnlopt-cxx-dev
     sudo apt-get install python3-scipy python3-pip
     sudo pip3 install pyserial PyQt5==5.10 shapely zeroconf trimesh
     ```
@@ -158,7 +158,7 @@ OR
 ## pynest2d
 1. Install the dependencies of pynest2d on your system:
     ```
-    $ sudo apt install libboost-dev libnlopt-dev libpolyclipping-dev
+    $ sudo apt install libboost-dev libnlopt-dev libnlopt-cxx-dev libpolyclipping-dev
     ```
 2. Clone the `libnest2d` repository to a directory of your choosing (replace `[LIBNEST2D PATH]`):
     ```
