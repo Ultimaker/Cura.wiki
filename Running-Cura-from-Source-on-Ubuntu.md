@@ -171,7 +171,7 @@ OR
     ```
 4. Install this library to your environment.
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
     make install
     ```
 5. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
