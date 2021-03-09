@@ -5,7 +5,7 @@ Before creating an issue, make sure that:
 * That the issue you are reporting is a technical issue. Problems setting up your printer or problems with any other products than Cura will not be answered here.
 
 # Issue Template
-The template used for bug reports can be found on https://github.com/Ultimaker/Cura/blob/master/.github/ISSUE_TEMPLATE/bugreport.yaml We kindly request you to use this template and fill it out entirely. If any part of this is skipped, it is likely to decrease the chances of your issue getting fixed.
+The template used for bug reports can be found on https://github.com/Ultimaker/Cura/issues/new/choose We kindly request you to use this template and fill it out entirely. If any part of this is skipped, it is likely to decrease the chances of your issue getting fixed.
 
 ## Title
 Please note the application version in the title of the issue. For example: "[3.2.1] Cannot connect to 3rd-party printer". Please do NOT write things like "Request:" or "[BUG]" in the title; this is what labels are for.
