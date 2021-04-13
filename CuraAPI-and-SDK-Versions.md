@@ -133,10 +133,75 @@ New additions:
 * SettingDefinitionsModel.collapseAllCategories()
 * SettingDefinitionsModel.onExpandedChanged()
 * Classes HttpRequestData, HttpRequestManager, HttpRequestScope, TaskManager
+
+### Cura 4.6 (SDK 7.2.0)
+* The `setting_version` is now at 14.
 * Class Trust
 * Enum OpenGLContext.OpenGlVersionDetect
 * OpenGLContext.detectBestOpenGLVersion(force_compatibility)
 * Class WorkspaceMetadataStorage
+
+### Cura 4.7 (SDK 7.3.0)
+* The `setting_version` is now at 15.
+* The new `ConnectionStatus` class shows whether the user has a connection with the internet. Request it via `HttpRequestManager.isInternetReachable`.
+* A new `FastConfigParser` class is a version of Python's `configparser.ConfigParser` with better performance, but fewer features.
+* Tool handles can now register extra widgets with their own colour.
+* `SettingDefinition` is now hashable, so it can be used in a set or as key of a `dict`.
+* `SettingDefinition.matchesFilter` now also looks through setting descriptions.
+* The `Account` class now has a number of functions to synchronize with the account information online.
+* A new `SyncState` QML element shows an icon and a message with the synchronization state with the account.
+* The new `DiscoveredCloudPrintersModel` shows a list of the printers the user can reach on his account.
+* The `QtRenderer` class now has a function `addRenderBatch` and tracks named render batches through `getNamedBatch`.
+* `CuraSceneNode` now has a function `isSupportMesh` to know whether the model is a support mesh.
+* `SceneNode` now has a function `getCachedNormalMatrix` that gets the normalized transformation matrix from cache.
+* `ExtruderManager.registerExtruder` is removed as it was dysfunct. Directly add it to the machine instance instead.
+* `SettingOverrideDecorator` now has functions like `isCuttingMesh` to detect the mesh type.
+* `ObjectsModel` now contains roles for extruder number, number of per-object settings and the mesh type.
+* `UltimakerCloudAuthentication` was renamed to `UltimakerCloudConstants` and contains the URL for the Digital Factory.
+* `MeshBuilder` has a function `resetNormals` that erases the mesh's own normals, causing it to reconstruct the normals from the vertices.
+* The `Trust` class has a function `removeCached` that clears `__pycache__` folders before validating keys.
+* The `VersionUpgrade` parent class has a function `getCfgVersion` that uses a fixed convention to get version numbers from a CFG file.
+* A new QML widget `TertiaryButton` is a less salient button than the `SecondaryButton`.
+* A new QML widget `ScrollView` is a stylized scrollview in Cura's style.
+* A new QML widget `AddCloudPrintersView` shows a form where users can add cloud printers from their account.
+* A new setting "Scene Has Support Meshes" indicates whether there are any support meshes in the scene.
+* A new setting "Always Write Active Tool" indicates whether the firmware changes tools when a `T` parameter is encountered in heating commands.
+* A new setting "Support Structure" allows choosing between normal and tree support. It replaces "Enable Tree Support".
+* A new setting "Support Stair Step Minimum Slope" prevents stair-stepping on very shallow slopes.
+* Spaghetti Infill was removed.
+* Printer build plate meshes can now use 3MF and other multi-mesh formats.
+* A new printer "Smoothieware" is added to serve as basis for printers with Smoothieware firmware.
+
+### Cura 4.8 (SDK 7.4.0)
+* The setting version has been incremented to 16.
+* A new `Nest2dArrange` class is added that arranges objects more efficiently.
+* The `Arrange` class has been deprecated. Use Nest2dArrange instead.
+* `BuildVolume` has new functions to get its current width, height and depth.
+* `CuraContainerStack` now has a specialised function `getProperty` that gets the `settable_per_extruder` property properly.
+* `MachineManager` has a new signal that triggers when the number of custom setting overrides changes.
+* `Polygon.approximatedCircle` now accepts a parameter as to how many segments the approximated circle should have.
+* `Polygon` has a new function `scale` that applies a linear scale.
+* `PluginRegistry.setCheckIfTrusted` has a new parameter that allows using symlinks when running from source, but not while plug-in signatures are checked.
+* `Trust` has a new function `setFollowSymlinks` that allows you to configure that it needs to follow symlinks when running from source.
+
+### Cura 4.9 (SDK 7.5.0)
+* Cura now runs on CPython 3.8.8, bringing support for Python 3.8.
+* Cura's interface now runs on Qt 5.15.2, which brings new GUI functionality.
+* Cura now comes with OpenSSL 1.1.1, bringing support for newer types of SSL connections.
+* Cura's Ultimaker Account log-in token now has access to the Ultimaker Digital Library.
+* A new plug-in type is added, File Provider, which is intended to denote sources of where Cura can open model or project files from. These plug-ins are listed in the "File -> Open" menu.
+* The file providers can be listed with `UM.Application.Application.getFileProviders`.
+* Setting Visibility Preset files now have a version number, so that they can be upgraded. Files without version number will be seen as version 1 (and thus upgraded when starting 4.9 or later for the first time).
+* Added support for storing things on the keyrings of MacOS and Windows through the `KeyringAttribute` class. Linux is not supported.
+* The What's New pages can now have subpages, each with an image and a text.
+* The simulation view has new methods `getShowStarts` and `setShowStarts` to enable or disable the showing of extrusion starting points.
+* A new QML element was added: TableView. This is a themed version of QML's own TableView.
+* The `Matrix` class has a new function `pseudoinvert` which does a Moore-Penrose pseudoinvert.
+* A new operation type was added for the undo stack, the `GravityOperation` which moves the model down to Z=0.
+* A new class `ProjectOutputDevice` represents locations where Cura can store project files, which are made accessible through the "File -> Save" menu.
+* The `DeviceManager` class now has functions `getProjectOutputDevices`, `addProjectOutputDevice` and `removeProjectOutputDevice` to add project output devices.
+* The `WorkspaceFileHandler` class now has a `setEnabled` and an `enabled` function, to be able to disable them temporarily.
+* The `WorkspaceMetadataStorage` class has an easier to use function `getPluginMetadataEntry` to get a specific metadata entry instead of all of the metadata at once.
 
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
