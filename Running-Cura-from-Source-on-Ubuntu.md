@@ -43,9 +43,9 @@ Before installing the main Cura dependencies, we must first install a few additi
     ```
     sudo apt-get install git cmake zlib1g-dev libssl-dev libboost-dev libclipper-dev libnlopt-dev libnlopt-cxx-dev
     sudo apt-get install python3-scipy python3-pip
-    sudo pip3 install pyserial PyQt5==5.10 shapely zeroconf trimesh
+    sudo pip3 install pyserial PyQt5==5.15 shapely zeroconf trimesh
     ```
-    **Note:** We specify PyQt5's version as 5.10 as the current version.
+    **Note:** We specify PyQt5's version as 5.15 as the current version.
 
 ## SIP
 0. Remove the SIP package that might be in your python environment:
