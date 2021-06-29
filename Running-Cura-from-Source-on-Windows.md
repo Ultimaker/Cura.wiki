@@ -5,7 +5,7 @@
 3. [mingw-w64](#mingw-w64)
 4. [Git (Optional)](#git-optional)
 5. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
-6. [Python 3.5.2](#python-352)
+6. [Python 3.8.10](#python-3810)
 7. [Compiled Libraries](#compiling-libraries)
 8. [Uranium](#uranium)
 9. [CuraEngine](#curaengine)
@@ -63,18 +63,17 @@ If this workflow doesn't work out for you, you can proceed below by installing t
 
 ***
 
-## Python 3.5.2
-The libraries are supported on Python 3.5, but require 3.5.2 for the `TYPE_ENABLED` import in `typing`.
-1. Download Python 3.5.X from [here (3.5.2)](https://www.python.org/downloads/release/python-352/), [here (3.5.3)](https://www.python.org/downloads/release/python-353/), or [here (3.5.4)](https://www.python.org/downloads/release/python-354/).
-2. Before using `Install Now` or `Customize installation`, check `Add Python 3.5 to PATH` so it can be referenced in the command line.
-3. Verify the install of Python by opening up a command window and typing `python --version`. Also verify that `pip3` (the tool for installing packages) is installed by typing `python -m pip --version`. If either of them aren't working, make sure the Windows `PATH` variable contains both the root directory of Python (like `%localappdata%/Programs/Python/Python35/`) and the `Scripts` folder (like `%localappdata%/Programs/Python/Python35/Scripts`).
+## Python 3.8.10
+1. Download Python 3.8.X from [here (3.8.10)](https://www.python.org/downloads/release/python-3810/).
+2. Before using `Install Now` or `Customize installation`, check `Add Python 3.8 to PATH` so it can be referenced in the command line.
+3. Verify the install of Python by opening up a command window and typing `python --version`. Also verify that `pip3` (the tool for installing packages) is installed by typing `python -m pip --version`. If either of them aren't working, make sure the Windows `PATH` variable contains both the root directory of Python (like `%localappdata%/Programs/Python/Python38/`) and the `Scripts` folder (like `%localappdata%/Programs/Python/Python38/Scripts`).
 4. Install the required libraries using:
     ```
-    $ python -m pip install scipy cryptography colorlog netifaces zeroconf trimesh sentry_sdk pyserial PyQt5==5.10 requests 
+    $ python -m pip install scipy cryptography colorlog netifaces zeroconf trimesh sentry_sdk pyserial PyQt5==5.15 requests 
     ```
-    **Note:** PyQt5 Version 5.10 is specificly required.
-5. Download the Numpy library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy) using the `MKL` version for your Python version (3.5) and using the 64-bit version of the installation for 64-bit installations. It can be installed using `pip3 install [WHL FILE]` in the command line.
-6. Download the Shapely library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) using the `cp35‑cp35m‑win32.whl` version for 32-bit installs and the `cp35‑cp35m‑win_amd64.whl` version for 64-bit installs. It can be installed using `pip3 install [WHL FILE]` in the command line.
+    **Note:** PyQt5 Version 5.15 is specificly required.
+5. Download the Numpy library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy) using the `MKL` version for your Python version (3.8) and using the 64-bit version of the installation for 64-bit installations. It can be installed using `pip3 install [WHL FILE]` in the command line.
+6. Download the Shapely library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) using the `cp38‑cp38m‑win32.whl` version for 32-bit installs and the `cp38‑cp38m‑win_amd64.whl` version for 64-bit installs. It can be installed using `pip3 install [WHL FILE]` in the command line.
 
 ***
 
@@ -82,11 +81,11 @@ The libraries are supported on Python 3.5, but require 3.5.2 for the `TYPE_ENABL
 Compiling the libraries requires using the `Developer Command Prompt` that is installed with Microsoft Visual Studio. This allows the `nmake` command to be used. Since compling some of the libraries requires referencing other libraries, the steps will us a `C:/dev` directory. Any directory can be used as long as the changes are made when running the commands.
 
 ### Protobuf
-1. Download Protobuf 3.0.0 from [here](https://github.com/google/protobuf/archive/v3.0.0.zip).
-2. Extract it to `C:/dev` so it creates a `C:/dev/protobuf-3.0.0` directory.
-3. Navigate to the `protobuf-3.0.0` directory:
+1. Download Protobuf 3.0.2 from [here](https://github.com/google/protobuf/archive/v3.0.2.zip).
+2. Extract it to `C:/dev` so it creates a `C:/dev/protobuf-3.0.2` directory.
+3. Navigate to the `protobuf-3.0.2` directory:
     ```
-    $ cd C:/dev/protobuf-3.0.0
+    $ cd C:/dev/protobuf-3.0.2
     ```
 4. Create the build and install directories.
     ```
@@ -134,7 +133,7 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     ```
 4. Set the environment variables for Protobuf:
     ```
-    $ set PROTOBUF_SRC=C:/dev/protobuf-3.0.0/
+    $ set PROTOBUF_SRC=C:/dev/protobuf-3.0.2/
     $ set PROTOBUF_INSTALL=%PROTOBUF_SRC%/install_dir/
     ```
 5. Build and install `libArcus`:
@@ -259,11 +258,11 @@ Uranium, or `UM`, is a required library, but does not need to be compiled.
 If you decide to add `UM` to the main Python install, the contents of the `plugins` and `resources` directories will need to be copied to the `C:/dev/Cura/plugins` and `C:/dev/Cura/resources` directories respectively when the `Cura` repository is cloned.
 
 ## CuraEngine
-1. Download Protobuf 3.0.0 from [here](https://github.com/google/protobuf/archive/v3.0.0.zip).
-2. Extract it to `C:/dev` with a `-mingw` suffix so it creates a `C:/dev/protobuf-3.0.0-mingw` directory.
-3. Navigate to the `protobuf-3.0.0-mingw` directory:
+1. Download Protobuf 3.0.2 from [here](https://github.com/google/protobuf/archive/v3.0.2.zip).
+2. Extract it to `C:/dev` with a `-mingw` suffix so it creates a `C:/dev/protobuf-3.0.2-mingw` directory.
+3. Navigate to the `protobuf-3.0.2-mingw` directory:
     ```
-    $ cd C:/dev/protobuf-3.0.0-mingw
+    $ cd C:/dev/protobuf-3.0.2-mingw
     ```
 4. Create the build and install directories.
     ```
@@ -291,7 +290,7 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
     ```
 9. Set the environment variables for Protobuf:
     ```
-    $ set PROTOBUF_MINGW_SRC=C:/dev/protobuf-3.0.0-mingw/
+    $ set PROTOBUF_MINGW_SRC=C:/dev/protobuf-3.0.2-mingw/
     $ set PROTOBUF_MINGW_INSTALL=%PROTOBUF_MINGW_SRC%/install_dir/
     ```
 10. Build and install `libArcus`:
