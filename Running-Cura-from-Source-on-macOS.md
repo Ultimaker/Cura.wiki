@@ -3,7 +3,7 @@
 1. [Xcode & Command Line Tools](#xcode--command-line-tools)
 2. [CMake & Command Line Tools](#cmake--command-line-tools)
 3. [Homebrew](#homebrew)
-4. [Python 3.8.10 & Virtual Environments](#python-352--virtual-environments)
+4. [Python 3.8.10 & Virtual Environments](#python-3810--virtual-environments)
 5. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
 6. [Additional Libraries](#additional-libraries)
 7. [SIP](#sip)
@@ -81,20 +81,20 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ pyenv global
     ```
     ...you will see that the `system` version is still the default global version.
-7. To set 3.6.4 as our default global, run the following command:
+7. To set 3.8.10 as our default global, run the following command:
     ```
-    $ pyenv global 3.5.2
+    $ pyenv global 3.8.10
     ```
     If you now run...
     ```
     $ pyenv global
     ```
-    ...you will see that the global version is now set to 3.5.2.
+    ...you will see that the global version is now set to 3.8.10.
 8. We will now create a virtual workspace for working on Cura. Give it a descriptive name:
     ```
-    $ mkvirtualenv Python_3.5.2-PyQt_5.10 --copies
+    $ mkvirtualenv Python_3.8.10-PyQt_5.15.2 --copies
     ```
-    **Note:** We will be installing PyQt 5.10 in the next section.
+    **Note:** We will be installing PyQt 5.15.2 in the next section.
 
     **Info:**
     To deactivate your current workspace, simply run:
@@ -102,7 +102,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ deactivate
     ```
 
-## Alternative: Cura-build CMake workflow
+## Alternative: cura-build-environment, cura-build and CMake workflow
 At this point, you can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
 1. Clone the [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository.
 2. Create a `build` subdirectory in that repository.
