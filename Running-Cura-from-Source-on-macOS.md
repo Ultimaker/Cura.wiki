@@ -129,7 +129,7 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     $ cd [VIRTUAL_ENV]
 3. You can then install the dependencies using `pip`:
     ```
-    $ ./bin/python3.8 -m pip install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.15.2 requests shapely
+    $ ./bin/python3.8 -m pip install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.15.2 requests shapely trimesh keyring cryptography
     ```
     **Note:** We specify PyQt5's version 5.15.2 as the current version.
 
@@ -294,7 +294,7 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     ```
 3. Link `CuraEngine` to Cura by running the following command:
     ```
-    $ ln -s /usr/local/bin/CuraEngine .
+    $ ln -s $VIRTUAL_ENV/bin/CuraEngine .
     ```
 4. Link the `fdm_materials` to Cura by running the following command:
     ```
