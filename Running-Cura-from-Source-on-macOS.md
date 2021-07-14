@@ -190,7 +190,7 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     ```
 3. Configure and build `libSavitar` using the following commands: 
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DSIP_INCLUDE_DIRS=$VIRTUAL_ENV/include/python3.8 -DBUILD_STATIC=ON -DBUILD_PYTHON=ON  ..
     $ make -j4
     $ make install
     ```
