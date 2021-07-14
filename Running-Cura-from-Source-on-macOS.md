@@ -6,14 +6,13 @@
 4. [Python 3.8.10 & Virtual Environments](#python-3810--virtual-environments)
 5. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
 6. [Additional Libraries](#additional-libraries)
-7. [Protobuf](#protobuf)
-8. [SIP](#sip)
-9. [Arcus](#arcus)
-10. [Savitar](#savitar)
-11. [Charon](#charon)
-12. [pynest2d](#pynest2d)
-13. [CuraEngine](#curaengine)
-14. [Cura & Uranium](#cura--uranium)
+7. [SIP](#sip)
+8. [Arcus](#arcus)
+9. [Savitar](#savitar)
+10. [Charon](#charon)
+11. [pynest2d](#pynest2d)
+12. [CuraEngine](#curaengine)
+13. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
@@ -134,21 +133,6 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     ```
     **Note:** We specify PyQt5's version 5.15.2 as the current version.
 
-## Protobuf
-1. Download protobuf v3.15.7 from [here](https://github.com/protocolbuffers/protobuf/archive/refs/tags/v3.15.7.tar.gz).
-2. Extract the archive.
-3. Go to the repository directory, and create a build directory and switch to it (there is already a `build` directory so we call ours `build-dir`):
-    ```
-    $ cd [PROTOBUF PATH]
-    $ mkdir build-dir && cd build-dir
-    $ cmake ../cmake -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_FLAGS=-fPIC
-    ```
-4. In the newly created `CMakeCache.txt` file, make sure the `CMAKE_CXX_FLAGS:FLAGS` property is set to `-fPIC`.
-5. Build `protobuf`:
-    ```
-    $ make
-    $ sudo make install
-    ```
 
 ## SIP
 1. Download SIP 4.19.24 from [here](https://www.riverbankcomputing.com/static/Downloads/sip/4.19.24/sip-4.19.24.tar.gz).
@@ -176,7 +160,7 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     ```
 3. Configure and build `libArcus` using the following commands: 
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DSIP_INCLUDE_DIRS=$VIRTUAL_ENV/include/python3.8 -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF ..
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DSIP_INCLUDE_DIRS=$VIRTUAL_ENV/include/python3.8 -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DBUILD_EXAMPLES=OFF -DPython3_EXECUTABLE=$VIRTUAL_ENV/bin/python3.8 -DPYTHON_LIBRARY=/Users/$USER/.pyenv/versions/3.8.10/Library/Frameworks/Python.framework/Versions/3.8/lib/libpython3.8.dylib ..
     $ make -j4
     $ make install
     ```
@@ -193,7 +177,7 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     ```
 3. Configure and build `libSavitar` using the following commands: 
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DSIP_INCLUDE_DIRS=$VIRTUAL_ENV/include/python3.8 -DBUILD_STATIC=ON -DBUILD_PYTHON=ON  ..
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DSIP_INCLUDE_DIRS=$VIRTUAL_ENV/include/python3.8 -DBUILD_STATIC=ON -DBUILD_PYTHON=ON -DPython3_EXECUTABLE=$VIRTUAL_ENV/bin/python3.8 -DPYTHON_LIBRARY=/Users/$USER/.pyenv/versions/3.8.10/Library/Frameworks/Python.framework/Versions/3.8/lib/libpython3.8.dylib ..
     $ make -j4
     $ make install
     ```
@@ -210,18 +194,18 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     ```
 3. Configure and build `libCharon` using the following commands: 
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DPython3_EXECUTABLE=$VIRTUAL_ENV/bin/python3.8 ..
     $ make -j4
     $ make install
     ```
 
 ## pynest2d
-In order to build pynest2d, we first need to install nlopt, clipper and the linest2d library.
+In order to build pynest2d, we first need to install nlopt, clipper, the Boost headers and the linest2d library.
 1. nlopt can easily be installed via homebrew using the below command:
     ```
     brew install nlopt
     ```
-2. Clipper cannot be installed via homebrew on OS X, so we have to download it and build it ourselves. The library can be downloaded from:
+2. Clipper cannot be installed via homebrew on macOS, so we have to download it and build it ourselves. The library can be downloaded from:
 https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
 3. Extract the archive to a [CLIPPER PATH] and navigate to:
     ```
@@ -236,6 +220,15 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DCMAKE_CXX_FLAGS=-fPIC -DBUILD_SHARED_LIBS=OFF ..
     make
     make install
+    ```
+6. Set the `$CLIPPER_PATH` environment variable:
+    ```
+    $ export CLIPPER_PATH=$VIRTUAL_ENV
+    ```
+7. Download the Boost headers from [here](http://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.bz2)
+8. Extract the archive to a [BOOSTHEADERS PATH] and navigate to it:
+    ```
+    cd [BOOSTHEADERS PATH]
     ```
 6. Clone the `libnest2d` repository to a directory of your choosing (replace `[LIBNEST2D PATH]`):
     ```
