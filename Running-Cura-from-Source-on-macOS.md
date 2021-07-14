@@ -3,7 +3,7 @@
 1. [Xcode & Command Line Tools](#xcode--command-line-tools)
 2. [CMake & Command Line Tools](#cmake--command-line-tools)
 3. [Homebrew](#homebrew)
-4. [Python 3.5.2 & Virtual Environments](#python-352--virtual-environments)
+4. [Python 3.8.10 & Virtual Environments](#python-352--virtual-environments)
 5. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
 6. [Additional Libraries](#additional-libraries)
 7. [SIP](#sip)
@@ -48,7 +48,7 @@ To install Homebrew, run the following command in Terminal:
 $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-## Python 3.5.2 & Virtual Environments
+## Python 3.8.10 & Virtual Environments
 `pyenv` is used to install, remove, and switch between different versions of Python. This is very useful for the macOS development set-up because by default macOS comes with and uses Python 2.7, which is now legacy (vs. Python 3.x, the current version). We will also install two more packages to facilitate the sandboxing of the dependencies.
 
 1. To install pyenv, run the following command in Terminal:
@@ -78,7 +78,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     You should see an output with the pyenv version, and usage commands.
 6. Although macOS includes Python, it uses version 2.7 which is getting quite old. We will install version 3.5.2 and force macOS to use that version, using `pyenv`. To install Python 3.5.2, run the following command in Terminal:
     ```
-    $ pyenv install 3.5.2
+    $ pyenv install 3.8.10
     ```
     If you now run...
     ```
