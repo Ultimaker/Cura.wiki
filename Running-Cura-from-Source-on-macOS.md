@@ -1,22 +1,31 @@
 ### Contents
 
+0. [Alternative method](#alternative-method)
 1. [Xcode & Command Line Tools](#xcode--command-line-tools)
 2. [CMake & Command Line Tools](#cmake--command-line-tools)
 3. [Homebrew](#homebrew)
 4. [Python 3.8.10 & Virtual Environments](#python-3810--virtual-environments)
-5. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
-6. [Additional Libraries](#additional-libraries)
-7. [SIP](#sip)
-8. [Arcus](#arcus)
-9. [Savitar](#savitar)
-10. [Charon](#charon)
-11. [pynest2d](#pynest2d)
-12. [CuraEngine](#curaengine)
-13. [Cura & Uranium](#cura--uranium)
+5. [Additional Libraries](#additional-libraries)
+6. [SIP](#sip)
+7. [Arcus](#arcus)
+8. [Savitar](#savitar)
+9. [Charon](#charon)
+10. [pynest2d](#pynest2d)
+11. [CuraEngine](#curaengine)
+12. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
 - These instructions also use bracketed text in all-capitals to signify places where you should type your own information. For example, a path might be written as: `~/[USERNAME]` or `[PATH TO CURA REPO]` and should have the text (including brackets) be replaced.
+
+## Alternative method
+
+Before we begin this guide, we should mention that "officially", Cura is built as follows:
+* The [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository is cloned and all its projects (i.e., all Cura dependencies like Python, Qt, PyQt, sip, etc.) are built one by one following a CMake script.
+* Once the dependencies are built the [cura-build](https://github.com/Ultimaker/cura-build) repository is cloned, so that Cura, CuraEngine, Uranium, libCharon, fdm_materials and cura-binary-data are installed.
+
+As a result, at this point you can choose whether you would like to follow the "official" path with all the problems it might entail for each user/OS installation or you can continue with the following steps and install the dependencies manually. If you choose for the former option please refer to the respective repositories to view the actual steps you will need to take for installing each.
+
 
 ## Xcode & Command Line Tools
 
@@ -45,7 +54,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 ```
 
 ## Python 3.8.10 & Virtual Environments
-`pyenv` is used to install, remove, and switch between different versions of Python. This is very useful for the macOS development set-up because by default macOS comes with and uses Python 2.7, which is now legacy (vs. Python 3.x, the current version). We will also install two more packages to facilitate the sandboxing of the dependencies.
+`pyenv` is used to install, remove, and switch between different versions of Python. This is very useful for the macOS development set-up because by default macOS comes with and uses Python 2.7 which is now legacy and a 3.X (3.9.4 at the time of writing) which is the system python. However, we will be installing and using Python 3.8.10, since it is the exact python version used in the official Cura builds. We will also install two more packages to facilitate the sandboxing of the dependencies.
 
 1. To install pyenv, run the following command in Terminal:
     ```
@@ -101,23 +110,6 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     ```
     $ deactivate
     ```
-
-## Alternative: cura-build-environment, cura-build and CMake workflow
-At this point, you can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
-1. Clone the [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository.
-2. Create a `build` subdirectory in that repository.
-3. Open CMake and point its source directory to your `cura-build-environment` repository and the build directory to the `build` subdirectory.
-4. Configure and generate. Use the GCC make files to compile these.
-5. Open a terminal and run `make` in the build directory. If all goes well, this should build all dependencies.
-6. Run `make install` to install the dependencies.
-7. Clone the [cura-build](https://github.com/Ultimaker/cura-build) repository.
-8. Create a `build` subdirectory in that repository.
-9. Open CMake and point its source directory to your `cura-build` repository and the build directory to the `build` subdirectory.
-10. Configure and generate. Use the GCC make files to compile these.
-11. Open a terminal and run `make` in the build directory. If all goes well, this should build Cura's main components.
-12. Find your source folders in the `-prefix` subdirectories of the `build` directory.
-
-If this workflow doesn't work out for you, you can proceed below by installing the dependencies manually.
 
 ## Additional Libraries
 1. Make sure you're in your `pyenv` workspace by running (replace `[VIRTUAL_ENV]` with the name supplied in step 8 above:
