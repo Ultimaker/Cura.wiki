@@ -6,13 +6,14 @@
 4. [Python 3.8.10 & Virtual Environments](#python-3810--virtual-environments)
 5. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
 6. [Additional Libraries](#additional-libraries)
-7. [SIP](#sip)
-8. [Arcus](#arcus)
-9. [Savitar](#savitar)
-10. [Charon](#charon)
-11. [pynest2d](#pynest2d)
-12. [CuraEngine](#curaengine)
-13. [Cura & Uranium](#cura--uranium)
+7. [Protobuf](#protobuf)
+8. [SIP](#sip)
+9. [Arcus](#arcus)
+10. [Savitar](#savitar)
+11. [Charon](#charon)
+12. [pynest2d](#pynest2d)
+13. [CuraEngine](#curaengine)
+14. [Cura & Uranium](#cura--uranium)
 
 ### Notes
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
@@ -129,6 +130,22 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.15.2 protobuf==3.5.2 requests shapely
     ```
     **Note:** We specify PyQt5's version 5.15.2 as the current version.
+
+## Protobuf
+1. Download protobuf v3.15.7 from [here](https://github.com/protocolbuffers/protobuf/archive/refs/tags/v3.15.7.tar.gz).
+2. Extract the archive.
+3. Go to the repository directory, and create a build directory and switch to it (there is already a `build` directory so we call ours `build-dir`):
+    ```
+    $ cd [PROTOBUF PATH]
+    $ mkdir build-dir && cd build-dir
+    $ cmake ../cmake -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_FLAGS=-fPIC
+    ```
+4. In the newly created `CMakeCache.txt` file, make sure the `CMAKE_CXX_FLAGS:FLAGS` property is set to `-fPIC`.
+5. Build `protobuf`:
+    ```
+    $ make
+    $ sudo make install
+    ```
 
 ## SIP
 1. Download SIP 4.19.24 from [here](https://www.riverbankcomputing.com/static/Downloads/sip/4.19.24/sip-4.19.24.tar.gz).
