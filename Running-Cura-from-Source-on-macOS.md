@@ -121,7 +121,7 @@ At this point, you can make a choice: There is a simplified workflow available t
 If this workflow doesn't work out for you, you can proceed below by installing the dependencies manually.
 
 ## Additional Libraries
-1. Make sure you're in your `pyenv` workspace by running (replace `[VIRTUALENV]` with the name supplied in step 8 above:
+1. Make sure you're in your `pyenv` workspace by running (replace `[VIRTUAL_ENV]` with the name supplied in step 8 above:
     ```
     $ workon [VIRTUAL_ENV]
     ```
