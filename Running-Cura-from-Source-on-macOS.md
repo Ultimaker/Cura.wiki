@@ -28,10 +28,6 @@
     ```
 4. A window will prompt you to download and install, click "Install".
 
-> ### Are you running macOS Mojave?
-> In this case you'll have to install one more additional Xcode component:
-> `sudo installer -pkg /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg -target /`
-
 ## CMake & Command Line Tools
 1. Download the CMake macOS binary from the website. It can be found [here](https://cmake.org/download/).
 2. Once the download is finished, open the `.dmg` archive and drag the application to your applications folder (`/Applications`).
