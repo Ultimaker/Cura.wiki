@@ -147,7 +147,7 @@ If this workflow doesn't work out for you, you can proceed below by installing t
 ## Arcus
 1. Clone the `libArcus` repository to a directory of your choosing (replace `[LIBARCUS PATH]`):
     ```
-    $ git clone Ultimaker@github.com:libArcus [LIBARCUS PATH]
+    $ git clone https://github.com/Ultimaker/libArcus.git [LIBARCUS PATH]
     ```
 2. Go to the repository directory, and create a build directory and switch to it:
     ```
@@ -164,7 +164,7 @@ If this workflow doesn't work out for you, you can proceed below by installing t
 ## Savitar
 1. clone the `libSavitar` repository to a directory of your choosing (replace `[LIBSAVITAR PATH]`):
     ```
-    $ git clone Ultimaker@github.com:libSavitar [LIBSAVITAR PATH]
+    $ git clone https://github.com/Ultimaker/libSavitar.git [LIBSAVITAR PATH]
     ```
 2. Go to the repository directory, and create a build directory and switch to it:
     ```
@@ -181,7 +181,7 @@ If this workflow doesn't work out for you, you can proceed below by installing t
 ## Charon
 1. clone the `libCharon` repository to a directory of your choosing (replace `[LIBCHARON PATH]`):
     ```
-    $ git clone Ultimaker@github.com:libCharon [LIBCHARON PATH]
+    $ git clone https://github.com/Ultimaker/libCharon.git [LIBCHARON PATH]
     ```
 2. Go to the repository directory, and create a build directory and switch to it:
     ```
@@ -219,7 +219,7 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     ```
 6. Clone the `libnest2d` repository to a directory of your choosing (replace `[LIBNEST2D PATH]`):
     ```
-    $ git clone Ultimaker@github.com:libnest2d [LIBNEST2D PATH]
+    $ git clone https://github.com/Ultimaker/libnest2d.git [LIBNEST2D PATH]
     ```
 7. Go to the repository's directory, create a build directory and switch to it.
     ```
@@ -233,7 +233,7 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     ```
 9. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
     ```
-    $ git clone Ultimaker@github.com:pynest2d [PYNEST2D PATH]
+    $ git clone https://github.com/Ultimaker/pynest2d.git [PYNEST2D PATH]
     ```
 10. Go to the repository's directory, create a build directory and switch to it.
     ```
@@ -250,7 +250,7 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
 ## CuraEngine
 1. Clone the `CuraEngine` repository to a directory of your choosing (replace `[CURAENGINE PATH]`):
     ```
-    $ git clone Ultimaker@github.com:CuraEngine [CURAENGINE PATH]
+    $ git clone https://github.com/Ultimaker/CuraEngine.git [CURAENGINE PATH]
     ```
 2. Go to the repository directory, and create a build directory and switch to it:
     ```
@@ -267,9 +267,9 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
 ## Cura & Uranium
 1. Clone the `Cura`, `Uranium`, and `fdm_materials` repositories to directories of your choosing (replace `[CURA PATH]`, `[URANIUM PATH]`, and `[FDM_MATERIALS PATH]`):
     ```
-    $ git clone Ultimaker@github.com:Cura [CURA PATH]
-    $ git clone Ultimaker@github.com:Uranium [URANIUM PATH]
-    $ git clone Ultimaker@github.com:fdm_materials [FDM_MATERIALS PATH]
+    $ git clone https://github.com/Ultimaker/Cura.git [CURA PATH]
+    $ git clone https://github.com/Ultimaker/Uranium.git [URANIUM PATH]
+    $ git clone https://github.com/Ultimaker/fdm_materials.git [FDM_MATERIALS PATH]
     ```
 2. Go to the repository directory:
     ```
