@@ -131,7 +131,7 @@ If this workflow doesn't work out for you, you can proceed below by installing t
     **Note:** We specify PyQt5's version 5.15.2 as the current version.
 
 ## SIP
-1. Download SIP 4.19 from [here](https://www.riverbankcomputing.com/software/sip/download).
+1. Download SIP 4.19.24 from [here](https://www.riverbankcomputing.com/static/Downloads/sip/4.19.24/sip-4.19.24.tar.gz).
 2. Extract the archive.
 3. In the Terminal, navigate to the extracted folder:
     ```
