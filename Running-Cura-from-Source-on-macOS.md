@@ -230,32 +230,36 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     ```
     cd [BOOSTHEADERS PATH]
     ```
-6. Clone the `libnest2d` repository to a directory of your choosing (replace `[LIBNEST2D PATH]`):
+9. Copy the headers to your virtual environment:
+    ```
+    cp -r boost/ $VIRTUAL_ENV/include/boost
+    ```
+10. Clone the `libnest2d` repository to a directory of your choosing (replace `[LIBNEST2D PATH]`):
     ```
     $ git clone https://github.com/Ultimaker/libnest2d.git [LIBNEST2D PATH]
     ```
-7. Go to the repository's directory, create a build directory and switch to it.
+11. Go to the repository's directory, create a build directory and switch to it.
     ```
     cd [LIBNEST2D PATH]
     mkdir build && cd build
     ```
-8. Install this library to your environment.
+12. Install this library to your environment.
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV ..
     make install
     ```
-9. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
+13. Clone the `pynest2d` repository to a directory of your choosing (replace `[PYNEST2D PATH]`):
     ```
     $ git clone https://github.com/Ultimaker/pynest2d.git [PYNEST2D PATH]
     ```
-10. Go to the repository's directory, create a build directory and switch to it.
+14. Go to the repository's directory, create a build directory and switch to it.
     ```
     $ cd [PYNEST2D PATH]
     $ mkdir build && cd build
     ```
-11. Configure and build `pynest2d` using the following commands:
+15. Configure and build `pynest2d` using the following commands:
     ```
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DBUILD_STATIC=ON ..
+    $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DCMAKE_PREFIX_PATH=$VIRTUAL_ENV -DSIP_INCLUDE_DIRS=$VIRTUAL_ENV/include/python3.8 -DPython3_EXECUTABLE=$VIRTUAL_ENV/bin/python3.8 -DPYTHON_LIBRARY=/Users/$USER/.pyenv/versions/3.8.10/Library/Frameworks/Python.framework/Versions/3.8/lib/libpython3.8.dylib ..
     $ make -j4
     $ make install
     ```
