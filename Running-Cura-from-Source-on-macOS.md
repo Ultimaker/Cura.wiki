@@ -76,7 +76,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     eval "$(pyenv init -)"
     pyenv virtualenvwrapper
     ```
-4. Press `Ctrl + X` to close, and press `Y` to save the changes to the file.
+4. Press `Ctrl + O` to write the changes to the file, then `Return` to verify and finally `Ctrl + X` to close the editor.
 5. To ensure it has installed correctly, open a new Terminal window and run the following command:
     ```
     $ pyenv
