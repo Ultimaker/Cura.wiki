@@ -123,11 +123,14 @@ If this workflow doesn't work out for you, you can proceed below by installing t
 ## Additional Libraries
 1. Make sure you're in your `pyenv` workspace by running (replace `[VIRTUALENV]` with the name supplied in step 8 above:
     ```
-    $ workon [VIRTUALENV]
+    $ workon [VIRTUAL_ENV]
     ```
-2. You can then install the dependencies simply using `pip3`:
+2. Navigate to your virtual environment directory:
     ```
-    $ pip3 install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.15.2 requests shapely
+    $ cd [VIRTUAL_ENV]
+3. You can then install the dependencies using `pip`:
+    ```
+    $ ./bin/python3.8 -m pip install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.15.2 requests shapely
     ```
     **Note:** We specify PyQt5's version 5.15.2 as the current version.
 
