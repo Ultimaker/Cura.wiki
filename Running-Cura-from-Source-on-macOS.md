@@ -82,9 +82,9 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ pyenv
     ```
     You should see an output with the pyenv version, and usage commands.
-6. Although macOS includes Python, it uses version 2.7 which is getting quite old. We will install version 3.5.2 and force macOS to use that version, using `pyenv`. To install Python 3.5.2, run the following command in Terminal:
+6. Although macOS includes Python, it uses version 2.7 which is getting quite old, plus it is highly likely that after installing and updating Homebrew a newer system python has been installed (v3.9.4 at the time of writing). However, since Cura uses Python 3.8.10 in its official builds, we will install that version and force macOS to use it using `pyenv`. As a last note, we will also need to enable python to be installed as a framework, so that `libpython3.8.dylib` is also installed. If we don't do that, some of the dependencies we will install later on will use the system `libpython` and that might introduce weird behavior. So, to install Python 3.8.10, run the following command in the Terminal:
     ```
-    $ pyenv install 3.8.10
+    $ PYTHON_CONFIGURE_OPTS="--enable-framework" pyenv install 3.8.10
     ```
     If you now run...
     ```
