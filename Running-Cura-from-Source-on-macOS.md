@@ -15,6 +15,7 @@
 12. [Cura & Uranium](#cura--uranium)
 
 ### Notes
+- These instructions are taking into account that the user is using the latest updates of either macOS Catalina (10.15.7) or Big Sur (11.4). It has **not** been tested on earlier versions (e.g., Mojave) or newer ones (e.g., Monterey).
 - These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
 - These instructions also use bracketed text in all-capitals to signify places where you should type your own information. For example, a path might be written as: `~/[USERNAME]` or `[PATH TO CURA REPO]` and should have the text (including brackets) be replaced.
 
