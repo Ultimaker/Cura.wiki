@@ -1,5 +1,6 @@
 ### Contents
 
+0. [Alternative method](#alternative-method)
 1. [Microsoft Visual Studio](#microsoft-visual-studio)
 2. [CMake](#cmake)
 3. [mingw-w64](#mingw-w64)
@@ -11,19 +12,29 @@
 9. [CuraEngine](#curaengine)
 10. [Cura](#cura)
 
-## Microsoft Visual Studio
-For compiling the libraries on Windows, Microsoft Visual Studio C++ is required. Microsoft Visual Studio 2015 (14) is supported, although newer versions like 2017 (15) and 2019 may work.
+## Alternative method
 
-### Microsoft Visual Studio 2015 (Recommended)
+Before we begin this guide, we should mention that "officially", Cura is built as follows:
+* The [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository is cloned and all its projects (i.e., all Cura dependencies like Python, Qt, PyQt, sip, etc.) are built one by one following a CMake script.
+* Once the dependencies are built the [cura-build](https://github.com/Ultimaker/cura-build) repository is cloned, so that Cura, CuraEngine, Uranium, libCharon, fdm_materials and cura-binary-data are installed.
+
+As a result, at this point you can choose whether you would like to follow the "official" path with all the problems it might entail for each user/OS installation or you can continue with the following steps and install the dependencies manually. If you choose for the former option please refer to the respective repositories to view the actual steps you will need to take for installing each.
+
+
+## Microsoft Visual Studio
+For compiling the libraries on Windows, Microsoft Visual Studio C++ is required. Microsoft Visual Studio 2015 and 2019 are supported.
+
+### Microsoft Visual Studio 2019 (recommended install)
+1. Download Microsoft Visual Studio 2019 from [here (Web Installer)](https://visualstudio.microsoft.com/). The free version is the Community edition.
+2. Run the web installer. It will take some time to download everything needed.
+3. When the installer loads, check `Desktop development with C++` under `Windows`. Also select `MSVC v140 - VS 2015 C++ build tools (v14.00)` under `Installation details`. The complete installation will be large (>6 GB) and will take a while to complete.
+4. When building files (using cmake or nmake) in the steps below _**be sure to use the 'VS2015 x64 Native Tools Command Prompt'**_. This ensures that the Visual Studio 2015 build tools are used.
+
+### Microsoft Visual Studio 2015 (used on earlier builds, still works)
 1. Download Microsoft Visual Studio from [here (Web Installer)](https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409) or 
 [here (ISO Image)](https://go.microsoft.com/fwlink/?LinkId=615448&clcid=0x409).
 2. Run the installer. To save on space, Custom can be selected with only `Visual C++` selected in Programming Languages. The complete installation will be large (>12 GB) and will take a while to complete.
 
-### Microsoft Visual Studio 2019
-1. Download Microsoft Visual Studio from [here (Web Installer)](https://visualstudio.microsoft.com/). The free version is the Community edition.
-2. Run the web installer. It will take some time to download everything needed.
-3. When the installer loads, check `Desktop development with C++` under `Windows`. Also select `MSVC v140 - VS 2015 C++ build tools (v14.00)` under `Installation details`. The complete installation will be large (>6 GB) and will take a while to complete.
-4. When building files (using cmake or nmake) in the steps below _**be sure to use the 'VS2015 x64 Native Tools Command Prompt'**_. This ensures that the Visual Studio 2015 build tools are used.  
 
 ## CMake
 1. Download CMake for Windows "win64-x64" from [here](https://cmake.org/download/).
