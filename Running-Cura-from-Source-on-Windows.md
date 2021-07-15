@@ -5,12 +5,11 @@
 2. [CMake](#cmake)
 3. [mingw-w64](#mingw-w64)
 4. [Git (Optional)](#git-optional)
-5. [Cura-build CMake Workflow](#cura-build-cmake-workflow)
-6. [Python 3.8.10](#python-3810)
-7. [Compiled Libraries](#compiling-libraries)
-8. [Uranium](#uranium)
-9. [CuraEngine](#curaengine)
-10. [Cura](#cura)
+5. [Python 3.8.10](#python-3810)
+6. [Compiled Libraries](#compiling-libraries)
+7. [Uranium](#uranium)
+8. [CuraEngine](#curaengine)
+9. [Cura](#cura)
 
 ### Note
 These instructions are taking for granted that the user is using a Windows 10 machine with a Windows version >= 1809 (i.e., OS Build 17763). In order to check your version of Windows you can either click on 'Start' and write `winver` and press `Enter` or using powershell you can enter:
@@ -55,9 +54,9 @@ For compiling the libraries on Windows, Microsoft Visual Studio C++ is required.
 
 ## MinGW-w64
 MinGW-w64 is needed if you are building the CuraEngine. If only the libraries are being compiled, this can be skipped.
-1. Download the mingw-w64 installer (not the zip) from [here](https://sourceforge.net/projects/mingw-w64).
-2. Run the installer. The architecture should be left as i686 (aka x86). The threading architecture should be posix (pthread).
-3. Add MinGW to the PATH environment containg the `bin` directory (ex: `C:/Program Files (x86)/mingw-w64/i686-8.1.0-posix-dwarf-rt_v6-rev0/mingw32/bin`).
+1. Download the mingw-w64 installer (not the zip) from [here](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/installer/mingw-w64-install.exe/download).
+2. Run the installer. The architecture should be changed to `x86_64` and the threading architecture should be `posix` (pthread).
+3. Add MinGW to the PATH environment containg the `bin` directory (e.g., `C:\Program Files\mingw-w64\x86_64-8.1.0-posix-seh-rt_v6-rev0\mingw64\bin`).
 
 ## Git (Optional)
 Git is recommended for cloning the other repositiories using the command line. Git is not required since all of the files can be downloaded repositories.
@@ -65,23 +64,6 @@ Git is recommended for cloning the other repositiories using the command line. G
 2. Run the installer. Select either `Git from command line and also from 3rd-party software` (default) or `Use Git and optional Unix tools from the Command Prompt` are selected in the `Adjusting your PATH environment` section.
 3. Verify the installation of git by opening up a command window and typing `git --version`.
 
-## Cura-build CMake workflow
-At this point, you can make a choice: There is a simplified workflow available to download and build all of Cura's dependencies based on a CMake script. To do this, execute the following steps:
-1. Clone the [cura-build-environment](https://github.com/Ultimaker/cura-build-environment) repository.
-2. Create a `build` subdirectory in that repository.
-2. Make sure SVN is installed, it seems `cura-build-environment` needs it. [Tortiose-SVN](https://tortoisesvn.net/) (make sure to select the command-line option during installation) seems to work.
-3. Open CMake and point its source directory to your `cura-build-environment` repository and the build directory to the `build` subdirectory.
-4. Configure and generate. Use the NMake make files to compile these.
-5. Open a terminal and run NMake in the build directory. If all goes well, this should build all dependencies.
-6. Run `nmake install` to install the dependencies.
-7. Clone the [cura-build](https://github.com/Ultimaker/cura-build) repository.
-8. Create a `build` subdirectory in that repository.
-9. Open CMake and point its source directory to your `cura-build` repository and the build directory to the `build` subdirectory.
-10. Configure and generate. Use the NMake make files to compile these.
-11. Open a terminal and run NMake in the build directory. If all goes well, this should build Cura's main components.
-12. Find your source folders in the `-prefix` subdirectories of the `build` directory.
-
-If this workflow doesn't work out for you, you can proceed below by installing the dependencies manually.
 
 ***
 
