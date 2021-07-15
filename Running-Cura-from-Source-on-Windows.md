@@ -12,8 +12,8 @@
 9. [CuraEngine](#curaengine)
 10. [Cura](#cura)
 
-### Notes
-- These instructions are taking for granted that the user is using a Windows 10 machine with a Windows version >= 1809 (i.e., OS Build 17763). In order to check your version of Windows you can either click on 'Start' and write `winver` and press `Enter` or using powershell you can enter:
+### Note
+These instructions are taking for granted that the user is using a Windows 10 machine with a Windows version >= 1809 (i.e., OS Build 17763). In order to check your version of Windows you can either click on 'Start' and write `winver` and press `Enter` or using powershell you can enter:
 ```powershell
 PS > [System.Environment]::OSVersion.Version
 
