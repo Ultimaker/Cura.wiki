@@ -86,11 +86,11 @@ Git is recommended for cloning the other repositiories using the command line. G
 Compiling the libraries requires using the `Developer Command Prompt` that is installed with Microsoft Visual Studio. This allows the `nmake` command to be used. Since compling some of the libraries requires referencing other libraries, the steps will us a `C:/dev` directory. Any directory can be used as long as the changes are made when running the commands.
 
 ### Protobuf
-1. Download Protobuf 3.0.2 from [here](https://github.com/google/protobuf/archive/v3.0.2.zip).
-2. Extract it to `C:/dev` so it creates a `C:/dev/protobuf-3.0.2` directory.
-3. Navigate to the `protobuf-3.0.2` directory:
+1. Download Protobuf 3.15.7 from [here](https://github.com/protocolbuffers/protobuf/archive/refs/tags/v3.15.7.tar.gz).
+2. Extract it to `C:/dev` so that you then have a `C:/dev/protobuf-3.15.7` directory.
+3. Navigate to the `protobuf-3.15.7` directory:
     ```
-    $ cd C:/dev/protobuf-3.0.2
+    $ cd C:/dev/protobuf-3.15.7
     ```
 4. Create the build and install directories.
     ```
