@@ -6,7 +6,7 @@
 3. [mingw-w64](#mingw-w64)
 4. [Git (Optional)](#git-optional)
 5. [Python 3.8.10](#python-3810)
-6. [Compiled Libraries](#compiling-libraries)
+6. [Compiled Libraries](#compiled-libraries)
 7. [Uranium](#uranium)
 8. [CuraEngine](#curaengine)
 9. [Cura](#cura)
