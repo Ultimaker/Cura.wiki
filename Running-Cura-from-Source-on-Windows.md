@@ -21,7 +21,7 @@ Major  Minor  Build  Revision
 -----  -----  -----  --------
 10     0      17763  0
 ``` 
-This guide was tested and performed on a 20H2 Windows version (i.e., OS Build 19042). Please note that Windows 10 versions earlier than 1809 or Windows Operating Systems such as Windows 7, 8 or 8.1 are **not **taken into account in this guide. 
+This guide was tested and performed on a 20H2 Windows version (i.e., OS Build 19042). Please note that Windows 10 versions earlier than 1809 or Windows Operating Systems such as Windows 7, 8 or 8.1 are **not** taken into account in this guide. 
 
 ## Alternative method
 
