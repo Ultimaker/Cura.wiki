@@ -68,7 +68,7 @@ Git is recommended for cloning the other repositiories using the command line. G
 ***
 
 ## Python 3.8.10
-1. Download Python 3.8.X from [here (3.8.10)](https://www.python.org/downloads/release/python-3810/).
+1. Download Python 3.8.X from [here (3.8.10)](https://www.python.org/ftp/python/3.8.10/python-3.8.10-amd64.exe).
 2. Before using `Install Now` or `Customize installation`, check `Add Python 3.8 to PATH` so it can be referenced in the command line.
 3. Verify the install of Python by opening up a command window and typing `python --version`. Also verify that `pip3` (the tool for installing packages) is installed by typing `python -m pip --version`. If either of them aren't working, make sure the Windows `PATH` variable contains both the root directory of Python (like `%localappdata%/Programs/Python/Python38/`) and the `Scripts` folder (like `%localappdata%/Programs/Python/Python38/Scripts`).
 4. Install the required libraries using:
