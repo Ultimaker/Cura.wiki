@@ -12,6 +12,17 @@
 9. [CuraEngine](#curaengine)
 10. [Cura](#cura)
 
+### Notes
+- These instructions are taking for granted that the user is using a Windows 10 machine with a Windows version >= 1809 (i.e., OS Build 17763). In order to check your version of Windows you can either click on 'Start' and write `winver` and press `Enter` or using powershell you can enter:
+```powershell
+PS > [System.Environment]::OSVersion.Version
+
+Major  Minor  Build  Revision
+-----  -----  -----  --------
+10     0      17763  0
+``` 
+This guide was tested and performed on a 20H2 Windows version (i.e., OS Build 19042). Please note that Windows 10 versions earlier than 1809 or Windows Operating Systems such as Windows 7, 8 or 8.1 are **not **taken into account in this guide. 
+
 ## Alternative method
 
 Before we begin this guide, we should mention that "officially", Cura is built as follows:
