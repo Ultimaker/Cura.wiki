@@ -107,11 +107,11 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
 ***
 
 ### SIP
-1. Download SIP 4.19 from [here](https://www.riverbankcomputing.com/software/sip/download).
-2. Extract it to `C:/dev` so it creates a `C:/dev/sip-4.19` directory. The last part of the version should be removed from the name. 
-3. Navigate to the `sip-4.19` directory:
+1. Download SIP 4.19.24 from [here](https://www.riverbankcomputing.com/static/Downloads/sip/4.19.24/sip-4.19.24.tar.gz).
+2. Extract it to `C:/dev` so it creates a `C:/dev/sip-4.19.24` directory. The last part of the version should be removed from the name. 
+3. Navigate to the `sip-4.19.24` directory:
     ```
-    cd C:/dev/sip-4.19
+    cd C:/dev/sip-4.19.24
     ```
 4. Build and install SIP:
     ```
@@ -125,11 +125,11 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
 ### Arcus
 1. Clone the `libArcus` repository:
     ```
-    $ git clone https://github.com/Ultimaker/libArcus.git C:/dev/libArcus
+    $ git clone -b "build_from_source_windows" https://github.com/Ultimaker/libArcus.git C:\dev\libArcus
     ```
 2. Navigate to the `libArcus` directory:
     ```
-    $ cd C:/dev/libArcus
+    $ cd C:\dev\libArcus
     ```
 3. Create the build directory:
     ```
@@ -138,8 +138,8 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     ```
 4. Set the environment variables for Protobuf:
     ```
-    $ set PROTOBUF_SRC=C:/dev/protobuf-3.0.2/
-    $ set PROTOBUF_INSTALL=%PROTOBUF_SRC%/install_dir/
+    $ set PROTOBUF_SRC=C:\dev\protobuf-3.15.7
+    $ set PROTOBUF_INSTALL=%PROTOBUF_SRC%\install_dir
     ```
 5. Build and install `libArcus`:
     ```
@@ -153,11 +153,11 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
 ### Savitar
 1. Clone the `libSavitar` repository:
     ```
-    $ git clone https://github.com/Ultimaker/libSavitar.git C:/dev/libSavitar
+    $ git clone https://github.com/Ultimaker/libSavitar.git C:\dev\libSavitar
     ```
 2. Navigate to the `libSavitar` directory:
     ```
-    $ cd C:/dev/libSavitar
+    $ cd C:\dev\libSavitar
     ```
 3. Create the build and install directories:
     ```
@@ -176,11 +176,11 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
 ### Charon
 1. Clone the `libCharon` repository:
     ```
-    $ git clone https://github.com/Ultimaker/libCharon.git C:/dev/libCharon
+    $ git clone https://github.com/Ultimaker/libCharon.git C:\dev\libCharon
     ```
 2. Navigate to the `libCharon` directory:
     ```
-    $ cd C:/dev/libCharon
+    $ cd C:\dev\libCharon
     ```
 3. Create the build and install directories:
     ```
@@ -199,11 +199,11 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
 ### Pynest2D
 1. Clone the Ultimaker `libnest2d` repository:
     ```
-    $ git clone https://github.com/Ultimaker/libnest2d.git C:/dev/libnest2d
+    $ git clone https://github.com/Ultimaker/libnest2d.git C:\dev\libnest2d
     ```
 2. Navigate to the `libnest2d` directory:
     ```
-    $ cd C:/dev/libnest2d
+    $ cd C:\dev\libnest2d
     ```
 3. Create the build and install directories:
     ```
@@ -223,11 +223,11 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
 
 6. Clone the `pynest2d` repository:
     ```
-    $ git clone https://github.com/Ultimaker/pynest2d.git C:/dev/pynest2d
+    $ git clone https://github.com/Ultimaker/pynest2d.git C:\dev\pynest2d
     ```
 7. Navigate to the `pynest2d` directory:
     ```
-    $ cd C:/dev/pynest2d
+    $ cd C:\dev\pynest2d
     ```
 8. Create the build and install directories:
     ```
@@ -254,20 +254,20 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
 Uranium, or `UM`, is a required library, but does not need to be compiled.
 1. Clone the `Uranium` repository:
     ```
-    $ git clone https://github.com/Ultimaker/Uranium.git C:/dev/Uranium
+    $ git clone https://github.com/Ultimaker/Uranium.git C:\dev\Uranium
     ```
 2. Add the `Uranium` directory to your `PYTHONPATH` environment variable. It can be done with the following command, even if `PYTHONPATH` is not set up:
     ```
     set PYTHONPATH=%PYTHONPATH%;C:\dev\Uranium
     ```
-If you decide to add `UM` to the main Python install, the contents of the `plugins` and `resources` directories will need to be copied to the `C:/dev/Cura/plugins` and `C:/dev/Cura/resources` directories respectively when the `Cura` repository is cloned.
+If you decide to add `UM` to the main Python install, the contents of the `plugins` and `resources` directories will need to be copied to the `C:\dev\Cura\plugins` and `C:\dev\Cura\resources` directories respectively when the `Cura` repository is cloned.
 
 ## CuraEngine
-1. Download Protobuf 3.0.2 from [here](https://github.com/google/protobuf/archive/v3.0.2.zip).
-2. Extract it to `C:/dev` with a `-mingw` suffix so it creates a `C:/dev/protobuf-3.0.2-mingw` directory.
-3. Navigate to the `protobuf-3.0.2-mingw` directory:
+1. Download Protobuf 3.15.7 from [here](https://github.com/protocolbuffers/protobuf/archive/refs/tags/v3.15.7.tar.gz).
+2. Extract it to `C:\dev` with a `-mingw` suffix so it creates a `C:/dev/protobuf-3.15.7-mingw` directory.
+3. Navigate to the `protobuf-3.15.7-mingw` directory:
     ```
-    $ cd C:/dev/protobuf-3.0.2-mingw
+    $ cd C:\dev\protobuf-3.15.7-mingw
     ```
 4. Create the build and install directories.
     ```
@@ -282,11 +282,11 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
     ```
 6. Clone the `libArcus` repository with a `-mingw` suffix:
     ```
-    $ git clone https://github.com/Ultimaker/libArcus.git C:/dev/libArcus-mingw
+    $ git clone https://github.com/Ultimaker/libArcus.git C:\dev\libArcus-mingw
     ```
 7. Navigate to the `libArcus-mingw` directory:
     ```
-    $ cd C:/dev/libArcus-mingw
+    $ cd C:\dev\libArcus-mingw
     ```
 8. Create the build directory:
     ```
@@ -295,8 +295,8 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
     ```
 9. Set the environment variables for Protobuf:
     ```
-    $ set PROTOBUF_MINGW_SRC=C:/dev/protobuf-3.0.2-mingw/
-    $ set PROTOBUF_MINGW_INSTALL=%PROTOBUF_MINGW_SRC%/install_dir/
+    $ set PROTOBUF_MINGW_SRC=C:\dev\protobuf-3.15.7-mingw
+    $ set PROTOBUF_MINGW_INSTALL=%PROTOBUF_MINGW_SRC%\install_dir
     ```
 10. Build and install `libArcus`:
     ```
@@ -305,11 +305,11 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
     $ mingw32-make install
 11. Clone the `CuraEngine` repository:
     ```
-    $ git clone https://github.com/Ultimaker/CuraEngine.git C:/dev/CuraEngine
+    $ git clone https://github.com/Ultimaker/CuraEngine.git C:\dev\CuraEngine
     ```
 12. Navigate to the `CuraEngine` directory:
     ```
-    $ cd C:/dev/CuraEngine
+    $ cd C:\dev\CuraEngine
     ```
 13. Create the build and install directories.
     ```
@@ -318,11 +318,11 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
     ```
 14. Set the environment variables for Arcus:
     ```
-    $ set ARCUS_DIR=C:/dev/libArcus-mingw/install_dir/lib/cmake/Arcus
+    $ set ARCUS_DIR=C:\dev\libArcus-mingw\install_dir\lib\cmake\Arcus
     ```
 15. Build and install `CuraEngine`:
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -DArcus_DIR=%ARCUS_DIR% -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DProtobuf_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -G "MinGW Makefiles" ..
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -DArcus_DIR=%ARCUS_DIR% -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DProtobuf_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -DPROTOC=%PROTOBUF_MINGW_INSTALL%\bin\protoc.exe -G "MinGW Makefiles" ..
     $ mingw32-make
     $ mingw32-make install
     ```
@@ -332,15 +332,15 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
 ## Cura
 1. Clone the `Cura` repository:
     ```
-    $ git clone https://github.com/Ultimaker/Cura.git C:/dev/Cura
+    $ git clone https://github.com/Ultimaker/Cura.git C:\dev\Cura
     ```
 2. Clone the `fdm_materials` in the `resources/materials` directory of `Cura`:
     ```
-    $ git clone https://github.com/Ultimaker/fdm_materials.git C:/dev/Cura/resources/materials
+    $ git clone https://github.com/Ultimaker/fdm_materials.git C:\dev\Cura\resources\materials
     ```
 3. Navigate to the `Cura` directory:
     ```
-    $ cd "C:/dev/Cura"
+    $ cd C:\dev\Cura
     ```
 3. Add the `CuraEngine` executable:
     ```
