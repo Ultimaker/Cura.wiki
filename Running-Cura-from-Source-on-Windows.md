@@ -295,8 +295,8 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
     ```
 9. Set the environment variables for Protobuf:
     ```
-    $ set PROTOBUF_MINGW_SRC=C:\dev\protobuf-3.15.7-mingw
-    $ set PROTOBUF_MINGW_INSTALL=%PROTOBUF_MINGW_SRC%\install_dir
+    $ set PROTOBUF_MINGW_SRC=C:/dev/protobuf-3.15.7-mingw
+    $ set PROTOBUF_MINGW_INSTALL=%PROTOBUF_MINGW_SRC%/install_dir
     ```
 10. Build and install `libArcus`:
     ```
@@ -318,11 +318,11 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
     ```
 14. Set the environment variables for Arcus:
     ```
-    $ set ARCUS_DIR=C:\dev\libArcus-mingw\install_dir\lib\cmake\Arcus
+    $ set ARCUS_DIR=C:/dev/libArcus-mingw/install_dir/lib/cmake/Arcus
     ```
 15. Build and install `CuraEngine`:
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -DArcus_DIR=%ARCUS_DIR% -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DProtobuf_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -DPROTOC=%PROTOBUF_MINGW_INSTALL%\bin\protoc.exe -G "MinGW Makefiles" ..
+    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -DArcus_DIR=%ARCUS_DIR% -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DProtobuf_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -DPROTOC=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -G "MinGW Makefiles" ..
     $ mingw32-make
     $ mingw32-make install
     ```
