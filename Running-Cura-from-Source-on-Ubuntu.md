@@ -10,7 +10,7 @@
 8. [Charon](#charon)
 9. [pynest2d](#pynest2d)
 9. [CuraEngine](#curaengine)
-10. [Cura & Uranium](#cura--uranium)
+10. [Cura, Uranium & Materials](#cura-uranium--materials)
 
 ### Notes
 - These instructions are a work in progress and will be updated in the future.
