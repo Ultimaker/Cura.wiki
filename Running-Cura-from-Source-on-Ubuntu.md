@@ -41,7 +41,7 @@ Before installing the main Cura dependencies, we must first install a few additi
 
 1. To install, run the following commands in the Terminal:
     ```
-    sudo apt-get install git cmake zlib1g-dev libssl-dev libboost-dev libclipper-dev libnlopt-dev libnlopt-cxx-dev
+    sudo apt-get install git cmake zlib1g-dev libssl-dev libboost-dev libclipper-dev libnlopt-dev libnlopt-cxx-dev libxcb-xinerama0
     sudo apt-get install python3-scipy python3-pip
     sudo pip3 install pyserial PyQt5==5.15 shapely zeroconf trimesh
     ```
