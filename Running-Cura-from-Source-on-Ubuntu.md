@@ -207,7 +207,7 @@ OR
     $ sudo make install
     ```
 
-## Cura & Uranium
+## Cura, Uranium & Materials
 1. Clone the `Cura`, `Uranium`, and `fdm_materials` repositories to directories of your choosing (replace `[CURA PATH]`, `[URANIUM PATH]`, and `[FDM_MATERIALS PATH]`):
     ```
     $ git clone https://github.com/Ultimaker/Cura.git [CURA PATH]
