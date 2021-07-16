@@ -115,10 +115,11 @@ OR
     ```
 **Note:** if you are using virtual environments make sure to replace `[WORKSPACE]` with the path where your `pyenv` virtual environments are, and `[VIRTUALENV]` with the current virtual environment.
 
-4. Make sure you link Arcus to the Python 3.6 directory by running:
+4. Make sure you link Arcus to the Python 3.6 (or higher) directory by running:
     ```
     $ sudo ln -s /usr/local/lib/python3/dist-packages/Arcus.so /usr/local/lib/python3.6/dist-packages/Arcus.so
     ```
+**Note: ** If you are using a higher Python version, the second part of the last command needs to be updated to reflect that. 
 
 ## Savitar
 1. clone the `libSavitar` repository to a directory of your choosing (replace `[LIBSAVITAR PATH]`):
