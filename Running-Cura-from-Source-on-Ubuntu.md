@@ -77,10 +77,9 @@ Make sure this step completes successfully: either nothing has to be done becaus
     ```
     $ git checkout 3.5.x
     ```
-3. Go to the repository directory, and create a build directory and switch to it (there is already a `build` directory so we call ours `build-dir`):
+3. Create a build directory and switch to it :
     ```
-    $ cd [PROTOBUF PATH]
-    $ mkdir build-dir && cd build-dir
+    $ mkdir build && cd build
     $ cmake ../cmake -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_FLAGS=-fPIC
     ```
 OR
