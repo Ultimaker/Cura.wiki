@@ -264,6 +264,8 @@ Uranium, or `UM`, is a required library, but does not need to be compiled.
 If you decide to add `UM` to the main Python install, the contents of the `plugins` and `resources` directories will need to be copied to the `C:\dev\Cura\plugins` and `C:\dev\Cura\resources` directories respectively when the `Cura` repository is cloned.
 
 ## CuraEngine
+**Note:** Certain libraries will be built *again*. This is intentional, since we need mingw for the engine (and we need the nmake for the sip dependencies!).
+
 1. Download Protobuf 3.15.7 from [here](https://github.com/protocolbuffers/protobuf/archive/refs/tags/v3.15.7.tar.gz).
 2. Extract it to `C:\dev` with a `-mingw` suffix so it creates a `C:/dev/protobuf-3.15.7-mingw` directory.
 3. Navigate to the `protobuf-3.15.7-mingw` directory:
