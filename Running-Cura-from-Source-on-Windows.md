@@ -83,7 +83,7 @@ Git is recommended for cloning the other repositiories using the command line. G
 ***
 
 ## Compiled Libraries
-Compiling the libraries requires using the `Developer Command Prompt` that is installed with Microsoft Visual Studio. This allows the `nmake` command to be used. Since compling some of the libraries requires referencing other libraries, the steps will us a `C:/dev` directory. Any directory can be used as long as the changes are made when running the commands.
+Compiling the libraries requires using the **'x64 Native Tools Command Prompt for VS 2019'** that is installed with Microsoft Visual Studio. This allows the `nmake` command to be used. Since compling some of the libraries requires referencing other libraries, the steps will us a `C:/dev` directory. Any directory can be used as long as the changes are made when running the commands.
 
 ### Protobuf
 1. Download Protobuf 3.15.7 from [here](https://github.com/protocolbuffers/protobuf/archive/refs/tags/v3.15.7.tar.gz).
@@ -113,7 +113,7 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     ```
     cd C:/dev/sip-4.19.24
     ```
-4. Build and install SIP:
+4. Build and install SIP (again making sure to use the command prompt provided by Visual Studio):
     ```
     $ python configure.py
     $ nmake
@@ -141,7 +141,7 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     $ set PROTOBUF_SRC=C:\dev\protobuf-3.15.7
     $ set PROTOBUF_INSTALL=%PROTOBUF_SRC%\install_dir
     ```
-5. Build and install `libArcus`:
+5. Build and install `libArcus` (again making sure to use the command prompt provided by visual studio):
     ```
     $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_INSTALL%/lib/libprotobuf.lib  -DPROTOBUF_INCLUDE_DIR=%PROTOBUF_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_INSTALL%/bin/protoc.exe -DBUILD_EXAMPLES=OFF -DBUILD_STATIC=ON -DMSVC_STATIC_RUNTIME=ON -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
     $ nmake
@@ -164,7 +164,7 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     $ mkdir install_dir
     $ mkdir build && cd build
     ```
-4. Build and install `libSavitar`:
+4. Build and install `libSavitar` (again making sure to use the command prompt provided by visual studio):
     ```
     $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DBUILD_STATIC=ON -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
     $ nmake
@@ -187,7 +187,7 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     $ mkdir install_dir
     $ mkdir build && cd build
     ```
-4. Build and install `libCharon`:
+4. Build and install `libCharon` (again making sure to use the command prompt provided by visual studio):
     ```
     $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
     $ nmake
@@ -241,7 +241,7 @@ Compiling the libraries requires using the `Developer Command Prompt` that is in
     $ set BOOST_ROOT=C:\dev\libnest2d\build\dependencies
     ```
     **Note:** If you did not download these dependencies using libnest2d, then set the correct paths in your system
-10. Build and install `pynest2d`:
+10. Build and install `pynest2d` (again making sure to use the command prompt provided by visual studio):
     ```
     $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DLIBNEST2D_INCLUDE_DIRS=C:\dev\libnest2d\install_dir\include -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
     $ nmake
