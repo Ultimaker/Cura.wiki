@@ -76,7 +76,7 @@ Git is recommended for cloning the other repositiories using the command line. G
 5. Download the Shapely library from [here](https://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) using the `cp38‑cp38m‑win32.whl` version for 32-bit installs and the `cp38‑cp38m‑win_amd64.whl` version for 64-bit installs. It can be installed using `pip3 install [WHL FILE]` in the command line.
 6. Install the other required libraries using:
     ```
-    $ python -m pip install scipy cryptography colorlog netifaces zeroconf trimesh sentry_sdk pyserial PyQt5==5.15.2 keyring requests 
+    python -m pip install scipy cryptography colorlog netifaces zeroconf trimesh sentry_sdk pyserial PyQt5==5.15.2 keyring requests 
     ```
     **Note:** PyQt5 Version 5.15.2 is specificly required.
 
@@ -91,18 +91,18 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
 2. Extract it to `C:/dev` so that you then have a `C:/dev/protobuf-3.15.7` directory.
 3. Navigate to the `protobuf-3.15.7` directory:
     ```
-    $ cd C:/dev/protobuf-3.15.7
+    cd C:/dev/protobuf-3.15.7
     ```
 4. Create the build and install directories.
     ```
-    $ mkdir install_dir
-    $ mkdir cmake_build && cd cmake_build
+    mkdir install_dir
+    mkdir cmake_build && cd cmake_build
     ```
 5. Build and install Protobuf:
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_INSTALL_LIBDIR=lib -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ../cmake
-    $ nmake
-    $ nmake install
+    cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_INSTALL_LIBDIR=lib -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ../cmake
+    nmake
+    nmake install
     ```
 
 ***
@@ -116,9 +116,9 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
     ```
 4. Build and install SIP (again making sure to use the command prompt provided by Visual Studio):
     ```
-    $ python configure.py
-    $ nmake
-    $ nmake install
+    python configure.py
+    nmake
+    nmake install
     ```
 
 ***
@@ -126,27 +126,27 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
 ### Arcus
 1. Clone the `libArcus` repository:
     ```
-    $ git clone -b "build_from_source_windows" https://github.com/Ultimaker/libArcus.git C:\dev\libArcus
+    git clone -b "build_from_source_windows" https://github.com/Ultimaker/libArcus.git C:\dev\libArcus
     ```
 2. Navigate to the `libArcus` directory:
     ```
-    $ cd C:\dev\libArcus
+    cd C:\dev\libArcus
     ```
 3. Create the build directory:
     ```
-    $ mkdir install_dir
-    $ mkdir build && cd build
+    mkdir install_dir
+    mkdir build && cd build
     ```
 4. Set the environment variables for Protobuf:
     ```
-    $ set PROTOBUF_SRC=C:\dev\protobuf-3.15.7
-    $ set PROTOBUF_INSTALL=%PROTOBUF_SRC%\install_dir
+    set PROTOBUF_SRC=C:\dev\protobuf-3.15.7
+    set PROTOBUF_INSTALL=%PROTOBUF_SRC%\install_dir
     ```
 5. Build and install `libArcus` (again making sure to use the command prompt provided by visual studio):
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_INSTALL%/lib/libprotobuf.lib  -DPROTOBUF_INCLUDE_DIR=%PROTOBUF_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_INSTALL%/bin/protoc.exe -DBUILD_EXAMPLES=OFF -DBUILD_STATIC=ON -DMSVC_STATIC_RUNTIME=ON -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
-    $ nmake
-    $ nmake install
+    cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_INSTALL%/lib/libprotobuf.lib  -DPROTOBUF_INCLUDE_DIR=%PROTOBUF_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_INSTALL%/bin/protoc.exe -DBUILD_EXAMPLES=OFF -DBUILD_STATIC=ON -DMSVC_STATIC_RUNTIME=ON -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
+    nmake
+    nmake install
     ```
 
 ***
@@ -154,22 +154,22 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
 ### Savitar
 1. Clone the `libSavitar` repository:
     ```
-    $ git clone https://github.com/Ultimaker/libSavitar.git C:\dev\libSavitar
+    git clone https://github.com/Ultimaker/libSavitar.git C:\dev\libSavitar
     ```
 2. Navigate to the `libSavitar` directory:
     ```
-    $ cd C:\dev\libSavitar
+    cd C:\dev\libSavitar
     ```
 3. Create the build and install directories:
     ```
-    $ mkdir install_dir
-    $ mkdir build && cd build
+    mkdir install_dir
+    mkdir build && cd build
     ```
 4. Build and install `libSavitar` (again making sure to use the command prompt provided by visual studio):
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DBUILD_STATIC=ON -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
-    $ nmake
-    $ nmake install
+    cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DBUILD_STATIC=ON -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
+    nmake
+    nmake install
     ```
 
 ***
@@ -177,22 +177,22 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
 ### Charon
 1. Clone the `libCharon` repository:
     ```
-    $ git clone https://github.com/Ultimaker/libCharon.git C:\dev\libCharon
+    git clone https://github.com/Ultimaker/libCharon.git C:\dev\libCharon
     ```
 2. Navigate to the `libCharon` directory:
     ```
-    $ cd C:\dev\libCharon
+    cd C:\dev\libCharon
     ```
 3. Create the build and install directories:
     ```
-    $ mkdir install_dir
-    $ mkdir build && cd build
+    mkdir install_dir
+    mkdir build && cd build
     ```
 4. Build and install `libCharon` (again making sure to use the command prompt provided by visual studio):
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
-    $ nmake
-    $ nmake install
+    cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
+    nmake
+    nmake install
     ```
 
 ***
@@ -200,53 +200,53 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
 ### Pynest2D
 1. Clone the Ultimaker `libnest2d` repository:
     ```
-    $ git clone https://github.com/Ultimaker/libnest2d.git C:\dev\libnest2d
+    git clone https://github.com/Ultimaker/libnest2d.git C:\dev\libnest2d
     ```
 2. Navigate to the `libnest2d` directory:
     ```
-    $ cd C:\dev\libnest2d
+    cd C:\dev\libnest2d
     ```
 3. Create the build and install directories:
     ```
-    $ mkdir install_dir
-    $ mkdir build && cd build
+    mkdir install_dir
+    mkdir build && cd build
     ```
 4. _(Optional)_ If you already have boost in your system make sure that it doesn't appear when building libnest2D:
     ```
-    $ set BOOST_ROOT=
+    set BOOST_ROOT=
     ```
 5. Build and install libnest2d, instructing it to download and build its dependencies too (-DRP_ENABLE_DOWNLOADING=ON):
     ```
-    $ cmake .. -DLIBNEST2D_HEADER_ONLY=OFF -DRP_ENABLE_DOWNLOADING=ON -DCMAKE_INSTALL_PREFIX=..\install_dir
-    $ cmake --build . --target install
+    cmake .. -DLIBNEST2D_HEADER_ONLY=OFF -DRP_ENABLE_DOWNLOADING=ON -DCMAKE_INSTALL_PREFIX=..\install_dir
+    cmake --build . --target install
     ```
     **Note:** If you don't want libnest2d to automatically download and install the necessary dependencies (boost, NLopt, Clipper), then remove the flag `-DRP_ENABLE_DOWNLOADING=ON` and make sure you have these dependencies installed in your system
 
 6. Clone the `pynest2d` repository:
     ```
-    $ git clone https://github.com/Ultimaker/pynest2d.git C:\dev\pynest2d
+    git clone https://github.com/Ultimaker/pynest2d.git C:\dev\pynest2d
     ```
 7. Navigate to the `pynest2d` directory:
     ```
-    $ cd C:\dev\pynest2d
+    cd C:\dev\pynest2d
     ```
 8. Create the build and install directories:
     ```
-    $ mkdir install_dir
-    $ mkdir build && cd build
+    mkdir install_dir
+    mkdir build && cd build
     ```
 9. Set the required environment variables:
     ```
-    $ set CLIPPER_PATH=C:\dev\libnest2d\build\dependencies
-    $ set NLopt_PATH=C:\dev\libnest2d\build\dependencies
-    $ set BOOST_ROOT=C:\dev\libnest2d\build\dependencies
+    set CLIPPER_PATH=C:\dev\libnest2d\build\dependencies
+    set NLopt_PATH=C:\dev\libnest2d\build\dependencies
+    set BOOST_ROOT=C:\dev\libnest2d\build\dependencies
     ```
     **Note:** If you did not download these dependencies using libnest2d, then set the correct paths in your system
 10. Build and install `pynest2d` (again making sure to use the command prompt provided by visual studio):
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DLIBNEST2D_INCLUDE_DIRS=C:\dev\libnest2d\install_dir\include -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
-    $ nmake
-    $ nmake install
+    cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DLIBNEST2D_INCLUDE_DIRS=C:\dev\libnest2d\install_dir\include -DCMAKE_BUILD_TYPE=Release -G "NMake Makefiles" ..
+    nmake
+    nmake install
     ```
 
 ***
@@ -255,7 +255,7 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
 Uranium, or `UM`, is a required library, but does not need to be compiled.
 1. Clone the `Uranium` repository:
     ```
-    $ git clone https://github.com/Ultimaker/Uranium.git C:\dev\Uranium
+    git clone https://github.com/Ultimaker/Uranium.git C:\dev\Uranium
     ```
 2. Add the `Uranium` directory to your `PYTHONPATH` environment variable. It can be done with the following command, even if `PYTHONPATH` is not set up:
     ```
@@ -268,18 +268,18 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
 2. Extract it to `C:\dev` with a `-mingw` suffix so it creates a `C:/dev/protobuf-3.15.7-mingw` directory.
 3. Navigate to the `protobuf-3.15.7-mingw` directory:
     ```
-    $ cd C:\dev\protobuf-3.15.7-mingw
+    cd C:\dev\protobuf-3.15.7-mingw
     ```
 4. Create the build and install directories.
     ```
-    $ mkdir install_dir
-    $ mkdir cmake_build && cd cmake_build
+    mkdir install_dir
+    mkdir cmake_build && cd cmake_build
     ```
 5. Build and install Protobuf:
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_PREFIX_PATH=../install_dir -DCMAKE_INSTALL_LIBDIR=lib -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_FLAGS="-std=c++11" -DCMAKE_BUILD_TYPE=Release -G "MinGW Makefiles" ../cmake
-    $ mingw32-make
-    $ mingw32-make install
+    cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_PREFIX_PATH=../install_dir -DCMAKE_INSTALL_LIBDIR=lib -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_FLAGS="-std=c++11" -DCMAKE_BUILD_TYPE=Release -G "MinGW Makefiles" ../cmake
+    mingw32-make
+    mingw32-make install
     ```
 6. Clone the `libArcus` repository with a `-mingw` suffix:
     ```
@@ -287,45 +287,45 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
     ```
 7. Navigate to the `libArcus-mingw` directory:
     ```
-    $ cd C:\dev\libArcus-mingw
+    cd C:\dev\libArcus-mingw
     ```
 8. Create the build directory:
     ```
-    $ mkdir install_dir
-    $ mkdir build && cd build
+    mkdir install_dir
+    mkdir build && cd build
     ```
 9. Set the environment variables for Protobuf:
     ```
-    $ set PROTOBUF_MINGW_SRC=C:/dev/protobuf-3.15.7-mingw
-    $ set PROTOBUF_MINGW_INSTALL=%PROTOBUF_MINGW_SRC%/install_dir
+    set PROTOBUF_MINGW_SRC=C:/dev/protobuf-3.15.7-mingw
+    set PROTOBUF_MINGW_INSTALL=%PROTOBUF_MINGW_SRC%/install_dir
     ```
 10. Build and install `libArcus`:
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DPROTOBUF_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc -DBUILD_EXAMPLES=OFF -DBUILD_STATIC=ON -DBUILD_PYTHON=OFF -DCMAKE_BUILD_TYPE=Release -G "MinGW Makefiles" ..
-    $ mingw32-make
-    $ mingw32-make install
+    cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DPROTOBUF_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc -DBUILD_EXAMPLES=OFF -DBUILD_STATIC=ON -DBUILD_PYTHON=OFF -DCMAKE_BUILD_TYPE=Release -G "MinGW Makefiles" ..
+    mingw32-make
+    mingw32-make install
 11. Clone the `CuraEngine` repository:
     ```
-    $ git clone https://github.com/Ultimaker/CuraEngine.git C:\dev\CuraEngine
+    git clone https://github.com/Ultimaker/CuraEngine.git C:\dev\CuraEngine
     ```
 12. Navigate to the `CuraEngine` directory:
     ```
-    $ cd C:\dev\CuraEngine
+    cd C:\dev\CuraEngine
     ```
 13. Create the build and install directories.
     ```
-    $ mkdir install_dir
-    $ mkdir cmake_build && cd cmake_build
+    mkdir install_dir
+    mkdir cmake_build && cd cmake_build
     ```
 14. Set the environment variables for Arcus:
     ```
-    $ set ARCUS_DIR=C:/dev/libArcus-mingw/install_dir/lib/cmake/Arcus
+    set ARCUS_DIR=C:/dev/libArcus-mingw/install_dir/lib/cmake/Arcus
     ```
 15. Build and install `CuraEngine`:
     ```
-    $ cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -DArcus_DIR=%ARCUS_DIR% -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DProtobuf_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -DPROTOC=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -G "MinGW Makefiles" ..
-    $ mingw32-make
-    $ mingw32-make install
+    cmake -DCMAKE_INSTALL_PREFIX=../install_dir -DCMAKE_BUILD_TYPE=Release -DArcus_DIR=%ARCUS_DIR% -DPROTOBUF_SRC_ROOT_FOLDER=%PROTOBUF_MINGW_SRC% -DPROTOBUF_LIBRARY=%PROTOBUF_MINGW_INSTALL%/lib/libprotobuf.a -DProtobuf_INCLUDE_DIR=%PROTOBUF_MINGW_INSTALL%/include -DPROTOBUF_PROTOC_EXECUTABLE=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -DPROTOC=%PROTOBUF_MINGW_INSTALL%/bin/protoc.exe -G "MinGW Makefiles" ..
+    mingw32-make
+    mingw32-make install
     ```
 
 ***
@@ -333,21 +333,21 @@ If you decide to add `UM` to the main Python install, the contents of the `plugi
 ## Cura
 1. Clone the `Cura` repository:
     ```
-    $ git clone https://github.com/Ultimaker/Cura.git C:\dev\Cura
+    git clone https://github.com/Ultimaker/Cura.git C:\dev\Cura
     ```
 2. Clone the `fdm_materials` in the `resources/materials` directory of `Cura`:
     ```
-    $ git clone https://github.com/Ultimaker/fdm_materials.git C:\dev\Cura\resources\materials
+    git clone https://github.com/Ultimaker/fdm_materials.git C:\dev\Cura\resources\materials
     ```
 3. Navigate to the `Cura` directory:
     ```
-    $ cd C:\dev\Cura
+    cd C:\dev\Cura
     ```
 3. Add the `CuraEngine` executable:
     ```
-    $ copy "C:\dev\CuraEngine\install_dir\bin\CuraEngine.exe" CuraEngine.exe
+    copy "C:\dev\CuraEngine\install_dir\bin\CuraEngine.exe" CuraEngine.exe
     ```
 4. Run Cura:
     ```
-    $ python cura_app.py
+    python cura_app.py
     ```
