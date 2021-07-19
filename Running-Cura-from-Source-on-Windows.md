@@ -57,6 +57,7 @@ MinGW-w64 is needed if you are building the CuraEngine. If only the libraries ar
 1. Download the mingw-w64 installer (not the zip) from [here](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/installer/mingw-w64-install.exe/download).
 2. Run the installer. The architecture should be changed to `x86_64` and the threading architecture should be `posix` (pthread).
 3. Add MinGW to the PATH environment containg the `bin` directory (e.g., `C:\Program Files\mingw-w64\x86_64-8.1.0-posix-seh-rt_v6-rev0\mingw64\bin`).
+4. Check if mingw32-make can be found by opening a terminal and typing 'mingw32-make'. It should say 'No targets specified and no makefile found. Stop.'
 
 ## Git (Optional)
 Git is recommended for cloning the other repositiories using the command line. Git is not required since all of the files can be downloaded repositories.
