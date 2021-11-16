@@ -19,7 +19,7 @@ For your machine, let's say "My Machine", you can follow the steps below:
 * For the machine definition file, you need to put it in `resources/definitions`
 * For the extruder definition files, you need to put them in `resources/extruders`
 * If you have a 3D model of your platform you can put it in `resources/meshes` and put its name under platform.
-* Set your machine's dimensions with `machine_width`, `machine_depth`, and `machine_height`.
+* Set your machine's dimensions with `machine_width`, `machine_depth`, and `machine_height`. For multi-extrusion printers, this volume needs to be the union of all positions that any nozzle can reach! Big offsets between different nozzles may cause the build volume to need to become larger, if the gantry is the limiting factor of your printer's size.
 * If your printer's origin is in the center of the bed, set `machine_center_is_zero` to true.
 * Set your print head dimensions with the `machine_head_shape` parameters.
 * Set the start and end gcode in `machine_start_gcode` and `machine_end_gcode`.
