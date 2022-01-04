@@ -108,11 +108,11 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
 ***
 
 ### SIP
-1. Download SIP 4.19.24 from [here](https://www.riverbankcomputing.com/static/Downloads/sip/4.19.24/sip-4.19.24.tar.gz).
-2. Extract it to `C:/dev` so it creates a `C:/dev/sip-4.19.24` directory. The last part of the version should be removed from the name. 
-3. Navigate to the `sip-4.19.24` directory:
+1. Download SIP 4.19.25 from [here](https://www.riverbankcomputing.com/static/Downloads/sip/4.19.25/sip-4.19.25.tar.gz).
+2. Extract it to `C:/dev` so it creates a `C:/dev/sip-4.19.25` directory. The last part of the version should be removed from the name. 
+3. Navigate to the `sip-4.19.25` directory:
     ```
-    cd C:/dev/sip-4.19.24
+    cd C:/dev/sip-4.19.25
     ```
 4. Build and install SIP (again making sure to use the command prompt provided by Visual Studio):
     ```
