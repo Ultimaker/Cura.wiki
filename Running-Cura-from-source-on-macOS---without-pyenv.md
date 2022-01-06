@@ -55,7 +55,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 ```
 
 ## Python 3.8.10
-1. First, create a development folder to copy all the dependencies, like `/Users/$USER/development/cura_installation`
+1. First, create a development folder to copy all the dependencies, like `/Users/$USER/development/cura_installation`. Henceforth, we will be referring to this development folder simply as [CURA_INSTALLATION].
 2. Download the macOS installer for Python 3.8.10 from [here](https://www.python.org/ftp/python/3.8.10/python-3.8.10-macosx10.9.pkg). Python will then be installed as a framework in: `/Library/Frameworks/Python.framework/Versions/3.8/bin/python3.8`
 3. Check if more recent versions of python had been installed on the system: run `python3 --version` on the terminal. If the output is `3.8.10` then all is fine. Otherwise, we can remove the existing symlink for `python3` and create a new one to point to our installation:
     ```
@@ -72,10 +72,10 @@ We can then install the dependencies using `pip`:
 
 ## SIP
 1. Download SIP 4.19.25 from [here](https://www.riverbankcomputing.com/static/Downloads/sip/4.19.25/sip-4.19.25.tar.gz).
-2. Extract the archive and then copy its contents to the <cura_installation> development folder 
+2. Extract the archive and then copy its contents to the [cura_installation> development folder 
 3. In the Terminal, navigate to the extracted folder:
     ```
-    $ cd <cura_installation>/sip-4.19.25
+    $ cd [CURA_INSTALLATION]/sip-4.19.25
     ```
 4. Next, we will install SIP by running the following commands:
     ```
@@ -86,10 +86,10 @@ We can then install the dependencies using `pip`:
 
 ## Protobuf
 1. Download `protobuf` from [here](https://github.com/protocolbuffers/protobuf/archive/refs/tags/v3.15.7.tar.gz).
-2. Extract the archive and then copy its contents to the <cura_installation> development folder 
+2. Extract the archive and then copy its contents to the [CURA_INSTALLATION] development folder 
 3. In the Terminal, navigate to the extracted folder:
     ```
-    $ cd <cura_installation>/protobuf-3.15.7
+    $ cd [CURA_INSTALLATION]/protobuf-3.15.7
     ```
 4. Create the installation and build directories:
     ```
@@ -104,7 +104,7 @@ We can then install the dependencies using `pip`:
     ```
 
 ## Arcus
-1. Clone the `libArcus` repository inside the <cura_installation> folder:
+1. Clone the `libArcus` repository inside the [CURA_INSTALLATION] folder:
     ```
     $ git clone https://github.com/Ultimaker/libArcus.git
     ```
@@ -115,8 +115,8 @@ We can then install the dependencies using `pip`:
     ```
 3. Set variables for the `protobuf` source and install paths:
     ```
-    $ PROTOBUF_SRC=<cura_installation>/protobuf-3.15.7
-    $ PROTOBUF_INSTALL=<cura_installation>/protobuf-3.15.7/install_dir
+    $ PROTOBUF_SRC=[CURA_INSTALLATION]/protobuf-3.15.7
+    $ PROTOBUF_INSTALL=[CURA_INSTALLATION]/protobuf-3.15.7/install_dir
     ```
 4. Configure and build `libArcus` using the following commands: 
     ```
@@ -126,7 +126,7 @@ We can then install the dependencies using `pip`:
     ```
 
 ## Savitar
-1. clone the `libSavitar` repository inside the <cura_installation> folder:
+1. clone the `libSavitar` repository inside the [CURA_INSTALLATION] folder:
     ```
     $ git clone https://github.com/Ultimaker/libSavitar.git
     ```
@@ -143,7 +143,7 @@ We can then install the dependencies using `pip`:
     ```
 
 ## Charon
-1. clone the `libCharon` repository inside the <cura_installation> folder:
+1. clone the `libCharon` repository inside the [CURA_INSTALLATION] folder:
     ```
     $ git clone https://github.com/Ultimaker/libCharon.git
     ```
@@ -167,9 +167,9 @@ In order to build `pynest2d`, we first need to install `nlopt`, `clipper`, the `
     ```
 2. Clipper cannot be installed via homebrew on macOS, so we have to download it and build it ourselves. The library can be downloaded from:
 https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
-3. Extract the archive, copy its contents in the <cura_installation> folder and navigate to it:
+3. Extract the archive, copy its contents in the [CURA_INSTALLATION] folder and navigate to it:
     ```
-    $ cd <cura_installation>/clipper_ver6.4.2/cpp
+    $ cd [CURA_INSTALLATION]/clipper_ver6.4.2/cpp
     ```
 4. Create a build directory and switch to it:
     ```
@@ -186,15 +186,15 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     $ export CLIPPER_PATH=/Library/Frameworks/Python.framework/Versions/3.8
     ```
 7. Download the Boost headers from [here](http://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.bz2)
-8. Extract the archive, copy its contents in the <cura_installation> folder and navigate to it:
+8. Extract the archive, copy its contents in the [CURA_INSTALLATION] folder and navigate to it:
     ```
-    cd <cura_installation>/boost_1_67_0
+    cd [CURA_INSTALLATION]/boost_1_67_0
     ```
 9. Copy the headers to your python installation:
     ```
     cp -r boost/ /Library/Frameworks/Python.framework/Versions/3.8/include/boost
     ```
-10. Clone the `libnest2d` repository within the <cura_installations> folder:
+10. Clone the `libnest2d` repository within the [CURA_INSTALLATION] folder:
     ```
     $ git clone https://github.com/Ultimaker/libnest2d.git
     ```
@@ -208,7 +208,7 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/Library/Frameworks/Python.framework/Versions/3.8 -DCMAKE_PREFIX_PATH=/Library/Frameworks/Python.framework/Versions/3.8 ..
     make install
     ```
-13. Clone the `pynest2d` repository within the <cura_installations> folder:
+13. Clone the `pynest2d` repository within the [CURA_INSTALLATION] folder:
     ```
     $ git clone https://github.com/Ultimaker/pynest2d.git
     ```
@@ -225,7 +225,7 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     ```
 
 ## CuraEngine
-1. Clone the `CuraEngine` repository within the <cura_installations> folder:
+1. Clone the `CuraEngine` repository within the [CURA_INSTALLATION] folder:
     ```
     $ git clone https://github.com/Ultimaker/CuraEngine.git
     ```
@@ -242,7 +242,7 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     ```
 
 ## Cura & Uranium
-1. Clone the `Cura`, `Uranium`, `fdm_materials` and `cura-binary-data` repositories within the <cura_installation> folder:
+1. Clone the `Cura`, `Uranium`, `fdm_materials` and `cura-binary-data` repositories within the [CURA_INSTALLATION] folder:
     ```
     $ git clone https://github.com/Ultimaker/Cura.git
     $ git clone https://github.com/Ultimaker/Uranium.git
@@ -259,16 +259,16 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     ```
 4. Link the `fdm_materials` to Cura by running the following command:
     ```
-    $ ln -s <cura_installation>/fdm_materials ./resources/materials
+    $ ln -s [CURA_INSTALLATION]/fdm_materials ./resources/materials
     ```
 5. Add Uranium to the Python path by running the following command:
     ```
-    $ export PYTHONPATH=<cura_installation>/Uranium:${PYTHONPATH}
+    $ export PYTHONPATH=[CURA_INSTALLATION]/Uranium:${PYTHONPATH}
     ```
 6. Copy the What's New images and texts to Cura by running the following command:
    ```
-   $ cp -r <cura_installation>/cura-binary-data/cura/resources/texts/* ./resources/texts/
-   $ cp -r <cura_installation>/cura-binary-data/cura/resources/images/* ./resources/images/
+   $ cp -r [CURA_INSTALLATION]/cura-binary-data/cura/resources/texts/* ./resources/texts/
+   $ cp -r [CURA_INSTALLATION]/cura-binary-data/cura/resources/images/* ./resources/images/
    ```
 6. Run Cura with the following command:
     ```
