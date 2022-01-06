@@ -72,7 +72,7 @@ We can then install the dependencies using `pip`:
 
 ## SIP
 1. Download SIP 4.19.25 from [here](https://www.riverbankcomputing.com/static/Downloads/sip/4.19.25/sip-4.19.25.tar.gz).
-2. Extract the archive and then copy its contents to the [cura_installation> development folder 
+2. Extract the archive and then copy its contents to the [CURA_INSTALLATION] development folder 
 3. In the Terminal, navigate to the extracted folder:
     ```
     $ cd [CURA_INSTALLATION]/sip-4.19.25
