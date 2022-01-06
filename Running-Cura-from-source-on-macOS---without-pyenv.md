@@ -7,6 +7,7 @@
 4. [Python 3.8.10 & Virtual Environments](#python-3810--virtual-environments)
 5. [Additional Libraries](#additional-libraries)
 6. [SIP](#sip)
+7. [Protobuf](#protobuf)
 7. [Arcus](#arcus)
 8. [Savitar](#savitar)
 9. [Charon](#charon)
