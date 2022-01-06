@@ -4,7 +4,7 @@
 1. [Xcode & Command Line Tools](#xcode--command-line-tools)
 2. [CMake & Command Line Tools](#cmake--command-line-tools)
 3. [Homebrew](#homebrew)
-4. [Python 3.8.10 & Virtual Environments](#python-3810--virtual-environments)
+4. [Python 3.8.10](#python-3810)
 5. [Additional Libraries](#additional-libraries)
 6. [SIP](#sip)
 7. [Protobuf](#protobuf)
@@ -17,7 +17,6 @@
 
 ### Notes
 - These instructions are taking for granted that the user is using the latest versions of either macOS Catalina (10.15.7) or Big Sur (11.4). It has **not** been tested on earlier macOS releases (e.g., Mojave) or newer ones (e.g., Monterey).
-- These instructions use `pyenv` to create a virtual environment for your Python projects. This can be very helpful for later reconfiguration and troubleshooting, but is not necessary if you do not wish to do it _(In this guide we will only cover using `pyenv`)_
 - These instructions also use bracketed text in all-capitals to signify places where you should type your own information. For example, a path might be written as: `~/[USERNAME]` or `[PATH TO CURA REPO]` and should have the text (including brackets) be replaced.
 
 ## Alternative method
@@ -191,7 +190,7 @@ https://sourceforge.net/projects/polyclipping/files/clipper_ver6.4.2.zip
     ```
     cd <cura_installation>/boost_1_67_0
     ```
-9. Copy the headers to your virtual environment:
+9. Copy the headers to your python installation:
     ```
     cp -r boost/ /Library/Frameworks/Python.framework/Versions/3.8/include/boost
     ```
