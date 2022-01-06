@@ -62,13 +62,13 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
     $ sudo rm /usr/local/bin/python3
     $ sudo ln -s /Library/Frameworks/Python.framework/Versions/3.8/bin/python3.8 /usr/local/bin/python3
     ```
+
 ## Additional Libraries
 We can then install the dependencies using `pip`:
     ```
     $ python3 -m pip install numpy scipy colorlog netifaces zeroconf pyserial PyQt5==5.15.2 requests shapely trimesh keyring cryptography sentry_sdk
     ```
     **Note:** We specify PyQt5's version 5.15.2 as the current version.
-
 
 ## SIP
 1. Download SIP 4.19.25 from [here](https://www.riverbankcomputing.com/static/Downloads/sip/4.19.25/sip-4.19.25.tar.gz).
