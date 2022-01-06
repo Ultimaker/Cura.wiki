@@ -55,8 +55,8 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 ```
 
 ## Python 3.8.10
-1. First, create a development folder to copy all the dependencies, like `/Users/$USER/development/cura_installation`. Henceforth, we will be referring to this development folder simply as [CURA_INSTALLATION].
-2. Download the macOS installer for Python 3.8.10 from [here](https://www.python.org/ftp/python/3.8.10/python-3.8.10-macosx10.9.pkg). Python will then be installed as a framework in: `/Library/Frameworks/Python.framework/Versions/3.8/bin/python3.8`
+1. First, create a development folder to copy all the dependencies, like `/Users/$USER/development/cura_installation`. Henceforth, we will be referring to this development folder simply as `[CURA_INSTALLATION]`.
+2. Download the macOS installer for Python 3.8.10 from [here](https://www.python.org/ftp/python/3.8.10/python-3.8.10-macosx10.9.pkg) and install it on your system by following the instructions of the installer. Python will then be installed as a framework in: `/Library/Frameworks/Python.framework/Versions/3.8/bin/python3.8`
 3. Check if more recent versions of python had been installed on the system: run `python3 --version` on the terminal. If the output is `3.8.10` then all is fine. Otherwise, we can remove the existing symlink for `python3` and create a new one to point to our installation:
     ```
     $ sudo rm /usr/local/bin/python3
