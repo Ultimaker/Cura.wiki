@@ -10,6 +10,7 @@ of the software.
 ## Set-Up Instructions
 - [[Windows|Running Cura from Source on Windows]]
 - [[macOS|Running Cura from Source on macOS]]
+- [[macOS - without pyenv|Running Cura from Source on macOS without pyenv]]
 - [[Ubuntu|Running Cura from Source on Ubuntu]]
 - [[openSUSE|Running Cura from Source on openSUSE]]
 
