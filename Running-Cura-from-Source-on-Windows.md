@@ -78,7 +78,7 @@ Git is recommended for cloning the other repositiories using the command line. G
     ```
     python -m pip install scipy cryptography colorlog netifaces zeroconf trimesh sentry_sdk pyserial PyQt5==5.15.2 keyring requests pywin32 
     ```
-    **Note:** PyQt5 Version 5.15.2 is specificly required.
+    **Note:** PyQt5 Version 5.15.2 is specifically required. (If this fails, however, try with the newest 5.15.x)
 
 
 ***
