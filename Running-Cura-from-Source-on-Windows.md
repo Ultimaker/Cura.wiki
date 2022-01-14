@@ -175,6 +175,8 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
 ***
 
 ### Charon
+Note that Cura might run without libCharon as well, but at least the UFP-reader plugin will be disabled then.
+
 1. Clone the `libCharon` repository:
     ```
     git clone https://github.com/Ultimaker/libCharon.git C:\dev\libCharon
@@ -194,6 +196,8 @@ Compiling the libraries requires using the **'x64 Native Tools Command Prompt fo
     nmake
     nmake install
     ```
+
+5. Manually move/copy the folder named Charon in the `./lib/python<version>/site-packages`-subfolder in the install-directory made in step 3. to the `site-packages` folder of your python-installation. Typically this will look something like `\Users\<username>\AppData\Local\Programs\Python\Python<version>\Lib\site-packages`.
 
 ***
 
