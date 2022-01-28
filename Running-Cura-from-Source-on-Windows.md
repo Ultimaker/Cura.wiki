@@ -32,15 +32,17 @@ As a result, at this point you can choose whether you would like to follow the "
 
 
 ## Microsoft Visual Studio
-For compiling the libraries on Windows, Microsoft Visual Studio C++ is required. Microsoft Visual Studio 2015 and 2019 are supported.
+For compiling the libraries on Windows, Microsoft Visual Studio C++ is required. Microsoft Visual Studio 2019 is supported.
 
 ### Microsoft Visual Studio 2019 (recommended install)
+(Also works with VS2022, but make sure to install `MSVC v142 - VS 2019 C++ build tools (v16.00)` compatibility kit then too.)
 1. Download Microsoft Visual Studio 2019 from [here (Web Installer)](https://visualstudio.microsoft.com/). The free version is the Community edition.
 2. Run the web installer. It will take some time to download everything needed.
-3. When the installer loads, check `Desktop development with C++` under `Windows`. Also select `MSVC v140 - VS 2015 C++ build tools (v14.00)` under `Installation details`. The complete installation will be large (>6 GB) and will take a while to complete.
+3. When the installer loads, check `Desktop development with C++` under `Windows`. Also select `MSVC v140 - VS 2015 C++ build tools (v14.00)` under `Installation details`. The complete installation will be large (>6 GB) and will take a while to complete. (This step might not be necessary anymore for VS2022 and/or the current build.)
 4. When building files (using cmake or nmake) in the steps below _**be sure to use the 'x64 Native Tools Command Prompt for VS 2019'**_. This ensures that the Visual Studio 2019 build tools are used.
 
-### Microsoft Visual Studio 2015 (used on earlier builds, still works)
+### Microsoft Visual Studio 2015 (used on earlier builds)
+(Might not work anymore for all repo's, notably the (lib)pynest build part. You can probably still make it work, but some own research is required.)
 1. Download Microsoft Visual Studio from [here (Web Installer)](https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409) or 
 [here (ISO Image)](https://go.microsoft.com/fwlink/?LinkId=615448&clcid=0x409).
 2. Run the installer. To save on space, Custom can be selected with only `Visual C++` selected in Programming Languages. The complete installation will be large (>12 GB) and will take a while to complete.
