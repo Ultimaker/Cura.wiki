@@ -47,3 +47,25 @@ If a user makes changes to a certain machine, but not to such a degree that it s
 
 ### Definition
 The machine default settings. 
+
+## Code
+All of this logic is handled by a number of classes. This section will explain how these work together. Make sure that you understand the previous sections before continuing on with this. If you're not planning to write python code / create custom plugins, it's likely that you won't need to read this.
+
+### ContainerStack
+A container stack is the basic "stack" concept. As the name implies, it's a stack of containers (InstanceContainer, DefinitionContainer, etc). As a rule of thumb, the bottom container in the stack is a DefinitionContainer and the stacks above it are InstanceContainers. This ensures that if no InstanceContainer overrides a value that the default value as set by the definition is used.
+
+#### ExtruderStack
+The extruder stack is a specialised ContainerStack that represents a single extruder. It always has a GlobalStack set as it's next stack. 
+
+#### GlobalStack
+The GlobalStack is a specialized Containerstack that represents the basic / global settings of a machine / printer. 
+
+### InstanceContainer
+An instance container is an unsorted set of SettingInstance objects that together form a profile. Looking at the image at the top of the page, you can see a number of InstanceContainer. "User", "quality_changes", etc; All of these are instance containers. These will be serialized (stored) to .inst.cfg files. Instance containers can only change the "value" of a given setting instance! 
+
+### DefinitionContainer
+An DefinitionContainer is an unsorted set of SettingDefinition objects that together form a the definition of an Extruder or a Printer. In order to define a single 3D printer, you will need _two_ of these profiles (one to be used in the ExtruderStack and one to be used in the GlobalStack). Note that settings that are defined in the setting definition of an extruder should not be defined in the global definition; If the value of a property is asked of the ExtruderStack and it exists in it's SettingDefinition, it will never continue asking the next stack.
+Setting definitions can define a number of properties, including value, warning values, types of the setting, etc.
+
+
+
