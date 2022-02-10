@@ -1,7 +1,7 @@
 Cura uses a stacked profile system. A schematic overview of this can be seen in the image below.
 ![](https://github.com/Ultimaker/Cura/blob/master/docs/resources/machine_instance.svg)
 
-## Settings
+# Settings
 Each of the entries in the stack (eg; User, Quality, Material, etc) describes a profile. When we want to find out how much infill percentage should be used ("infill_sparse_density"), we simply ask the extruder stack what value it has. The extruder stack will then ask each of the profiles that it has (in sequence) if they have a value for the requested setting. The first profile to give an answer will define what the result is. 
 
 A slightly more complicated situation occurs when the value of a setting is defined by a function. Let's take the following example into consideration. We have a setting "foo" which value is defined by the formula "=bar / 2". This is defined in the quality profile of the left extruder. The value of "bar" is defined in the material only and is set to 50. 
@@ -18,7 +18,7 @@ When we ask for the value of "foo", we expect to get 25 as a result. The followi
 9. quality.getProperty("bar", "value) -> Returns None
 10. material.getProperty("bar", "value) -> Returns 50
 
-## Profiles
+# Profiles
 The profiles have some interdependency with one other, as can be seen in the picture below.
 ![](https://github.com/Ultimaker/Cura/blob/master/docs/Profile%20Structure.png)
 
@@ -48,17 +48,19 @@ If a user makes changes to a certain machine, but not to such a degree that it s
 ### Definition
 The machine default settings. 
 
-## Code
+# Code
 All of this logic is handled by a number of classes. This section will explain how these work together. Make sure that you understand the previous sections before continuing on with this. If you're not planning to write python code / create custom plugins, it's likely that you won't need to read this.
 
-### ContainerStack
+## ContainerStack
 A container stack is the basic "stack" concept. As the name implies, it's a stack of containers (InstanceContainer, DefinitionContainer, etc). As a rule of thumb, the bottom container in the stack is a DefinitionContainer and the stacks above it are InstanceContainers. This ensures that if no InstanceContainer overrides a value that the default value as set by the definition is used.
 
-#### ExtruderStack
+### ExtruderStack
 The extruder stack is a specialised ContainerStack that represents a single extruder. It always has a GlobalStack set as it's next stack. 
 
-#### GlobalStack
+### GlobalStack
 The GlobalStack is a specialized Containerstack that represents the basic / global settings of a machine / printer. 
+
+## Containers
 
 ### InstanceContainer
 An instance container is an unsorted set of SettingInstance objects that together form a profile. Looking at the image at the top of the page, you can see a number of InstanceContainer. "User", "quality_changes", etc; All of these are instance containers. These will be serialized (stored) to .inst.cfg files. Instance containers can only change the "value" of a given setting instance! 
