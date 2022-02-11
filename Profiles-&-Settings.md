@@ -63,11 +63,8 @@ The GlobalStack is a specialized Containerstack that represents the basic / glob
 ## Containers
 
 ### InstanceContainer
-An instance container is an unsorted set of SettingInstance objects that together form a profile. Looking at the image at the top of the page, you can see a number of InstanceContainer. "User", "quality_changes", etc; All of these are instance containers. These will be serialized (stored) to .inst.cfg files. Instance containers can only change the "value" of a given setting instance! 
+An `InstanceContainer` is an unsorted set of `SettingInstance` objects that together form a profile. Looking at the image at the top of the page, you can see a number of `InstanceContainer`. "User", "quality_changes", etc; All of these are `InstanceContainers`. These will be serialized (stored) to .inst.cfg files. Instance containers can only change the "value" of a given setting instance! 
 
 ### DefinitionContainer
-An DefinitionContainer is an unsorted set of SettingDefinition objects that together form a the definition of an Extruder or a Printer. In order to define a single 3D printer, you will need _two_ of these profiles (one to be used in the ExtruderStack and one to be used in the GlobalStack). Note that settings that are defined in the setting definition of an extruder should not be defined in the global definition; If the value of a property is asked of the ExtruderStack and it exists in it's SettingDefinition, it will never continue asking the next stack.
-Setting definitions can define a number of properties, including value, warning values, types of the setting, etc.
-
-
+An `DefinitionContainer` is an unsorted set of `SettingDefinition` objects that together form a the definition of an extruder or a printer. In order to define a single 3D printer, you will need _two_ of these profiles (one to be used in the `ExtruderStack` and one to be used in the `GlobalStack`). Note that settings that are defined in the `DefinitionContainer` of an extruder should not be defined in the global `DefinitionContainer`; If the value of a property is asked of the `ExtruderStack` and it exists in it's `SettingDefinition`, it will never continue asking the next stack.
 
