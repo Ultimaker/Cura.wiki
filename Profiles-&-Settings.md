@@ -52,7 +52,7 @@ The machine default settings.
 All of this logic is handled by a number of classes. This section will explain how these work together. Make sure that you understand the previous sections before continuing on with this. If you're not planning to write python code / create custom plugins, it's likely that you won't need to read this.
 
 ## ContainerStack
-A container stack is the basic "stack" concept. As the name implies, it's a stack of containers (InstanceContainer, DefinitionContainer, etc). As a rule of thumb, the bottom container in the stack is a DefinitionContainer and the stacks above it are InstanceContainers. This ensures that if no InstanceContainer overrides a value that the default value as set by the definition is used.
+A `ContainerStack` is the basic "stack" concept. As the name implies, it's a stack of containers (`InstanceContainer`, `DefinitionContainer`, etc). As a rule of thumb, the bottom container in the stack is a `DefinitionContainer` and the stacks above it are `InstanceContainers`. This ensures that if no `InstanceContainer` overrides a value that the default value as set by the definition is used.
 
 ### ExtruderStack
 The `ExtruderStack` is a specialized `ContainerStack` that represents a single extruder. It _always_ has a `GlobalStack` set as it's next stack. 
@@ -63,8 +63,15 @@ The `GlobalStack` is a specialized `Containerstack` that represents the basic / 
 ## Containers
 
 ### InstanceContainer
-An `InstanceContainer` is an unsorted set of `SettingInstance` objects that together form a profile. Looking at the image at the top of the page, you can see a number of `InstanceContainer`. "User", "quality_changes", etc; All of these are `InstanceContainers`. These will be serialized (stored) to .inst.cfg files. Instance containers can only change the "value" of a given setting instance! 
+An `InstanceContainer` is an unsorted set of `SettingInstance` objects that together form a profile. Looking at the image at the top of the page, you can see a number of `InstanceContainer`. "User", "quality_changes", etc; All of these are `InstanceContainers`. These will be serialized (stored) to .inst.cfg files. Instance containers can only change the "value" of a given SettingInstance! 
 
 ### DefinitionContainer
-An `DefinitionContainer` is an unsorted set of `SettingDefinition` objects that together form a the definition of an extruder or a printer. In order to define a single 3D printer, you will need _two_ of these profiles (one to be used in the `ExtruderStack` and one to be used in the `GlobalStack`). Note that settings that are defined in the `DefinitionContainer` of an extruder should not be defined in the global `DefinitionContainer`; If the value of a property is asked of the `ExtruderStack` and it exists in it's `SettingDefinition`, it will never continue asking the next stack.
+A `DefinitionContainer` is an unsorted set of `SettingDefinition` objects that together form a the definition of an extruder or a printer. In order to define a single 3D printer, you will need _two_ of these profiles (one to be used in the `ExtruderStack` and one to be used in the `GlobalStack`). Note that settings that are defined in the `DefinitionContainer` of an extruder should not be defined in the global `DefinitionContainer`; If the value of a property is asked of the `ExtruderStack` and it exists in it's `SettingDefinition`, it will never continue asking the next stack. Definition containers are serialized (stored) to .def.json files. More information about the file format can be found [here](https://github.com/Ultimaker/Cura/wiki/Definition-Files-Explained). 
 
+## SettingDefinition
+The `SettingDefinition` defines a single setting (for example: "layer_height") with all its properties ("value", "min_value_warning", "label", etc). The `SettingDefinition` must always be inside a `DefinitionContainer`. The `SettingDefinition` class contains a concept of "supported properties". These are the properties that are supported when serializing or deserializing a setting. Each property can be any of the following types: "Any", "String", "TranslatedString" and "Function"
+
+## SettingInstance
+The `SettingInstance` keeps track of the (changed) state of a single setting (for example: "layer_height") and must be inside an `InstanceContainer`. In order to keep track of the state, it needs to know what `SettingDefinition` it is matched with. When the value of a `SettingInstance` is changed, it will also notify SettingInstances that have formulas that rely on it's value. 
+
+If there are two known settings ("foo" with the value "=bar/2" and "bar" with the value "25") and the value of "bar" is changed to be 50, a signal is emitted that the value of "bar" is changed, but a signal is also emitted that the value of "foo" is changed since it's value depends on the value of bar. 
