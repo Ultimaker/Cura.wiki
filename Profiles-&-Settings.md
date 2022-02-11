@@ -55,10 +55,10 @@ All of this logic is handled by a number of classes. This section will explain h
 A container stack is the basic "stack" concept. As the name implies, it's a stack of containers (InstanceContainer, DefinitionContainer, etc). As a rule of thumb, the bottom container in the stack is a DefinitionContainer and the stacks above it are InstanceContainers. This ensures that if no InstanceContainer overrides a value that the default value as set by the definition is used.
 
 ### ExtruderStack
-The extruder stack is a specialised ContainerStack that represents a single extruder. It always has a GlobalStack set as it's next stack. 
+The `ExtruderStack` is a specialized `ContainerStack` that represents a single extruder. It _always_ has a `GlobalStack` set as it's next stack. 
 
 ### GlobalStack
-The GlobalStack is a specialized Containerstack that represents the basic / global settings of a machine / printer. 
+The `GlobalStack` is a specialized `Containerstack` that represents the basic / global settings of a machine / printer. Because it represents the global defaults of a machine, it does not have a material set. 
 
 ## Containers
 
