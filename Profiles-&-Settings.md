@@ -75,3 +75,8 @@ The `SettingDefinition` defines a single setting (for example: "layer_height") w
 The `SettingInstance` keeps track of the (changed) state of a single setting (for example: "layer_height") and must be inside an `InstanceContainer`. In order to keep track of the state, it needs to know what `SettingDefinition` it is matched with. When the value of a `SettingInstance` is changed, it will also notify SettingInstances that have formulas that rely on it's value. 
 
 If there are two known settings ("foo" with the value "=bar/2" and "bar" with the value "25") and the value of "bar" is changed to be 50, a signal is emitted that the value of "bar" is changed, but a signal is also emitted that the value of "foo" is changed since it's value depends on the value of bar. 
+
+## Per Object stacks
+![Schematic drawing of PerObjectStacks](https://github.com/Ultimaker/Cura/blob/master/docs/resources/PerObjectStack.png)
+
+It's also possible for 3D models to have specific setting overrides set per model. Only settings that have the property "settable_per_mesh" set to true can be modified in this way. Each `CuraSceneNode` will automatically have a `ContainerStack`, which only contains a single `InstanceContainer`, created for it. It can be accessed by calling `node.callDecoration("getStack")`
