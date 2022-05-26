@@ -36,7 +36,7 @@ If you want to make a definition for a multi-extrusion printer, have a look at [
  * Examples of custom nozzle profiles can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/variants)
 
 ## Publishing
-To publish your new machine definition and qualities, please submit a pull request on the `master` branch of the [Ultimaker/Cura](https://github.com/Ultimaker/Cura) repository.
+To publish your new machine definition and qualities, please submit a pull request on the `main` branch of the [Ultimaker/Cura](https://github.com/Ultimaker/Cura) repository.
 
 ## Questions
 If you have made your profiles we would be very happy to add them to Cura, please contact us.
