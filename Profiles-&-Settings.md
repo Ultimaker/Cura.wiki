@@ -1,5 +1,5 @@
 Cura uses a stacked profile system. A schematic overview of this can be seen in the image below.
-![](https://github.com/Ultimaker/Cura/blob/master/docs/resources/machine_instance.svg)
+![](https://github.com/Ultimaker/Cura/blob/main/docs/resources/machine_instance.svg)
 
 # Settings
 Each of the entries in the stack (eg; User, Quality, Material, etc) describes a profile. When we want to find out how much infill percentage should be used ("infill_sparse_density"), we simply ask the extruder stack what value it has. The extruder stack will then ask each of the profiles that it has (in sequence) if they have a value for the requested setting. The first profile to give an answer will define what the result is. 
@@ -20,7 +20,7 @@ When we ask for the value of "foo", we expect to get 25 as a result. The followi
 
 # Profiles
 The profiles have some interdependency with one other, as can be seen in the picture below.
-![](https://github.com/Ultimaker/Cura/blob/master/docs/Profile%20Structure.png)
+![](https://github.com/Ultimaker/Cura/blob/main/docs/Profile%20Structure.png)
 
 ### User
 The user settings are all changes that are not stored to any profile. In the interface, a circular reset icon is shown for each of these settings. They are completely independant of the quality, quality_changes or intent. They are only "tied" to a machine.
@@ -77,6 +77,6 @@ The `SettingInstance` keeps track of the (changed) state of a single setting (fo
 If there are two known settings ("foo" with the value "=bar/2" and "bar" with the value "25") and the value of "bar" is changed to be 50, a signal is emitted that the value of "bar" is changed, but a signal is also emitted that the value of "foo" is changed since it's value depends on the value of bar. 
 
 ## Per Object stacks
-![Schematic drawing of PerObjectStacks](https://github.com/Ultimaker/Cura/blob/master/docs/resources/PerObjectStack.png)
+![Schematic drawing of PerObjectStacks](https://github.com/Ultimaker/Cura/blob/main/docs/resources/PerObjectStack.png)
 
 It's also possible for 3D models to have specific setting overrides set per model. Only settings that have the property "settable_per_mesh" set to true can be modified in this way. Each `CuraSceneNode` will automatically have a `ContainerStack`, which only contains a single `InstanceContainer`, created for it. It can be accessed by calling `node.callDecoration("getStack")`
