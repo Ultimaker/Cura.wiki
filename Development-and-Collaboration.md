@@ -8,6 +8,7 @@ To help with the volume of incoming issues, Ultimaker has appointed a few promin
 
 * [fieldOfView](https://github.com/fieldOfView)
 * [GregValiant](https://github.com/GregValiant)
+* [Asterchades](https://github.com/Asterchades)
 
 Translations
 ----
