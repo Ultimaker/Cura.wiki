@@ -1,6 +1,7 @@
 # Navigation
 
 * [Welcome](https://github.com/Ultimaker/Cura/wiki)
+* [Development and Collaboration](https://github.com/Ultimaker/Cura/wiki/Development-and-Collaboration)
 * Configuration
   * [User data](https://github.com/Ultimaker/Cura/wiki/Cura-Preferences-and-Settings-Locations)
 * [Packages](https://github.com/Ultimaker/Cura/wiki/Creating-Packages)
