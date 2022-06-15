@@ -203,5 +203,211 @@ New additions:
 * The `WorkspaceFileHandler` class now has a `setEnabled` and an `enabled` function, to be able to disable them temporarily.
 * The `WorkspaceMetadataStorage` class has an easier to use function `getPluginMetadataEntry` to get a specific metadata entry instead of all of the metadata at once.
 
+### Cura 4.12.0 (SDK 7.8.0)
+* The settings_version has been incremented to 19, up from 17 (skipping over 18, which was used in Arachne).
+* New replacement keys for start/end g-code: material_id, material_type, material_name and material_brand.
+* The sqlite Python module is now available on all platforms.
+* Added a preference to clear the build plate when loading a new object if the single-instance preference is enabled.
+* ProjectOutputDevice now has a getLastOutputName and setLastOutputName function, to store the last filename that was saved.
+* Added PackageManager.getPackagesInstalledOnStartup.
+* Added DatabaseContainerMetadataController, a fast database of profile metadata. We plan to transition the ContainerRegistry to use this for queries in the future.
+* Added DefinitionContainerUnpickler, a secure way to cache definition profiles.
+* Added SQLQueryFactory class, which can generate SQL queries.
+* IntentDatabaseHandler, QualityDatabaseHandler and VariantDatabaseHandler are an easy way to access certain types of profiles quickly.
+* The new additionalRights function the Account class gives a list of permissions the user has on the Ultimaker account.
+* The ExtrudersModel now also has a role for the material name.
+* Added an ApplicationSwitcher QML element, with a custom button and pop-up.
+
+### Cura 4.13.0 (SDK 7.9.0)
+* A new userProfileChanged signal indicates when the account information is updated.
+* Cura now gets permission to send materials to printers when logging in, making that available in Ultimaker's API.
+* The GlobalStacksModel now has a role to store whether printers are online (turned on and connected) or not.
+* The GlobalStacksModel can now be filtered by connection type, capabilities or being online.
+* The getUserProfile function is now asynchronous, returning the user profile via a callback instead of directly.
+* A new UploadMaterialsJob class will upload material profiles to the Digital Factory.
+* ExtruderManager now has a function getExtruderHasQualityForMaterial to check if there are profiles for a variant+material combination.
+
+### Cura 5.0.0 (SDK 8.0.0)
+To get Mouse-Handling to work properly in Qt 6.2, we added the following methods and classes:
+
+UM/Qt/Bindings/MainWindow:
+* def mousePressed(self, event):
+* def mouseMoved(self, event):
+* def wheel(self, event):
+* def mouseReleased(self, event):
+
+UM/Qt/Bindings/MainWindow/MouseEventPosition:
+* class MouseEventPosition:
+* def x(self):
+* def y(self):
+
+UM/Qt/Bindings/MainWindow/MouseEventWrapper:
+* class MouseEventWrapper:
+* def button(self):
+* def buttons(self):
+* def type(self):
+* def pos(self):
+* def angleDelta(self):
+
+We largely aimed to keep at least our current UI, but Qt 6.2 necessitated the following changes due to some components no longer being supported w.r.t. Qt 5.x:
+
+UM/ColorImage:
+* class ColorImage(QQuickPaintedItem):
+* def setSource(self, source: QUrl) -> None:
+* def source(self) -> QUrl:
+* def setColor(self, color: QColor) -> None:
+* def color(self) -> QColor:
+* def paint(self, painter: QPainter) -> None:
+
+UM/Qt/Bindings/TableModel:
+* class TableModel(QAbstractTableModel):
+* def data(self, index: QModelIndex, _: int = ...) -> Any:
+* def rowCount(self, parent: QModelIndex = ...) -> int:
+* def columnCount(self, parent: QModelIndex = ...) -> int:
+* def rows(self):
+* def rows(self, rows: List[Dict[str, Any]]):
+* def headers(self):
+* def headers(self, headers: List[str]):
+* def clear(self) -> None:
+
+We've finally begun removing deprecated methods. The following previously deprecated methods (and even some classes) are gone:
+in UM/Job:
+* def getMessage(self):
+* def setMessage(self, message) -> None:
+
+in UM/Settings/SettingDefinitionModel:
+* def collapse(self, key: str) -> None:
+
+in UM/Scene:
+* def getSceneLock(self) -> threading.Lock:
+
+in Cura/CuraApplication:
+* def arrangeObjectsToAllBuildPlates(self) -> None:
+
+in Cura/Arranging/*:
+* class Arrange:
+* class ArrangeArray:
+* class ArrangeObjectsAllBuildPlatesJob(Job):
+
+in Cura/Settings/GlobalStack:
+* def extruders(self) -> Dict[str, "ExtruderStack"]:
+
+
+Other (not previously deprecated) removed methods are:
+
+UM/Theme:
+* def styles(self):
+
+UM/Stage:
+* def iconSource(self) -> QUrl:
+* def setIconSource(self, source: Union[str, QUrl]) -> None:
+
+Deleted UM/Math/ShapelyUtil:
+* def polygon2ShapelyPolygon(polygon: "Polygon") -> shapely.geometry.Polygon:
+
+Some types have had to change (these are mostly in changed method signatures):
+* Changed relevant Dict[str, Any] to PackageData (= MutableMapping[str, Any]) where applicable.
+* Changed relevant Dict[str, Dict[str, Any]] to PackageDataDict (= MutableMapping[str, PackageData]) where applicable.
+* Changed ast.Index to ast.Subscript
+
+The following methods have had their signature changed or expanded:
+
+UM/Qt/ListModel:
+changed:
+* def sort(self, fun: Callable[[Any], float]) -> None:
+
+to include optional arguments:
+* def sort(self, fun: Callable[[Any], float], key: Optional[str] = None, reverse = False) -> None:
+
+UM/Qt/QtApplication:
+renamed:
+* def exec_(self, *args: Any, **kwargs: Any) -> None:
+
+to (note the lack of underscore):
+* def exec(self, *args: Any, **kwargs: Any) -> None:
+
+Lastly, the following methods where added wholesale:
+
+UM/Qt/QtApplication:
+* def isQmlEngineInitialized(self) -> bool:
+
+UM/Math/Matrix:
+* def getFlatData(self):
+
+UM/PackageManager:
+* def reinstallPackage(self, package_id: str) -> bool:
+* def isBundledPackage(self, package_id: str) -> bool:
+* def getPackagesToInstall(self) -> PackageDataDict:
+* def hasPackagesToRemoveOrInstall(self) -> bool:
+* def canDowngrade(self, package_id: str) -> bool:
+
+UM/PluginRegistry:
+* def getCurrentSessionActivationChangedPlugins(self) -> Set[str]:
+
+UM/Settings/SettingDefinition:
+* def toFloatConversion(value: str) -> float:
+* def toIntConversion(value):
+
+UM/Signal:
+* def acquire_timeout(lock, timeout):
+
+Cura/PackageManager:
+* def local_packages(self) -> List[Dict[str, Any]]:
+* def local_packages_ids(self) -> Set[str]:
+* def getAllLocalPackages(self) -> List[Dict[str, Any]]:
+
+We changed a lot of Qt/QML, so regarding the changes there, we've chosen for a high-level overview of removed/added classes. (So, this is not an exhaustive list of all changes, just the added/removed QML components.) Depending on the type of plugin, you can also expect changes due to the underlying upgrade to Qt 6.2.
+
+The following QML classes were removed:
+* UM/Qt/qml/UM/Preferences/SettingVisibilityCategory.qml
+* UM/Qt/qml/UM/Preferences/SettingVisibilityItem.qml
+* UM/Qt/qml/UM/RecolorImage.qml
+* UM/Qt/qml/UM/Wizard.qml
+* Cura/resources/qml/CheckBoxWithTooltip.qml
+* Cura/resources/qml/Menus/LocalPrinterMenu.qml
+* Cura/resources/qml/Menus/NetworkPrinterMenu.qml
+* Cura/resources/qml/Preferences/ProfileTab.qml
+* Cura/resources/qml/Preferences/ReadOnlySpinBox.qml
+* Cura/resources/qml/Preferences/ReadOnlyTextField.qml
+* Cura/resources/qml/ToolbarButton.qml
+* Cura/resources/qml/Widgets/CheckBox.qml
+* Cura/resources/themes/cura-light/styles.qml
+
+The following QML classes where added:
+* UM/Qt/qml/UM/BurgerButton.qml
+* UM/Qt/qml/UM/CheckBox.qml
+* UM/Qt/qml/UM/Enums.qml
+* UM/Qt/qml/UM/ImageButton.qml
+* UM/Qt/qml/UM/Label.qml
+* UM/Qt/qml/UM/Menu.qml
+* UM/Qt/qml/UM/MenuItem.qml
+* UM/Qt/qml/UM/MessageDialog.qml
+* UM/Qt/qml/UM/ScrollBar.qml
+* UM/Qt/qml/UM/TextFieldWithUnit.qml
+* UM/Qt/qml/UM/ToolTip.qml
+* UM/Qt/qml/UM/ToolbarButton.qml
+* UM/Qt/qml/UM/UnderlineBackground.qml
+* Cura/resources/qml/CategoryButton.qml
+* Cura/resources/qml/ColorDialog.qml
+* Cura/resources/qml/Dialogs/MessageDialog.qml
+* Cura/resources/qml/Menus/EditMenu.qml
+* Cura/resources/qml/Menus/ExtensionMenu.qml
+* Cura/resources/qml/Menus/HelpMenu.qml
+* Cura/resources/qml/Menus/MaterialBrandMenu.qml
+* Cura/resources/qml/Menus/PreferencesMenu.qml
+* Cura/resources/qml/Preferences/RenameDialog.qml
+* Cura/resources/qml/Preferences/SettingVisibilityCategory.qml
+* Cura/resources/qml/Preferences/SettingVisibilityItem.qml
+* Cura/resources/qml/PrintSetupHeaderButton.qml
+* Cura/resources/qml/ProfileOverview.qml
+* Cura/resources/qml/SearchBar.qml
+* Cura/resources/qml/SpinBox.qml
+ 
+
+External packages
+* Qt5 is no longer supported, and you need to use Qt6
+* Python 3.10 features is now supported
+* Shapely is replaced with Pyclipper
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
