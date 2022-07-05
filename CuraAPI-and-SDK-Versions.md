@@ -409,5 +409,20 @@ External packages
 * Python 3.10 features is now supported
 * Shapely is replaced with Pyclipper
 
+### Cura 5.1.0 (SDK 8.1.0)
+* Added `IntentSelectionModel` for QML to show which intents are available.
+* Added `ActiveIntentQualitiesModel` for QML to show which quality profiles are available given the current intent.
+* Added `acceleration_travel_enabled` and `jerk_travel_enabled` settings.
+* Added a `ProfileWarningReset` QML element which shows the status of customisation: User changes and/or a custom profile, and allows resetting them.
+* Added a `RecommendedQualityProfileSelectorButton` QML element which allows selecting intent profiles (not quality profiles!)
+* Added a `RecommendedResolutionSelector` QML element which displays a drop-down to change the quality level.
+* CuraPackageManager has a new function `getMaterialFilePackageId` to know which package a material profile belongs to.
+* CuraPackageManager has a new function `isMaterialBundled` to know whether a material file is bundled.
+* Added `intentCategoryHasQuality` to the MachineManager.
+* Added `getDefaultQualityTypeForIntent` to the MachineManager.
+* The Theme object now has the `setCheckIfTrusted` function, by which you can indicate whether a theme comes from a trusted source (for Cura editions that don't allow untrusted resources) or not.
+* You can now add secure resource paths to the `Resources` class with `addSecureSearchPath` and `getSecureSearchPaths`, which makes Cura trust a new resource path (for Cura editions that don't allow untrusted resources).
+* Added `OpenGL::getOpenGLVersionShort`, which gives an easier-to-parse version number of the active OpenGL instance.
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
