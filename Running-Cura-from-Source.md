@@ -91,3 +91,43 @@ Then execute the following command to start Cura.
 ```bash
 python cura_app.py
 ```
+
+# Cross dependency development (All OSes)
+
+> Note: This is a work in progress and largely untested at the moment.
+
+When you're working on Cura it could be needed to work on other repositories such as Uranium and/or CuraEngine in parallel.
+Conan allows you to put a package into [editable mode](https://docs.conan.io/en/latest/developing_packages/editable_packages.html)
+Instead of pointing to a Conan package in the local Conan cache it will point to the working directory of the other repository.
+
+You can find out which version of a package is used by Cura by examining the `conandata.yml` file in the root directory of the Cura
+repository. The specific data, including the version of a requirment is stored per version key, e.q.: `cura/5.1.0-beta+1234` will use
+`curaengine/latest@ultimaker/stable`
+
+You can put a dependency, such as CuraEngine into editable mode by executing the following command in the root directory of the CuraEngine
+```bash
+conan editable add . curaengine/latest@ultimaker/stable
+```
+
+If you then perform a new `conan install` command as usual (See: Initializing a Virtual Python Development Environment (All OSes)) the correct
+paths should be set for the CuraEngine dependency, and you should be able to develop for Cura and CuraEngine simultaneously.
+
+> **Note:** Since the above described methods isn't fully tested yet you can ofcourse also set things up the 'old fashion method'
+> 
+> For CuraEngine start it as an external engine and debug/run it with the following command. Remember to also activate the environment before you do that.
+> 
+> 
+> FIXME: Expand this explaination.
+> ```bash
+> # start Cura
+> python cura_app.py --external-engine
+> # open a model and press slice
+> # run CuraEngine
+> <path_to_root_of_curaengine>/cmake-build-release/CuraEngine 
+> ```
+> 
+> For Uranium add it to the `PYTHONPATH` when you start the cura_app.py script. Remember to also activate the environment before you do that.
+> 
+> ```bash
+> PYTHONPATH=<path_to_root_of_uranium>:$PYTHONPATH python cura_app.py
+> ```
