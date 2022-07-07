@@ -14,7 +14,7 @@ a certain repository events, such as a push to a branch. These exported packages
 required. This workflow greatly reduces complexity, maintenance and build time. The figure below shows the sequence diagram for an
 individual repository.
 
-![push-build](https://raw.githubusercontent.com/Ultimaker/Cura.wiki/master/Resources/push-build.png)
+![push-build](https://raw.githubusercontent.com/wiki/Ultimaker/Cura/Resources/push-build.svg)
 
 C++ and C++ Python binding dependencies are now managed by [Conan](https://docs.conan.io/en/latest/), while the Python modules are managed
 by [Pip](https://pip.pypa.io/en/stable/). Conan is the orchestrator for the complete installation and setting up the development
