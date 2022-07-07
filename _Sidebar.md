@@ -12,6 +12,7 @@
   * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
 * Core Development
   * [Running from source](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source)
+  * [Building from source](Building-Cura-from-Source)
     * [Windows](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source-on-Windows)
     * [macOS](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source-on-macOS)
     * [Ubuntu](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source-on-Ubuntu)

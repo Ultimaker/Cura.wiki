@@ -1,55 +1,93 @@
-If you are interested in working on Cura you will probably want to run
-it from source. The links below explain how to do this on Windows,
-macOS, and Ubuntu (if you use another Linux distribution you are
-probably comfortable adapting the steps as necessary).
+# Running Cura from Source
 
-> **Note:** It is _not_ necessary to do anything with the `cura-build`
-repository. This is used exclusively for building distributable binaries
-of the software.
+> **Note:** We're currently still in the process of updating our workflow how to run Cura from source. Although most of the workflow
+> has been determined already, there are bound to be some changes along the way. If you run into any issues, please feel free to
+> to open an issue on our Cura repository.
 
-## Set-Up Instructions
-- [[Windows|Running Cura from Source on Windows]]
-- [[macOS|Running Cura from Source on macOS]]
-- [[macOS - without pyenv|Running Cura from Source on macOS without pyenv]]
-- [[Ubuntu|Running Cura from Source on Ubuntu]]
-- [[openSUSE|Running Cura from Source on openSUSE]]
+## Process description and workflow
 
-## Dependencies
-Each set-up page explains in detail how to install the required
-dependencies to build from source, however they are listed here to
-provide an overview of the needed ingredients.
+> **Note:** Most notable changes compared to the previous workflow is the deprecation of `cura-build` and `cura-build-environment`.
 
-### Python and PyQt
-Most of Cura is written in Python and uses Qt for the user interface.
+Cura consists of a Python module in this repository and multiple other dependencies (C++, C++ Python bindings, Python modules) either
+owned by Ultimaker or third-parties. Ultimaker owned repositories which are party of Cura will be build or exported with a GitHub Action on
+a certain repository events, such as a push to a branch. These exported packages and/or binaries can then be used by other repositories when
+required. This workflow greatly reduces complexity, maintenance and build time. The figure below shows the sequence diagram for an
+individual repository.
 
-### Uranium
-Uranium is a Python framework for building 3D-related applications. It's
-not 3D-printing specific, but contains many useful classes for managing
-settings, 3D-scenes, and more.
+![push-build](https://raw.githubusercontent.com/Ultimaker/Cura.wiki/master/Resources/push-build.png)
 
-### CuraEngine
-CuraEngine is the slicing engine used by Cura. It forms the "back-end"
-of Cura, and unlike the rest of Cura is written in C++.
+C++ and C++ Python binding dependencies are now managed by [Conan](https://docs.conan.io/en/latest/), while the Python modules are managed
+by [Pip](https://pip.pypa.io/en/stable/). Conan is the orchestrator for the complete installation and setting up the development
+environment. All dependencies are build, stored and used in such away that interaction and 'pollution' of the global system should be
+non-existing. Installing dependencies for Cura and initializing a Virtual Python environment should be as simple as executing a single
+command in the end.
 
-### Arcus
-The Arcus library is used to communicate between Cura and CuraEngine. It
-is what is responsible for sending your models to the slicer and
-returning the G-Code to the user interface.
+## System requirements
 
-### Savitar, pynest2d, Charon
-[Savitar](https://github.com/Ultimaker/libSavitar), [pynest2d](https://github.com/Ultimaker/pynest2d) and [libCharon](https://github.com/Ultimaker/libCharon) are Python packages developed in-house for Cura. They are only necessary for the Python environment, and used by Cura to speed things up in C or just to separate the development process and have a cleaner API.
+For the above workflow to actually work, the following system requirements must first be met.
 
-***
+### Windows
 
-### Sub-Dependencies
-The above dependencies also have some sub-dependencies which are listed
-below:
+- Windows 10 or higher
+- Visual Studio with MSVC 2019 or higher
+- Python 3.6 or higher
+- CMake 3.20 or higher
+- Ninja 1.10 or higher
+- Conan 1.48 or higher
 
-- `numpy`
-- `scipy`
-- `protobuf`
-- `pyserial`
-- `sip`
-- `libnest2d`
-- `Clipper`
-- `Boost`, headers only
+_Executing from the Powershell is preferred. Make sure that the binaries for the system dependencies can be found on the `PATH`_
+
+### macOS
+
+- macOS 10.15 or higher
+- apple-clang-9.0 or higher
+- Python 3.6 or higher
+- CMake 3.20 or higher
+- Ninja 1.10 or higher
+- Conan 1.48 or higher
+
+### Linux
+
+- Ubuntu/Debian/Arch/Manjaro (glibc 2.28 or higher)
+- gcc-9 or higher
+- Python 3.6 or higher
+- CMake 3.20 or higher
+- Ninja 1.10 or higher
+- Conan 1.48 or higher
+
+## Configuring Conan (All OSes)
+```bash
+pip install conan --upgrade
+conan config install https://github.com/ultimaker/conan-config.git
+conan profile new default --detect
+```
+ 
+**Community developers would have to remove the Conan `cura` repository because that one requires credentials.**
+```bash
+conan remote remove cura
+```
+
+## Initializing a Virtual Python Development Environment (All OSes)
+
+> **Note:** The way we handle versions will probably change in the future. For now it has to be explicitly set.
+
+Install the dependencies for the development environment and initialize a Virtual Python environment. Execute the
+following command in the root directory of the Cura repository.
+
+```bash
+conan install . cura/5.1.0-beta+1234 --build=missing --update -g VirtualPythonEnv
+```
+
+## Use the Virtual Python Environment and run Cura from Source (All OSes)
+
+Activate the virtual environment by executing the following command in the root directory of the Cura repository.
+
+```bash
+source venv/bin/activate
+```
+
+Then execute the following command to start Cura.
+
+```bash
+python cura_app.py
+```
