@@ -26,6 +26,8 @@ command in the end.
 
 For the above workflow to actually work, the following system requirements must first be met.
 
+_Make sure that the binaries for the system dependencies can be found on the `PATH`
+
 ### Windows
 
 - Windows 10 or higher
@@ -35,11 +37,12 @@ For the above workflow to actually work, the following system requirements must 
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
 
-_Executing from the Powershell is preferred. Make sure that the binaries for the system dependencies can be found on the `PATH`_
+_Executing from the Powershell is preferred._
 
 ### macOS
 
 - macOS 10.15 or higher
+- xcode 11.4 or higher
 - apple-clang-9.0 or higher
 - Python 3.6 or higher
 - CMake 3.20 or higher
@@ -83,7 +86,13 @@ conan install . cura/5.1.0-beta+1234 --build=missing --update -g VirtualPythonEn
 Activate the virtual environment by executing the following command in the root directory of the Cura repository.
 
 ```bash
+# For Linux/MacOS
 source venv/bin/activate
+```
+
+```powershell
+# For Windows (Powershell)
+.\venv\Scripts\activate.ps1
 ```
 
 Then execute the following command to start Cura.
