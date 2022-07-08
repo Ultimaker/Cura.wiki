@@ -139,7 +139,9 @@ paths should be set for the CuraEngine dependency, and you should be able to dev
 
 > ## Hybrid old/new cross dependency development (All OSes)
 > 
-> Since the above described methods isn't fully tested yet you can also set things up the 'old fashion method'
+> Since the above described methods isn't fully tested yet you can also set things up the 'old fashion method'. Keep in mind that the following
+> steps are workarounds and intended as a temporary solution. At least until we have implemented to full cross dependency development method.
+> as described above.
 > 
 > ### Cura and CuraEngine
 > 
@@ -151,26 +153,105 @@ paths should be set for the CuraEngine dependency, and you should be able to dev
 > └─ Cura  
 > └─ CuraEngine  
 > ```
-> Setup the development environment by executing the following command in the root directory of the Cura repository.
+> Set up the development environment by executing the following command in the root directory of the Cura repository.
 > 
 > ```bash
 > conan install . --build=missing --update -o cura:devtools=True -g VirtualPythonEnv
 > ```
 > 
-> For CuraEngine start it as an external engine and debug/run it with the following command. Remember to also activate the environment before you do that.
+> Do the same for CuraEngine, by executing the following command in the root directory of the CuraEngine repository.
 > 
-> 
-> FIXME: Expand this explaination.
 > ```bash
-> # start Cura
-> python cura_app.py --external-engine
-> # open a model and press slice
-> # run CuraEngine
-> <path_to_root_of_curaengine>/cmake-build-release/CuraEngine 
+> conan install . --build=missing --update
+> ```
+> If you want to run CuraEngine in debug mode you can append the last command with `-s build_type=Debug`, this will create
+> the debug configuration for CuraEngine.
+> 
+> The CMake configuration and the binaries will be build in `cmake-build-release` or `cmake-build-debug` you can build
+> CuraEngine by executing the following command in the build directory of the CuraEngine repository.
+> 
+> ```bash
+> cmake --toolchain=conan/conan_toolchain.cmake ..
 > ```
 > 
-> For Uranium add it to the `PYTHONPATH` when you start the cura_app.py script. Remember to also activate the environment before you do that.
+> and build it with
+> ```bash
+>cmake --build .
+> ```
+> 
+> If you start up Cura (make sure you have activated the Virtual Python Environment) with the following command.
+> ```bash
+> # For Linux/MacOS
+> source venv/bin/activate
+> python cura_app.py --external-backend
+> ```
+> 
+> ```powershell
+> # For Windows (Powershell)
+> .\venv\Scripts\activate.ps1
+> python cura_app.py --external-backend
+> ```
+> 
+> You can try to slice a model. While Cura waits till CuraEngine connects to the process. Run CuraEngine (from the CuraEngine build folder)
+> with the following command or from the IDE. Make sure you add the `connect 127.0.0.1:49674` as an argument to the run/debug configuration
+> ```bash
+> # For Linux/MacOS
+> ./CuraEngine connect 127.0.0.1:49674
+> ```
+> 
+> ```powershell
+> # For Windows (Powershell)
+> .\CuraEngine\CuraEngine.exe connect 127.0.0.1:49674
+> ```
+>
+> ### Cura and Uranium
+> 
+> 
+> Make sure Cura and Uranium are both cloned locally and are located in the same directory.
+> 
+> ```
+> workspace_root  
+> |  
+> └─ Cura  
+> └─ Uranium  
+> ```
+> Set up the development environment by executing the following command in the root directory of the Cura repository.
 > 
 > ```bash
-> PYTHONPATH=<path_to_root_of_uranium>:$PYTHONPATH python cura_app.py
+> conan install . --build=missing --update -o cura:devtools=True -g VirtualPythonEnv
+> ```
+> 
+> Do the same for Uranium, by executing the following command in the root directory of the Uranium repository.
+> 
+> ```bash
+> conan install . --build=missing --update
+> ```
+> 
+> Because the previous `conan install` command for also installed Uranium in the `site-packages` folder of the Cura virtual environment.
+> You will first have to remove that. Do so by activating the virtual Python environment in Cura and executing the following command.
+> 
+> ```bash
+> # For Linux/MacOS
+> source venv/bin/activate
+> pip uninstall Uranium
+> ```
+> 
+> ```powershell
+> # For Windows (Powershell)
+> source venv/bin/activate
+> pip uninstall Uranium
+> ```
+> 
+> You can now start Cura with the Uranium (from source) dependency by prepending the root of Uranium to the PYTHONPATH environment variable.
+> 
+> ```bash
+> # For Linux/MacOS
+> export PYTHONPATH=<path_to_root_of_uranium>:$PYTHONPATH
+> python cura_app.py
+> ```
+> 
+> ```powershell
+> # For Windows (Powershell)
+> $Env:PYTHONPATH=<path_to_root_of_uranium>;$Env:PYTHONPATH
+> python cura_app.py
 > ```
