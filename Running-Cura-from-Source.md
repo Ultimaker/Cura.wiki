@@ -78,8 +78,10 @@ Install the dependencies for the development environment and initialize a Virtua
 following command in the root directory of the Cura repository.
 
 ```bash
-conan install . cura/5.1.0-beta+1234 --build=missing --update -g VirtualPythonEnv
+conan install . --build=missing --update -o cura:devtools=True -g VirtualPythonEnv
 ```
+
+if you have PyCharm as an IDE you can append the last command with `-g PyCharmRunEnv` this will create a run/debug configuration for PyCharm.
 
 ## Use the Virtual Python Environment and run Cura from Source (All OSes)
 
@@ -113,6 +115,20 @@ You can find out which version of a package is used by Cura by examining the `co
 repository. The specific data, including the version of a requirment is stored per version key, e.q.: `cura/5.1.0-beta+1234` will use
 `curaengine/latest@ultimaker/stable`
 
+Make sure Cura and her dependencies are cloned locally and are located in the same workspace directory.
+
+```
+workspace_root  
+|  
+└─ Cura  
+└─ CuraEngine  
+└─ Uranium  
+└─ libSavitar  
+└─ libArcus  
+└─ libNest2D  
+└─ pynest2d  
+```
+
 You can put a dependency, such as CuraEngine into editable mode by executing the following command in the root directory of the CuraEngine
 ```bash
 conan editable add . curaengine/latest@ultimaker/stable
@@ -121,7 +137,25 @@ conan editable add . curaengine/latest@ultimaker/stable
 If you then perform a new `conan install` command as usual (See: Initializing a Virtual Python Development Environment (All OSes)) the correct
 paths should be set for the CuraEngine dependency, and you should be able to develop for Cura and CuraEngine simultaneously.
 
-> **Note:** Since the above described methods isn't fully tested yet you can ofcourse also set things up the 'old fashion method'
+> ## Hybrid old/new cross dependency development (All OSes)
+> 
+> Since the above described methods isn't fully tested yet you can also set things up the 'old fashion method'
+> 
+> ### Cura and CuraEngine
+> 
+> Make sure Cura and CuraEngine are both cloned locally and are located in the same directory.
+> 
+> ```
+> workspace_root  
+> |  
+> └─ Cura  
+> └─ CuraEngine  
+> ```
+> Setup the development environment by executing the following command in the root directory of the Cura repository.
+> 
+> ```bash
+> conan install . --build=missing --update -o cura:devtools=True -g VirtualPythonEnv
+> ```
 > 
 > For CuraEngine start it as an external engine and debug/run it with the following command. Remember to also activate the environment before you do that.
 > 
