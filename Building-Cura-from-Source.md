@@ -9,7 +9,7 @@
 > **Note:** Most notable changes compared to the previous workflow is the deprecation of `cura-build` and `cura-build-environment`.
 
 Cura consists of a Python module in this repository and multiple other dependencies (C++, C++ Python bindings, Python modules) either
-owned by Ultimaker or third-parties. Ultimaker owned repositories which are party of Cura will be build or exported with a GitHub Action on
+owned by Ultimaker or third-parties. Ultimaker owned repositories which are part of Cura will be build or exported with a GitHub Action on
 a certain repository events, such as a push to a branch. These exported packages and/or binaries can then be used by other repositories when
 required. This workflow greatly reduces complexity, maintenance and build time. The figure below shows the sequence diagram for an
 individual repository.
