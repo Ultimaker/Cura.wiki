@@ -62,7 +62,7 @@ _Executing from the Powershell is preferred._
 ```bash
 pip install conan --upgrade
 conan config install https://github.com/ultimaker/conan-config.git
-conan profile new default --detect
+conan profile new default --detect --force
 ```
  
 **Community developers would have to remove the Conan `cura` repository because that one requires credentials.**
@@ -78,8 +78,9 @@ Install the dependencies for the development environment and initialize a Virtua
 following command in the root directory of the Cura repository.
 
 ```bash
-conan install . --build=missing --update -o cura:devtools=True -g VirtualPythonEnv
+conan install . cura/5.1.0-beta@ultimaker/stable --build=missing --update -o cura:devtools=True -g VirtualPythonEnv
 ```
+**FIXME: remove the cura/5.1.0-beta@ultimaker/stable once merged to main**
 
 if you have PyCharm as an IDE you can append the last command with `-g PyCharmRunEnv` this will create a run/debug configuration for PyCharm.
 
