@@ -57,6 +57,7 @@ _Executing from the Powershell is preferred._
 - CMake 3.20 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
+- autoreconf 
 
 ## Configuring Conan (All OSes)
 ```bash
