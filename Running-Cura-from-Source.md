@@ -33,6 +33,7 @@ _Make sure that the binaries for the system dependencies can be found on the `PA
 - Windows 10 or higher
 - Visual Studio with MSVC 2019 or higher
 - Python 3.6 or higher
+- venv 
 - CMake 3.20 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
@@ -45,6 +46,7 @@ _Executing from the Powershell is preferred._
 - xcode 11.4 or higher
 - apple-clang-9.0 or higher
 - Python 3.6 or higher
+- venv
 - CMake 3.20 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
@@ -53,7 +55,8 @@ _Executing from the Powershell is preferred._
 
 - Ubuntu/Debian/Arch/Manjaro (glibc 2.28 or higher)
 - gcc-9 or higher
-- Python 3.6 or higher
+- Python 3.6 or higher 
+- venv
 - CMake 3.20 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
