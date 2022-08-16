@@ -21,12 +21,16 @@ Make sure that the binaries for the system dependencies can be found on the `PAT
 _Executing from the Powershell is preferred._
 
 ### macOS
+**For M1 Mac users you must follow the build instructions using a Rossetta terminal**
 
+We recommend using brew to install these dependencies.
 - macOS 10.15 or higher
 - xcode 11.4 or higher
 - apple-clang-9.0 or higher
 - Python 3.6 or higher
 - venv
+- atool
+- automake
 - CMake 3.20 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
