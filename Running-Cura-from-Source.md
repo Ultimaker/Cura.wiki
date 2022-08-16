@@ -4,29 +4,9 @@
 > has been determined already, there are bound to be some changes along the way. If you run into any issues, please feel free to
 > to open an issue on our Cura repository.
 
-## Process description and workflow
-
-> **Note:** Most notable changes compared to the previous workflow is the deprecation of `cura-build` and `cura-build-environment`.
-
-Cura consists of a Python module in this repository and multiple other dependencies (C++, C++ Python bindings, Python modules) either
-owned by Ultimaker or third-parties. Ultimaker owned repositories which are party of Cura will be build or exported with a GitHub Action on
-a certain repository events, such as a push to a branch. These exported packages and/or binaries can then be used by other repositories when
-required. This workflow greatly reduces complexity, maintenance and build time. The figure below shows the sequence diagram for an
-individual repository.
-
-![push-build](https://raw.githubusercontent.com/wiki/Ultimaker/Cura/Resources/push-build.svg)
-
-C++ and C++ Python binding dependencies are now managed by [Conan](https://docs.conan.io/en/latest/), while the Python modules are managed
-by [Pip](https://pip.pypa.io/en/stable/). Conan is the orchestrator for the complete installation and setting up the development
-environment. All dependencies are build, stored and used in such away that interaction and 'pollution' of the global system should be
-non-existing. Installing dependencies for Cura and initializing a Virtual Python environment should be as simple as executing a single
-command in the end.
-
 ## System requirements
 
-For the above workflow to actually work, the following system requirements must first be met.
-
-_Make sure that the binaries for the system dependencies can be found on the `PATH`
+Make sure that the binaries for the system dependencies can be found on the `PATH`
 
 ### Windows
 
@@ -62,33 +42,41 @@ _Executing from the Powershell is preferred._
 - Conan 1.48 or higher
 - autoreconf 
 
-## Configuring Conan (All OSes)
+## Installation
+
+### 1. Configure Conan
 ```bash
 pip install conan --upgrade
 conan config install https://github.com/ultimaker/conan-config.git
 conan profile new default --detect --force
 ```
  
-**Community developers would have to remove the Conan `cura` repository because that one requires credentials.**
+**Community developers would have to remove the Conan `cura` repository because it requires credentials.**
 ```bash
 conan remote remove cura
 ```
 
-## Initializing a Virtual Python Development Environment (All OSes)
+### 2. Clone Cura
 
-> **Note:** The way we handle versions will probably change in the future. For now it has to be explicitly set.
+Clone Cura and enter the Cura root directory.
+```bash
+git clone https://github.com/Ultimaker/Cura.git 
+cd Cura
+```
 
-Install the dependencies for the development environment and initialize a Virtual Python environment. Execute the
+### 3. Initialize the Virtual Python Development Environment
+
+Install the dependencies for the development environment and initialize a virtual Python environment. Execute the
 following command in the root directory of the Cura repository.
 
 ```bash
-conan install . cura/5.1.0-beta@ultimaker/stable --build=missing --update -o cura:devtools=True -g VirtualPythonEnv
+conan install . --build=missing --update -o cura:devtools=True -g VirtualPythonEnv
 ```
-**FIXME: remove the cura/5.1.0-beta@ultimaker/stable once merged to main**
 
-if you have PyCharm as an IDE you can append the last command with `-g PyCharmRunEnv` this will create a run/debug configuration for PyCharm.
+If you use PyCharm, append `-g PyCharmRunEnv`. This will create a run/debug/test configurations.
+You must click `Add Configuration...`, and click `Apply` for these to be displayed.
 
-## Use the Virtual Python Environment and run Cura from Source (All OSes)
+### 4. Activate the Virtual Python Environment
 
 Activate the virtual environment by executing the following command in the root directory of the Cura repository.
 
@@ -102,11 +90,29 @@ source venv/bin/activate
 .\venv\Scripts\activate.ps1
 ```
 
-Then execute the following command to start Cura.
+### 5. Run Cura 
 
 ```bash
 python cura_app.py
 ```
+
+## Process description and workflow
+
+> **Note:** Most notable changes compared to the previous workflow is the deprecation of `cura-build` and `cura-build-environment`.
+
+Cura consists of a Python module in this repository and multiple other dependencies (C++, C++ Python bindings, Python modules) either
+owned by Ultimaker or third-parties. Ultimaker owned repositories which are party of Cura will be build or exported with a GitHub Action on
+a certain repository events, such as a push to a branch. These exported packages and/or binaries can then be used by other repositories when
+required. This workflow greatly reduces complexity, maintenance and build time. The figure below shows the sequence diagram for an
+individual repository.
+
+![push-build](https://raw.githubusercontent.com/wiki/Ultimaker/Cura/Resources/push-build.svg)
+
+C++ and C++ Python binding dependencies are now managed by [Conan](https://docs.conan.io/en/latest/), while the Python modules are managed
+by [Pip](https://pip.pypa.io/en/stable/). Conan is the orchestrator for the complete installation and setting up the development
+environment. All dependencies are build, stored and used in such away that interaction and 'pollution' of the global system should be
+non-existing. Installing dependencies for Cura and initializing a Virtual Python environment should be as simple as executing a single
+command in the end.
 
 # Cross dependency development (All OSes)
 
