@@ -12,7 +12,6 @@
   * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
 * Core Development
   * [Running from source](Running-Cura-from-Source)
-  * [Building from source](Building-Cura-from-Source)
   * [QML Best Practices](https://github.com/Ultimaker/Cura/wiki/QML-Best-Practices)
   * [Translations](https://github.com/Ultimaker/Cura/wiki/Translating-Cura)
   * Machines
