@@ -11,7 +11,8 @@ Make sure that the binaries for the system dependencies can be found on the `PAT
 - Windows 10 or higher
 - Visual Studio with MSVC 2022 or higher
 - Python 3.6 or higher
-- venv 
+- venv (Python)
+- sip (Python) 6.5.0 or higher
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
@@ -26,7 +27,8 @@ We recommend using brew to install these dependencies.
 - xcode 11.4 or higher
 - apple-clang-9.0 or higher
 - Python 3.6 or higher
-- venv
+- venv (Python)
+- sip (Python) 6.5.0 or higher
 - altool
 - automake
 - CMake 3.23 or higher
@@ -38,7 +40,8 @@ We recommend using brew to install these dependencies.
 - Ubuntu/Debian/Arch/Manjaro (glibc 2.28 or higher)
 - gcc-12 or higher
 - Python 3.6 or higher 
-- venv
+- venv (Python)
+- sip (Python) 6.5.0 or higher
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
