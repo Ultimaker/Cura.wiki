@@ -9,10 +9,10 @@ Make sure that the binaries for the system dependencies can be found on the `PAT
 ### Windows
 
 - Windows 10 or higher
-- Visual Studio with MSVC 2019 or higher
+- Visual Studio with MSVC 2022 or higher
 - Python 3.6 or higher
 - venv 
-- CMake 3.20 or higher
+- CMake 3.23 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
 
@@ -29,17 +29,17 @@ We recommend using brew to install these dependencies.
 - venv
 - altool
 - automake
-- CMake 3.20 or higher
+- CMake 3.23 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
 
 ### Linux
 
 - Ubuntu/Debian/Arch/Manjaro (glibc 2.28 or higher)
-- gcc-9 or higher
+- gcc-12 or higher
 - Python 3.6 or higher 
 - venv
-- CMake 3.20 or higher
+- CMake 3.23 or higher
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
 - autoreconf 
@@ -72,6 +72,7 @@ Install the dependencies for the development environment and initialize a virtua
 following command in the root directory of the Cura repository.
 
 ```bash
+# optional for a specific version: conan install . cura/<version>@<user>/<channel> --build=missing --update
 conan install . --build=missing --update -o cura:devtools=True -g VirtualPythonEnv
 ```
 
