@@ -29,7 +29,7 @@ We recommend using brew to install these dependencies.
 - apple-clang-9.0 or higher
 - Python 3.6 or higher
 - venv
-- atool
+- altool
 - automake
 - CMake 3.20 or higher
 - Ninja 1.10 or higher
