@@ -46,6 +46,7 @@ We recommend using brew to install these dependencies.
 - Ninja 1.10 or higher
 - Conan 1.48 or higher
 - autoreconf 
+- ( xtrans )  
 
 ## Installation
 
