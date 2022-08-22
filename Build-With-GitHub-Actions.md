@@ -3,7 +3,7 @@
 ![Screenshot 2022-08-22 at 15 23 04](https://user-images.githubusercontent.com/23387864/185933204-efe445ba-0009-4677-a3d1-c11f8700c7ef.png)
 
 ## Latest Everything 
-If you would like a build with all the latest branches on main then the default settings are what you want. 
+If you want a build with all the latest branches on main then the default settings are what you want. 
 The only change you need to make is ticking the "Create the Installer".
 
 ## Using Specific Branches
@@ -15,15 +15,15 @@ To build Cura for a specific ticket the channel can be set to the ticket identif
 ```
 
 ### Conan args (3)
-If you want to use the dependencies from a specific ticket you must specifiy them here.
+If you want to use the dependencies from a specific ticket you must specify them here.
 ```bash
     --require-override=uranium/latest@ultimaker/cura_1234
 ```
 
 ### Create the Installer (4)
-You must check this if you want to get an executable from the Action. Otherwise you will get a zipped folder of the executable contents instead.
+You must check this if you want to get an executable from the Action. Otherwise, you will get a zipped folder of the executable contents instead.
 
-### Example
+## Example
 This will generate a build for the ticket CURA-1234. This will use the CURA-1234 branch for both Cura &
 Uranium
 ![Screenshot 2022-08-22 at 15 48 36](https://user-images.githubusercontent.com/23387864/185936963-3752ff7b-05ff-44db-9296-a5782201da77.png)
