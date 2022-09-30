@@ -373,7 +373,7 @@ The following QML classes were removed:
 * Cura/resources/qml/Widgets/CheckBox.qml
 * Cura/resources/themes/cura-light/styles.qml
 
-The following QML classes where added:
+The following QML classes were added:
 * UM/Qt/qml/UM/BurgerButton.qml
 * UM/Qt/qml/UM/CheckBox.qml
 * UM/Qt/qml/UM/Enums.qml
@@ -423,6 +423,65 @@ External packages
 * The Theme object now has the `setCheckIfTrusted` function, by which you can indicate whether a theme comes from a trusted source (for Cura editions that don't allow untrusted resources) or not.
 * You can now add secure resource paths to the `Resources` class with `addSecureSearchPath` and `getSecureSearchPaths`, which makes Cura trust a new resource path (for Cura editions that don't allow untrusted resources).
 * Added `OpenGL::getOpenGLVersionShort`, which gives an easier-to-parse version number of the active OpenGL instance.
+
+### Cura 5.2.0 (SDK 8.2.0)
+
+#### Python Files Added:
+* cura/Machines/Models/CompatibleMachineModel.py
+
+#### Python Functions Added:
+
+* cura/API/Account.py:
+  * permissionsChanged = pyqtSignal()
+  * def permissions(self) -> List[str]:
+
+* cura/Machines/Models/GlobalStacksModel.py:
+  * def setFilterAbstractMachines(self, new_filter: Optional[bool]) -> None:
+  * def filterAbstractMachines(self) -> Optional[bool]:
+
+* cura/PrinterOutput/Models/PrintJobOutputModel.py:
+  * def isMine(self) -> bool:
+
+* cura/Settings/CuraStackBuilder.py:
+  * def createUserContainer(cls, new_stack_id: str, definition: DefinitionContainerInterface,stack: GlobalStack,
+                              variant_container: "InstanceContainer",
+                              material_container: "InstanceContainer",
+                              quality_container: "InstanceContainer"):
+  * def createAbstractMachine(cls, definition_id: str) -> Optional[GlobalStack]:
+
+* cura/Settings/GlobalStack.py:
+  * def hasNetworkedConnection(self) -> bool:
+
+* cura/Settings/MachineManager.py:
+  * def getMachinesWithDefinition(self, definition_id: str, online_only=False) -> List[ContainerStack]:
+  * def activeMachineIsAbstractCloudPrinter(self) -> bool:
+
+* UM/Settings/InstanceContainer.py
+  * def createMergedInstanceContainer(cls, instance_container1: "InstanceContainer",instance_container2: "InstanceContainer") -> "InstanceContainer":
+
+#### Python Functions Deprecated:
+* cura/API/Account.py
+  "Get permissions from the 'permissions' property"
+  def updateAdditionalRight(self, **kwargs) -> None:
+* cura/API/Account.py
+  "Get permissions from the 'permissions' property"
+  def additionalRights(self) -> Dict[str, Any]:
+* UM/Qt/QtApplication.py
+  "Showing toast messages is no longer supported"
+  def showToastMessage(self, title: str, message: str) -> None:
+
+#### QML Components Added: 
+* cura/resources/qml/Dialogs/ChoosePrinterDialog.qml
+* cura/resources/qml/PrinterSelector/MachineListButton.qml
+* cura/resources/qml/PrinterSelector/PrintSelectorCard.qml
+* cura/resources/qml/Menus/Configurationmenu/CustomConfiguration.qml
+
+#### QML Components Removed:
+* printerTypeSelectorRow and all sub-items
+
+#### QML Properties Changed:
+* cura/resources/qml/PrintSetupSelector/Recommended/RecommendedInfillDensitySelector.qml 
+  * Added property ignoreValueChange to infillSlider item
 
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
