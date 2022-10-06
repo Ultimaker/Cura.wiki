@@ -29,5 +29,5 @@ Uranium
 ![Screenshot 2022-08-22 at 15 48 36](https://user-images.githubusercontent.com/23387864/185936963-3752ff7b-05ff-44db-9296-a5782201da77.png)
 
 ## Example: Creating a build for latest stable
-![image](https://user-images.githubusercontent.com/23387864/194249827-cc93e05a-5fc7-40cc-8df4-8723d20043de.png)
+![Screenshot 2022-10-06 at 09 57 44](https://user-images.githubusercontent.com/23387864/194250988-87b63235-ee50-4be8-965a-e46e7d705d96.png)
 
