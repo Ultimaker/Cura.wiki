@@ -23,8 +23,11 @@ If you want to use the dependencies from a specific ticket you must specify them
 ### Create the Installer (4)
 You must check this if you want to get an executable from the Action. Otherwise, you will get a zipped folder of the executable contents instead.
 
-## Example
+## Example: Creating a build for a ticket.
 This will generate a build for the ticket CURA-1234. This will use the CURA-1234 branch for both Cura &
 Uranium
 ![Screenshot 2022-08-22 at 15 48 36](https://user-images.githubusercontent.com/23387864/185936963-3752ff7b-05ff-44db-9296-a5782201da77.png)
+
+## Example: Creating a build for latest stable
+![image](https://user-images.githubusercontent.com/23387864/194249827-cc93e05a-5fc7-40cc-8df4-8723d20043de.png)
 
