@@ -10,14 +10,14 @@ Make sure that the binaries for the system dependencies can be found on the `PAT
 
 - Windows 10 or higher
 - Visual Studio with MSVC 2022 or higher
-- Python 3.6 or higher
+- Python 3.10.4 or higher
 - venv (Python)
-- sip (Python) 6.5.0 or higher
+- sip (Python) 6.6.x
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
-- Conan 1.48 or higher
+- Conan 1.50 or higher
 
-_Executing from the Powershell is preferred._
+_Executing from the Powershell is preferred._ To be completely safe, start powershell inside of the x64 Native Command Tools Prompt.
 
 ### macOS
 **For M1 Mac users you must follow the build instructions using a Rossetta terminal**
