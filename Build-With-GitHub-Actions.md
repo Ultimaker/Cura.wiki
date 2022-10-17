@@ -126,30 +126,16 @@ gitGraph
   commit id: "5.3.1-beta.1+1@stable" type: HIGHLIGHT
 ```
 
-## Latest Everything 
-If you want a build with all the latest branches on main then the default settings are what you want. 
-The only change you need to make is ticking the "Create the Installer".
+## Sssst: secrets
 
-## Using Specific Branches
-
-### Cura Conan Version (2) 
-```bash
-cura/latest@ultimaker/cura_1234
-```
-
-### Conan args (3)
-If you want to use the dependencies from a specific ticket you must specify them here.
-```bash
---require-override=uranium/latest@ultimaker/cura_1234
-```
-
-### Create the Installer (4)
-You must check this if you want to get an executable from the Action. Otherwise, you will get a zipped folder of the executable contents instead.
-
-## Example: Creating a build for a ticket.
-This will generate a build for the ticket CURA-1234. This will use the CURA-1234 branch for both Cura &
-Uranium
-![Screenshot 2022-08-22 at 15 48 36](https://user-images.githubusercontent.com/23387864/185936963-3752ff7b-05ff-44db-9296-a5782201da77.png)
-
-## Example: Creating a build for latest stable
-![Screenshot 2022-10-06 at 09 57 44](https://user-images.githubusercontent.com/23387864/194250988-87b63235-ee50-4be8-965a-e46e7d705d96.png)
+The workflow relies on a couple of GitHub (repo) secrets _(the below given examples are bogus ofcourse)_:
+- `CONAN_USER`: GitHub service user account on ultimaker.jfrog.io e.q.: `svc_conan@ultimaker.com`
+- `CONAN_PASS`: Github service user account token for ultimaker.jfrog.io e.q.: `KJGHIHJKLUHGUIYGUIOKLJ`
+- `CODESIGN_IDENTITY`: Apple developer codesign identity
+- `MAC_NOTARIZE_USER`: Apple developer notarizing user
+- `MAC_NOTARIZE_PASS`: Apple developer notarizing user token
+- `MACOS_CERT_P12`: Apple developer P12 certificate decoded
+- `MACOS_CERT_PASS`: Apple developer P12 cert pass
+- `MACOS_CERT_USER`: Apple developer certificate user
+- `MACOS_CERT_PASSPHRASE`: Passphrase to decode the Apple developer P12 certifacte
+- `GPG_PRIVATE_KEY`: Linux GPG private key
