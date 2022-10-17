@@ -8,10 +8,80 @@ package of Cura. It consists of the following workflow:
 3. Those collected files are then packaged according to the scripts in the `package` folder, which are installed along-side step 1 and are operating system specific. They're also signed for MacOS and Linux; Windows requires a physical key.
 4. The installer is then stored as a GitHub Action build Artifact to be downloaded.
 
+## TLDR;
+
+### Setting up release branch
+
+1. Create release branch `<major>.<minor>` in: **Cura**, **Uranium**, **CuraEngine**, **fdm_materials**, **cura-binary-data** and other relevant repo's
+2. Update `conandata.yml` in the above-mentioned release branches:
+   1. `<major>.<minor>.<patch>-beta.1` (top entry). Dependencies which are worked on during the release cycle (see list in item 1), should have the following conan id: `<name>/(latest)@ultimaker/stable`, dependencies which are pinned should specify the exact version, instead of `(latest)`. E.q.: `cpython/3.4.10` or `pyarcus/5.2.0`.
+   2. `<major>.<minor>.<patch>-beta.2` (second entry). Copy of `<major>.<minor>.<patch>-beta.1`. This will specify the dependencies once the `beta.1` has been released.
+   3. `<major>.<minor>.<patch>` (third entry). The pinned dependencies of the actual release. All the `<name>/(latest)@utlimaker/stable` should be replaced with: `<name>/<major>.<minor>.<patch>` (This includes the above-mentioned repo's).
+3. ... Add features and bug-fixes to the release branch ...
+
+### Creating the beta.1 release
+4. Create a `beta.1` release for each repo
+   1. Update the `<major>.<minor>.<patch>-beta.1` entry in the `conandata.yml` for the above-mentioned release branches. Work your way upstream; First the dependencies which do not use other worked upon release projects. Do **Cura** last. All the `<name>/(latest)@utlimaker/stable` should be replaced with: `<name>/<major>.<minor>.<patch>-beta.1`
+   2. Commit and tag this commit with: `<major>.<minor>.<patch>-beta.1`
+   3. Push the commit and wait for the GitHub Action to build the Conan package for this tag.
+   4. ... repeat for the project upstream
+5. Create installers for `beta.1` by start the [cura-installer](https://github.com/Ultimaker/Cura/blob/main/.github/workflows/cura-installer.yml) workflow. See figure 1.
+   1. The workflow from the `main` branch should be used in field (1)
+   2. The Conan package `cura/<major>.<minor>.<patch>-beta.1@_/_` should be used in field (2)
+6. Download and smoketest the installers. The Windows installer should be signed with the physical key.
+7. Create a GitHub release page from the Cura `<major>.<minor>.<patch>-beta.1` tag.
+   1. Check the `prerelease` box
+   2. Add changelog in the comment field
+   3. Upload all the signed artifacts
+   4. Publish the release
+
+### Getting ready for the actual release
+8. ... Add bug-fixes to the release branch ...
+
+### Creating the release
+9. Create a release for each repo
+   1. Check the previous created `<major>.<minor>.<patch>` entry in the `conandata.yml` for the above-mentioned release branches.
+   2. Commit and tag the latest commit with: `<major>.<minor>.<patch>`
+   3. Push the commit and wait for the GitHub Action to build the Conan package for this tag.
+   4. ... repeat for the project upstream
+10. Create installers the installers by starting the [cura-installer](https://github.com/Ultimaker/Cura/blob/main/.github/workflows/cura-installer.yml) workflow. See figure 1.
+   1. The workflow from the `main` branch should be used in field (1)
+   2. The Conan package `cura/<major>.<minor>.<patch>@_/_` should be used in field (2)
+11. Download and smoketest the installers. The Windows installer should be signed with the physical key.
+12. Create a GitHub release page from the Cura `<major>.<minor>.<patch>` tag.
+    1. Add changelog in the comment field
+    2. Upload all the signed artifacts
+    3. Publish the release
+
+## GitHub Action UI
+
+![Screenshot 2022-08-22 at 15 23 04](https://user-images.githubusercontent.com/23387864/185933204-efe445ba-0009-4677-a3d1-c11f8700c7ef.png)
+Figure: 1
+
 ## Package versioning scheme
 We use [semver](https://semver.org/) to determine the version of our Conan packages. On a push event to one of our repositories, such as Cura, the [conan-recipe-version](https://github.com/Ultimaker/Cura/blob/main/.github/workflows/conan-recipe-version.yml) workflow will look at that repo and create a conan package id based on the branch, the latest commit and the event that triggered the workflow, eq: commit, pull request, tag etc.
 
 The following rules apply:
+- It looks at the latest tag with the semver formatting in the git history and count the number of commits since that tag, adding this as build metadata `+<no_of_commits_since_last_tag>` This goes for al **non-tagged** pushed commits.
+- Semver formatted tagged commits will result an exact version as tagged.
+- Every pushed commit will also create a `latest` alias point towards the last made conan package.
+- On the `main` branch:
+  - It bumps up the minor version
+  - It will have a `-alpha` pre-release identifier
+- On a feature/bug-fix `CURA-1234_bla_bla` branches:
+  - It bumps up the minor version
+  - It will have a `-alpha` pre-release identifier
+- On a release `<major>.<minor>` branches
+  - It will use the `<major>.<minor>.<patch>-beta.1` if we didn't release the first beta candidate yet
+  - It wil bump up the `prerelease_id` once a beta tag is created, like so `<major>.<minor>.<patch>-beta.2`
+  - Once a release tag has been created `<major>.<minor>.<patch>`
+    - It will bump-up the `<patch>` number and use the `-beta.1` prerelease tag.
+- Conan `user` and `channel` differ per branch, this ensures that the `(latest)` alias is branch specific.
+  - Pushes on branch `main` are considered `testing` e.q.: `<name>/<major>.<minor>.<patch>-alpha+<no_commits_since_last_tag>@utlimaker/testing` or `<name>/latest@utlimaker/testing` for the latest `main` package
+  - Pushes on release branch `<major>.<minor>` are considered `stable` e.q.: `<name>/<major>.<minor>.<patch>-beta.<prerelease_no>+<no_commits_since_last_tag>@utlimaker/stable`  or `<name>/latest@utlimaker/stable` for the latest release package
+  - Pushes on a FR/bug-fix branch `CURA-1234` will use the `cura_1234` channel e.q.: `<name>/<major>.<minor>.<patch>-alpha+<no_commits_since_last_tag>_cura_1234@utlimaker/cura_1234` or `<name>/latest@utlimaker/cura_1234` for the latest package
+  - Pull requests will use the `pr_<github_pr_number>`
+
 ```mermaid
 gitGraph
   commit id: "5.2.0" tag: "5.2.0" type: HIGHLIGHT
@@ -43,10 +113,6 @@ gitGraph
   checkout release/5.3
   commit id: "5.3.1-beta.1+1@stable" type: HIGHLIGHT
 ```
-
-## GitHub Action UI
-
-![Screenshot 2022-08-22 at 15 23 04](https://user-images.githubusercontent.com/23387864/185933204-efe445ba-0009-4677-a3d1-c11f8700c7ef.png)
 
 ## Latest Everything 
 If you want a build with all the latest branches on main then the default settings are what you want. 
