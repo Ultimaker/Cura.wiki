@@ -5,7 +5,7 @@ The **cura-installer** workflow will create an **AppImage**, **dmg** and **nsis*
 It consists of roughly the following steps:
 
 1. Run `conan install cura ... -g PythonRunEnv ...` this will create a virtual Python environment from where it will install the `cura` conan package from our Artifactory and all of her dependencies.
-2. Activate the newly created Python environment and run `pyinstaller`. Which will create a standalone directory structure, containing the used Python modules and shared libraries, It will create an executable `Ultimaker-Cura` from the `cura_app.py` and place it along the collected files.
+2. Activate the newly created Python environment and run `pyinstaller`. Which will create a standalone directory structure, containing the used Python modules and shared libraries, it will create an executable `Ultimaker-Cura` from the `cura_app.py` and place it along the collected files.
 3. Those collected files are then packaged according to the scripts in the `package` folder, which are installed along-side step 1 and are operating system specific. They're also signed for MacOS and Linux; Windows requires a physical key.
 4. The installer is then stored as a GitHub Action build Artifact to be downloaded.
 
@@ -24,7 +24,7 @@ Follow the steps below to prepare and create a Cura release.
 ### Creating the beta.1 release
 4. Create a `<major>.<minor>.<patch>-beta.1` release Conan package for each repo.
    1. Update the `<major>.<minor>.<patch>-beta.1` entry in the `conandata.yml` for the above-mentioned release branches. Work your way upstream; Edit and commit the changes to the **Cura** repo last. All the specified dependencies should now be pinned to the actual used version: `<name>/(latest)@utlimaker/stable` should be replaced with: `<name>/<major>.<minor>.<patch>-beta.1`. Which is the Conan package identification created for the downstream dependencies by tagging it. 
-   2. Commit and tag this commit with: `<major>.<minor>.<patch>-beta.1`
+   2. Commit these changes and tag with: `<major>.<minor>.<patch>-beta.1`
    3. Push the commit and wait for the GitHub Action to build the Conan package for this tag.
    4. _... repeat for the project upstream up until you reach Cura._
 5. Create installers for `beta.1` by start the [cura-installer](https://github.com/Ultimaker/Cura/blob/main/.github/workflows/cura-installer.yml) workflow. See figure 1.
@@ -41,9 +41,9 @@ Follow the steps below to prepare and create a Cura release.
 8. _... Add bug-fixes to the release branch ..._
 
 ### Creating the release
-9. Create a release for each repo.
+9. Create a release for each repo, starting from the leaves in the dependency tree.
    1. Check the previous created `<major>.<minor>.<patch>` entry in the `conandata.yml` for the above-mentioned release branches. Make sure the used dependencies are pinned to the actual used version: `<name>/(latest)@utlimaker/stable` should be replaced with: `<name>/<major>.<minor>.<patch>`. Which is the Conan package identification created for the downstream dependencies by tagging it. 
-   2. Commit and tag the latest commit with: `<major>.<minor>.<patch>`.
+   2. Commit these changes and tag with: `<major>.<minor>.<patch>`.
    3. Push the commit and wait for the GitHub Action to build the Conan package for this tag.
    4. _... repeat for the project upstream up until you reach Cura._
 10. Create the installers by starting the [cura-installer](https://github.com/Ultimaker/Cura/blob/main/.github/workflows/cura-installer.yml) workflow. See figure 1.
