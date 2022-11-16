@@ -14,7 +14,7 @@ Here are the style rules for qml files. Not all of our code conforms to these ru
 #### Functions
 - Functions should be in camelCase: `updateCoolItem()`
 - Don't single line functions
-```
+```qml
 function show() {
     opacity = text != "" ? 1 : 0
 }
@@ -23,7 +23,7 @@ function show() {
 #### Components
 - Components should be in PascalCase: `CoolLabelItem {}`
 - Comments should go on the line before a Component name (Same lining breaks QML Jetbrains plugin)
-```
+```qml
 // This text field shows text 
 TextField
 {
@@ -40,38 +40,50 @@ We use theme.json files to set the UI theme. All themes inherit from the default
 ### Colors
 Theme colors should **always** be used in qml over color names or color hex values. 
 
-Example Usage: `color:  UM.Theme.getColor("text_link")`
+Example Usage: 
+```qml
+color:  UM.Theme.getColor("text_link")
+```
 
 We have a base set of colors inside theme.json under "base_colors". These cover the base colors for backgrounds, accents,
 text and borders. We have a set of more specific colors under "colors". Many of these point to the base_colors. 
 For example "text_link" points to the base color "accent_1".
 
-`"text_link": "accent_1"`
+```json
+"text_link": "accent_1"
+```
 
 You can define new colors for specific element types such as "scrollbar_handles", but new colors should always point to a base color when possible.
 When in doubt you can reference a base color directly instead of adding to the theme.json.
 
-`color:  UM.Theme.getColor("accent_1")`
+```qml
+color:  UM.Theme.getColor("accent_1")
+```
 
 ### Size
 Theme sizes should **always** be used in qml over raw numbers. If you are using ratios between element sizes, consider 
 using OML Layouts. Sizes are stored in theme.json. 
 You can fetch sizes in QML using the theme object. Make sure to specify .width or .height
 
-Example Usage: `leftPadding: UM.Theme.getSize("default_margin").width`
+Example Usage: 
+```qml
+leftPadding: UM.Theme.getSize("default_margin").width
+```
 
 
 Sizes are stored in theme.json as lists of two items, [width, height].
-`"machine_selector_widget": [20.0, 4.0]`
-
+```qml
+"machine_selector_widget": [20.0, 4.0]
+```
 
 ### Fonts
 Theme fonts should **always** be used over defining a font in QML. If you are assigning the "default" font to your element, 
 consider using one of the generic components from UM such as Label. 
 
 Example Usage: 
-`font: UM.Theme.getFont("medium")`
-
+```qml
+font: UM.Theme.getFont("medium")
+```
 
 ## Helpful for Automated Testing
 These are some things that make maintaining our squish tests much easier.
