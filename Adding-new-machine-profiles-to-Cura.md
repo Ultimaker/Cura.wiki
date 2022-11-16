@@ -36,6 +36,11 @@ If you want to make a definition for a multi-extrusion printer, have a look at [
  * Examples of custom nozzle profiles can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/variants)
 
 ## Publishing
+
+### Checklist Before Creating Pull Request
+* Make sure extruder and printer definitions are not overwriting the default values in fdmextruder.def.json and fdmprinter.def.json with the same default value that is defined in these files. These values only bulk up the definition files without doing anything. 
+* Don't delete quality profiles without creating an upgrader script.
+
 To publish your new machine definition and qualities, please submit a pull request on the `main` branch of the [Ultimaker/Cura](https://github.com/Ultimaker/Cura) repository.
 
 ## Questions
