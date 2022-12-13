@@ -13,7 +13,7 @@
 * Core Development
   * Building and Running 
     * [Running from source](Running-Cura-from-Source)
-    * [Build using GitHub Actions](https://github.com/Ultimaker/Cura/wiki/Build-With-GitHub-Actions)
+    * [Build with GitHub Actions In Depth](https://github.com/Ultimaker/Cura/wiki/GitHub-Actions-Building-In-Depth)
   * Best Practices
     * [QML Best Practices](https://github.com/Ultimaker/Cura/wiki/QML-Best-Practices)
     * [Translations](https://github.com/Ultimaker/Cura/wiki/Translating-Cura)
