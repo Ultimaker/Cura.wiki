@@ -12,7 +12,7 @@ Make sure that the binaries for the system dependencies can be found on the `PAT
 - Visual Studio with MSVC 2022 or higher
 - Python 3.10.4 or higher
 - venv (Python)
-- sip (Python) 6.6.x
+- sip (Python) 6.5.1
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
 - Conan 1.50 or higher
