@@ -15,7 +15,7 @@ Make sure that the binaries for the system dependencies can be found on the `PAT
 - sip (Python) 6.5.1
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
-- Conan 1.50 or higher
+- Conan 1.56.0
 
 _Executing from the Powershell is preferred._ To be completely safe, start powershell inside of the x64 Native Command Tools Prompt.
 
@@ -33,7 +33,7 @@ We recommend using brew to install these dependencies.
 - automake
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
-- Conan 1.48 or higher
+- Conan 1.56.0
 
 ### Linux
 
@@ -44,7 +44,7 @@ We recommend using brew to install these dependencies.
 - sip (Python) 6.5.0 or higher
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
-- Conan 1.48 or higher
+- Conan 1.56.0
 - autoreconf 
 - ( xtrans )  
 
