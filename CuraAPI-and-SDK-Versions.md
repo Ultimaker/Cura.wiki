@@ -483,5 +483,49 @@ External packages
 * cura/resources/qml/PrintSetupSelector/Recommended/RecommendedInfillDensitySelector.qml 
   * Added property ignoreValueChange to infillSlider item
 
+### Cura 5.3.0 (SDK 8.3.0)
+
+#### Python Files Added:
+
+* cura/Settings/ActiveQuality.py
+
+#### Python Functions Added:
+
+* cura/Machines/Models/MachineListModel.py:
+  *  set_machines_filter(self, machines_filter: Optional[List[GlobalStack]]) -> None
+* cura/Settings/ExtruderManager.py:
+  * emitGlobalStackExtrudersChanged(self):
+* cura/Settings/MachineManager.py:
+  * activeQualityDisplayNameMap(self) -> ActiveQuality
+* cura/CuraApplication.py:
+  * showCompareAndSaveProfileChanges = pyqtSignal(int)
+* cura/MachineAction.py:
+  * visibilityChanged = pyqtSignal()
+
+#### QML Components Added: 
+
+* UM/validators/FloatValidator
+* UM/validators/HexColorValidator
+* UM/validators/IntListValidator
+* UM/validators/IntValidator
+* UM/ComponentWithIcon
+* UM/Slider
+* UM/Switch
+* UM/TextField
+
+#### QML Components Removed:
+
+* UM/TextFieldWithUnit
+
+#### QML Properties Changed:
+* cura/Settings/ExtruderManager.py:
+  * Added property enabledExtruderCount to ExtruderManager
+* cura/Settings/MachineManager.py:
+  * Added property activeQualityDisplayNameMainStringPart to MachineManager
+  * Added property activeQualityDisplayNameTailStringParts to MachineManager
+* cura/MachineAction.py:
+  * Added property shouldOpenAsDialog to MachineAction
+  * Added property visible to MachineAction
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/master/cura/API/__init__.py).
