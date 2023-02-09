@@ -41,7 +41,7 @@ api = CuraAPI()
 Now you can use the public properties on `api`.
 
 ## Functionality
-* [Ultimaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
+* [UltiMaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
 * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
 
 ## Change log

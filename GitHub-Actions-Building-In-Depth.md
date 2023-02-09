@@ -5,7 +5,7 @@ The **cura-installer** workflow will create an **AppImage**, **dmg** and **nsis*
 It consists of roughly the following steps:
 
 1. Run `conan install cura ... -g PythonRunEnv ...` this will create a virtual Python environment from where it will install the `cura` conan package from our Artifactory and all of her dependencies.
-2. Activate the newly created Python environment and run `pyinstaller`. Which will create a standalone directory structure, containing the used Python modules and shared libraries, it will create an executable `Ultimaker-Cura` from the `cura_app.py` and place it along the collected files.
+2. Activate the newly created Python environment and run `pyinstaller`. Which will create a standalone directory structure, containing the used Python modules and shared libraries, it will create an executable `UltiMaker-Cura` from the `cura_app.py` and place it along the collected files.
 3. Those collected files are then packaged according to the scripts in the `package` folder, which are installed along-side step 1 and are operating system specific. They're also signed for MacOS and Linux; Windows requires a physical key.
 4. The installer is then stored as a GitHub Action build Artifact to be downloaded.
 

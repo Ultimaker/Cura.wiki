@@ -24,7 +24,7 @@ When selecting a title, try to create an as descriptive title as possible. This 
 ## Application version
 The version of the application this issue occurs with. 
 
-When running Cura from a not supported source (everything that isn't distributed by Ultimaker), include this as well. 
+When running Cura from a not supported source (everything that isn't distributed by UltiMaker), include this as well. 
 
 ## Platform
 Information about the operating system the issue occurs on. Include at least:

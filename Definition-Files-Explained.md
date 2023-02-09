@@ -35,7 +35,7 @@ Here we use Ultimaker 3 as an example. In a machine definition file, you will ty
  
     "metadata": {
         "author": "Ultimaker",
-        "manufacturer": "Ultimaker B.V.",
+        "manufacturer": "UltiMaker",
 
         # Whether this machine is visible in the machine selection list
         "visible": true,

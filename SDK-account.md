@@ -1,7 +1,7 @@
-The SDK has functionality to use the Ultimaker Account functionality.
+The SDK has functionality to use the UltiMaker Account functionality.
 
 ## Sign in
-To have a user sign in with their Ultimaker Account, call the `account.login` method:
+To have a user sign in with their UltiMaker Account, call the `account.login` method:
 
 ```python
 api.account.login()
@@ -32,13 +32,13 @@ api.account.userProfile  # dict containing 'user_id', 'username', 'profile_image
 ```
 
 ## Access Token
-If your plugin needs to call one of Ultimaker's Cloud APIs, you can use the access token for this:
+If your plugin needs to call one of UltiMaker's Cloud APIs, you can use the access token for this:
 
 ```python
 api.account.accessToken
 ```
 
-Be sure to add this token as Authorization header to your HTTP request as type Bearer. More details about using the Ultimaker Cloud APIs can be found at https://api.ultimaker.com/docs/.
+Be sure to add this token as Authorization header to your HTTP request as type Bearer. More details about using the UltiMaker Cloud APIs can be found at https://api.ultimaker.com/docs/.
 
 ## Sign out
 Now that you're all done, you might want to sign the user out:
