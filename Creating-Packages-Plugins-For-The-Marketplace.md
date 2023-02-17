@@ -2,11 +2,11 @@
 How to get started depends a lot on what kind of resources you want to include in your package. You can upload and publish your packages via https://contribute.ultimaker.com.
 
 ### Plugins
-To submit a plugin, first write and 'build' your plugin. You can find more information about this on [[Plugins|Plugin Directory]]. If you're already familiar with writing plugins, nothing has changed for you.
+To submit a plugin, first write and 'build' your plugin. You can find more information about this on [Plugin Directory](https://github.com/Ultimaker/Cura/wiki/Plugins-And-Packages.md).
 
 To publish a plugin, just make a zip archive from the root folder of your plugin. The root folder should have the same name as your package ID. Then use the UltiMaker portal to upload the source files in the "Edit release" screen.
 
-### Materials
+### Material Packages
 Cura also supports packages that contain a set of material and quality files. These allow material manufacturers to extend Cura with the needed settings for their materials.
 
 To publish a material/quality set, just make a zip archive from a folder containing all your material (`.xml.fdm_material`) and quality (`.inst.cfg`) files. Then use the UltiMaker portal to upload the source files in the "Edit release" screen.

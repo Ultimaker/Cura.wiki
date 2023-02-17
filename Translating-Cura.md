@@ -1,3 +1,11 @@
+
+UltiMaker maintains 11 languages with a professional translation bureau. Other languages are maintained by external contributors. The current translation maintainers are:
+
+* [Sustmi](https://github.com/sustmi) (Czech)
+* [Patola](https://github.com/Patola) (Brazilian Portuguese)
+
+Contributing
+----
 If you'd like to contribute a translation of Cura, please first look for [any existing translation](https://github.com/Ultimaker/Cura/tree/master/resources/i18n). If your language is already there in the source code but not in Cura's interface, it may be partially translated.
 
 There are four files that need to be translated for Cura:
