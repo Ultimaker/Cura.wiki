@@ -74,7 +74,7 @@ This section covers developing CuraEngine and Cura simultaneously.
 4. Run cura with the argument --external-backend or use the external backend run configuration in Pycharm.
 
 ![](Resources/Cura-Running-External-Backend-Pycharm.gif)
-5. Start a slice in Cura
+5. Start a slice in Cura 
 6. Run `curaengine connect 127.0.0.1:49674`
 
 ### Troubleshooting Tips
