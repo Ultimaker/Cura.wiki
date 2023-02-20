@@ -46,8 +46,8 @@ Conan stores local copies of all dependencies in ~/.conan. Editable mode links t
 to the development copy we cloned in step 2.
 
 3. Inside your **Uranium** folder add conan as [editable](https://github.com/Ultimaker/Uranium/wiki/Building-And-Developing#developing-uranium--in-editable-mode)
-   2. What you fill in here does not matter for local development. 
-   3. Example: `conan editable add . uranium/5.4.0@jeff/testing`
+   1. What you fill in here does not matter for local development. 
+   2. Example: `conan editable add . uranium/5.4.0@jeff/testing`
 4. Inside your **Cura** folder run [conan install](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#3-initialize-the-virtual-python-development-environment) again with this flag `--require-override=uranium/<version>@<username>/<channel>`
    1. Example: `conan install . --build=missing --update -o cura:devtools=True -g VirtualPythonEnv -g PyCharmRunEnv --require-override=uranium/5.4.0@jeff/testing`
    2. Store this command somewhere, you will need to use this everytime you run conan install on Cura. 
