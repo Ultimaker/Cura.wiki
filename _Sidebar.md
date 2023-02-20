@@ -6,6 +6,7 @@
 * Core Development
   * [Project Overview](https://github.com/Ultimaker/Cura/wiki/Project-Overview)
   * [Running from source](Running-Cura-from-Source)
+  * [Build Process](https://github.com/Ultimaker/Cura/wiki/Build-Process)
   * [Build with GitHub Actions In Depth](https://github.com/Ultimaker/Cura/wiki/GitHub-Actions-Building-In-Depth)
 * Plugins & Material Packages
   * [Getting Started](https://github.com/Ultimaker/Cura/wiki/Plugins-And-Packages)
