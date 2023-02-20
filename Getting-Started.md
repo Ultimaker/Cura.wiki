@@ -1,8 +1,7 @@
 The instructions on this page will get you started developing Cura.
 
 
-## Cura Setup
-This section covers developing Cura.
+## Developing Cura
 We advise using Pycharm, we have preset run configurations that will make getting started easier. 
 
 1. First install the build requirements listed [here](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#system-requirements).
@@ -35,7 +34,6 @@ Here are some tips if you run into issues with conan.
    - `conan remote remove cura`
 
 ## Developing Uranium in Parallel to Cura
-This section covers developing Cura and Uranium simultaneously.
 
 1. First install the build requirements listed [here](https://github.com/Ultimaker/Uranium/wiki/Building-And-Developing#system-requirements).
    1. If you have done this for Cura you should have all of the requirements already.
@@ -50,9 +48,8 @@ to the development copy we cloned in step 2.
    2. Example: `conan editable add . uranium/5.4.0@jeff/testing`
 4. Inside your **Cura** folder run [conan install](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#3-initialize-the-virtual-python-development-environment) again with this flag `--require-override=uranium/<version>@<username>/<channel>`
    1. Example: `conan install . --build=missing --update -o cura:devtools=True -g VirtualPythonEnv -g PyCharmRunEnv --require-override=uranium/5.4.0@jeff/testing`
-   2. Store this command somewhere, you will need to use this everytime you run conan install on Cura. 
-
-To test if this worked, delete `Uranium/UM/Application.py`. Cura should fail to start because this file is missing.
+   2. Store this command somewhere, you will need to use this everytime you run conan install on Cura.
+5. To test if this worked, delete `Uranium/UM/Application.py`. Cura should fail to start because this file is missing.
 
 ### Pycharm Setup
 We advise using Pycharm to develop Cura and Uranium in parallel. It offers excellent support for multi repository projects.
@@ -67,14 +64,23 @@ We advise using Pycharm to develop Cura and Uranium in parallel. It offers excel
 
 ![](Resources/Cura-Creating-Branch-Pycharm.gif)
 
-[//]: # (## Developing CuraEngine)
+## Developing CuraEngine in Parallel with Cura
+This section covers developing CuraEngine and Cura simultaneously.
 
-[//]: # (This section covers developing CuraEngine and Cura simultaneously.)
+1. First install the build requirements listed [here](https://github.com/Ultimaker/CuraEngine/wiki/Building-CuraEngine-From-Source#system-requirements).
+2. Then [clone CuraEngine](https://github.com/Ultimaker/CuraEngine/wiki/Building-CuraEngine-From-Source#system-requirements).
+3. [Build CuraEngine](https://github.com/Ultimaker/CuraEngine/wiki/Building-CuraEngine-From-Source#3-install--build-curaengine-release-or-debug)
+   1. Most of the time you want to use Debug mode for the debugger.
+4. Run cura with the argument --external-backend or use the external backend run configuration in Pycharm.
 
-[//]: # ()
-[//]: # ()
-[//]: # ()
-[//]: # (## Developing a plugin)
+![](Resources/Cura-Running-External-Backend-Pycharm.gif)
+5. Start a slice in Cura
+6. Run `curaengine connect 127.0.0.1:49674`
 
-[//]: # (This section cover developing a plugin with Cura)
+### Troubleshooting Tips
+- If you are getting this error `[ERROR] Could not connect to the given address` the port may have changed due to a failed slice.
+  - Try incrementing the port number `curaengine connect 127.0.0.1:49675`. 
+  - You can find the port in the Cura logs `[MainThread] UM.Backend.Backend._onSocketStateChanged [185]: Backend connected on port 49674`
+- If you are getting this error `[ERROR] Trying to retrieve setting with no value given: 'setting_name_here'` you are using a branch of Cura that is out of sync with CuraEngine.
+  - Make sure you are on the main branch for both projects or merge main into your working branches on both projects.
 
