@@ -8,8 +8,6 @@
   * [Running from source](Running-Cura-from-Source)
   * [Build Process](https://github.com/Ultimaker/Cura/wiki/Build-Process)
   * [Build with Github Actions](https://github.com/Ultimaker/Cura/wiki/Build-With-Github-Actions)
-* GitHub Actions
-  * [Build with GitHub Actions In Depth](https://github.com/Ultimaker/Cura/wiki/GitHub-Actions-Building-In-Depth)
 * Plugins & Material Packages
   * [Getting Started](https://github.com/Ultimaker/Cura/wiki/Plugins-And-Packages)
   * [Getting Your Material Package or Plugin On The Marketplace](https://github.com/Ultimaker/Cura/wiki/Creating-Packages-Plugins-For-The-Marketplace)
@@ -22,6 +20,10 @@
   * [Definition Files](https://github.com/Ultimaker/Cura/wiki/Definition-Files-Explained)
 * Translations
   * [Translating Cura](https://github.com/Ultimaker/Cura/wiki/Translating-Cura)
+* Best Practices
+  * [QML Best Practices](https://github.com/Ultimaker/Cura/wiki/QML-Best-Practices)
+  * [Translations](https://github.com/Ultimaker/Cura/wiki/Translating-Cura)
+  * [Python Code Style]()
 * Settings
   * [Profiles & Settings](https://github.com/Ultimaker/Cura/wiki/Profiles-&-Settings)
   * [Setting Properties](https://github.com/Ultimaker/Cura/wiki/Setting-Properties)
@@ -35,9 +37,7 @@
   * [Tools](https://github.com/Ultimaker/Cura/wiki/Tools)
 * Profiling
   * [Flame Profiler](https://github.com/Ultimaker/Cura/wiki/Profiling)
-* Best Practices
-  * [QML Best Practices](https://github.com/Ultimaker/Cura/wiki/QML-Best-Practices)
-  * [Translations](https://github.com/Ultimaker/Cura/wiki/Translating-Cura)
-  * [Python Code Style]()
 * Cura User Files
   * [Cura User Preferences & Settings Files](https://github.com/Ultimaker/Cura/wiki/Cura-Preferences-and-Settings-Locations)
+* GitHub Actions
+  * [Build with GitHub Actions In Depth](https://github.com/Ultimaker/Cura/wiki/GitHub-Actions-Building-In-Depth)
