@@ -16,7 +16,7 @@ We advise using Pycharm, we have preset run configurations that will make gettin
    2. We advise using the -g PyCharmRunEnv argument here to get the Pycharm run configurations.
    
 If you are using Pycharm you are ready to go, otherwise you must [activate the virtual environment](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#3-initialize-the-virtual-python-development-environment) 
-each time you would like to start development and run cura from [the command line](You can now make changes to you Cura project and test them by running Cura. ).
+each time you would like to start development and run cura from [the command line](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#5-run-cura).
 
 ![Gif of Cura starting](Resources/Cura-First-Start.gif)
 
