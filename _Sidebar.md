@@ -2,15 +2,17 @@
 
 * [Welcome](https://github.com/Ultimaker/Cura/wiki)
 * [Getting Started](https://github.com/Ultimaker/Cura/wiki/Getting-Started)
-* [Reporting An Issue](https://github.com/Ultimaker/Cura/wiki/Reporting.md)
+* [Reporting An Issue](https://github.com/Ultimaker/Cura/wiki/Reporting)
 * Core Development
   * [Project Overview](https://github.com/Ultimaker/Cura/wiki/Project-Overview)
   * [Running from source](Running-Cura-from-Source)
   * [Build Process](https://github.com/Ultimaker/Cura/wiki/Build-Process)
+  * [Build with Github Actions](https://github.com/Ultimaker/Cura/wiki/Build-With-Github-Actions)
+* GitHub Actions
   * [Build with GitHub Actions In Depth](https://github.com/Ultimaker/Cura/wiki/GitHub-Actions-Building-In-Depth)
 * Plugins & Material Packages
   * [Getting Started](https://github.com/Ultimaker/Cura/wiki/Plugins-And-Packages)
-  * [Getting Your Material Package or Plugin On The Marketplace](https://github.com/Ultimaker/Cura/wiki/Creating-Packages-Plugins-For-The-Marketplace.md)
+  * [Getting Your Material Package or Plugin On The Marketplace](https://github.com/Ultimaker/Cura/wiki/Creating-Packages-Plugins-For-The-Marketplace)
   * [SDK Versions](https://github.com/Ultimaker/Cura/wiki/CuraAPI)
   * [CuraAPI](https://github.com/Ultimaker/Cura/wiki/SDK-Versions)
     * [UltiMaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
