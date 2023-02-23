@@ -1,25 +1,26 @@
 The instructions on this page will get you started developing Cura.
 
+## 
 
 ## Developing Cura
-We advise using Pycharm, we have preset run configurations that will make getting started easier. 
+We advise using [PyCharm](https://www.jetbrains.com/products/compare/?product=pycharm&product=pycharm-ce), we have preset run configurations that will make getting started easier. There is a free community version available. 
 
 1. First install the build requirements listed [here](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#system-requirements).
    1. You only have to install these build requirements. All dependencies will be handled by Conan. 
-2. Then [configure Conan](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#system-requirements)
-   1. This step only needs to be done once for Cura/Uranium/CuraEngine. Unless you clear your conan cache.
+2. Then [configure Conan](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#1-configure-conan)
+   1. This step only needs to be done once, unless you clear your conan cache. You can skip this step for Uranium/CuraEngine.
 3. Then [clone Cura](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#2-clone-cura).
-   1. If you plan to work with Uranium and CuraEngine clone them all in the same root folder.
+   1. If you plan to work with Uranium and CuraEngine clone them all in the same root folder. You can find more information about the responsibilities of CuraEngine/Uranium [here](https://github.com/Ultimaker/Cura/wiki/Project-Overview). 
 4. Now run [conan install](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#3-initialize-the-virtual-python-development-environment)
-   1. This will install all dependencies required for Cura including CuraEngine, Uranium. This will take a long time on the first run.
-   2. We advise using the -g PyCharmRunEnv argument here to get the Pycharm run configurations.
+   1. This will install all dependencies required for Cura including CuraEngine, Uranium. This will take over 30 minutes on the first run.
+   2. We advise using the -g PyCharmRunEnv argument here to get the PyCharm run configurations.
    
-If you are using Pycharm you are ready to go, otherwise you must [activate the virtual environment](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#3-initialize-the-virtual-python-development-environment) 
+If you are using PyCharm you are ready to go, otherwise you must [activate the virtual environment](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#3-initialize-the-virtual-python-development-environment) 
 each time you would like to start development and run cura from [the command line](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#5-run-cura).
 
 ![Gif of Cura starting](Resources/Cura-First-Start.gif)
 
-You can now make changes to you Cura project and test them by running Cura. 
+You can now make changes to you Cura project and test them by running Cura. If you would like to change the slicing process, follow [these steps](https://github.com/Ultimaker/Cura/wiki/Getting-Started#developing-curaengine-in-parallel-with-cura).
 
 ### Troubleshooting Conan
 Here are some tips if you run into issues with conan.
@@ -30,8 +31,8 @@ Here are some tips if you run into issues with conan.
    - You must redo the [configure conan](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#1-configure-conan) and [conan install](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#3-initialize-the-virtual-python-development-environment) steps afterwards.
 - Do not run conan install using `sudo`. This will mess up the permissions in your cache. 
    - If you have installed using sudo, delete your cache.
-- Make sure you are not using our internal repository remotes.
-   - `conan remote remove cura`
+- Make sure you are not using our internal [conan repository](https://docs.conan.io/en/1.46/uploading_packages/remotes.html).
+   - Run this `conan remote remove cura`
 
 ## Developing Uranium in Parallel to Cura
 
@@ -51,8 +52,8 @@ to the development copy we cloned in step 2.
    2. Store this command somewhere, you will need to use this everytime you run conan install on Cura.
 5. To test if this worked, delete `Uranium/UM/Application.py`. Cura should fail to start because this file is missing.
 
-### Pycharm Setup
-We advise using Pycharm to develop Cura and Uranium in parallel. It offers excellent support for multi repository projects.
+### PyCharm Setup
+We advise using PyCharm to develop Cura and Uranium in parallel. It offers excellent support for multi repository projects. 
 
 1. With the Cura Project open, navigate to File > Open.
 2. Click Attach on the popup Dialog
@@ -68,10 +69,10 @@ We advise using Pycharm to develop Cura and Uranium in parallel. It offers excel
 This section covers developing CuraEngine and Cura simultaneously.
 
 1. First install the build requirements listed [here](https://github.com/Ultimaker/CuraEngine/wiki/Building-CuraEngine-From-Source#system-requirements).
-2. Then [clone CuraEngine](https://github.com/Ultimaker/CuraEngine/wiki/Building-CuraEngine-From-Source#system-requirements).
+2. Then [clone CuraEngine](https://github.com/Ultimaker/CuraEngine/wiki/Building-CuraEngine-From-Source#2-clone-curaengine).
 3. [Build CuraEngine](https://github.com/Ultimaker/CuraEngine/wiki/Building-CuraEngine-From-Source#3-install--build-curaengine-release-or-debug)
    1. Most of the time you want to use Debug mode for the debugger.
-4. Run cura with the argument --external-backend or use the external backend run configuration in Pycharm.
+4. Run cura with the argument --external-backend or use the external backend run configuration in PyCharm.
 
 ![](Resources/Cura-Running-External-Backend-Pycharm.gif)
 5. Start a slice in Cura  
