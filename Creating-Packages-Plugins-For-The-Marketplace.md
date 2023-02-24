@@ -2,7 +2,7 @@
 How to get started depends a lot on what kind of resources you want to include in your package. You can upload and publish your packages via https://contribute.ultimaker.com.
 
 ### Plugins
-To submit a plugin, first write and 'build' your plugin. You can find more information about this on [Plugin Directory](https://github.com/Ultimaker/Cura/wiki/Plugins-And-Packages.md).
+To submit a plugin, first write and 'build' your plugin. You can find more information about this on [Plugin Directory](https://github.com/Ultimaker/Cura/wiki/Plugins-And-Packages).
 
 To publish a plugin, just make a zip archive from the root folder of your plugin. The root folder should have the same name as your package ID. Then use the UltiMaker portal to upload the source files in the "Edit release" screen.
 

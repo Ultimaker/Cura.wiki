@@ -22,8 +22,7 @@
   * [Translating Cura](https://github.com/Ultimaker/Cura/wiki/Translating-Cura)
 * Best Practices
   * [QML Best Practices](https://github.com/Ultimaker/Cura/wiki/QML-Best-Practices)
-  * [Translations](https://github.com/Ultimaker/Cura/wiki/Translating-Cura)
-  * [Python Code Style]()
+  * [Python Code Style](https://github.com/Ultimaker/Cura/wiki/Python-Code-Style)
 * Settings
   * [Profiles & Settings](https://github.com/Ultimaker/Cura/wiki/Profiles-&-Settings)
   * [Setting Properties](https://github.com/Ultimaker/Cura/wiki/Setting-Properties)

@@ -4,7 +4,7 @@ If your make of printer is not in the list of supported printers, and using the 
 
 For your printer, you need at least 2 types of files which we call definition files:
  - **A machine definition file** which defines the attributes of your machine. You can use
-   [this](https://github.com/Ultimaker/Cura/blob/master/resources/definitions/ultimaker_original.def.json) as a template.
+   [this](https://github.com/Ultimaker/Cura/blob/main/resources/definitions/ultimaker_original.def.json) as a template.
    For more details, you can check the [Machine Definition Files page](https://github.com/Ultimaker/Cura/wiki/Definition-Files-Explained).
  - **A number of extruder definition files** which defines the attributes of the extruders on your machine.
    If your machine only has 1 extruder, then you just need 1 extruder definition file. See
@@ -27,13 +27,13 @@ For your machine, let's say "My Machine", you can follow the steps below:
 Once you are done, put the profile you have made into `resources/definitions`, or in `definitions` the user settings folder. For extruder definition files, you need to put them in `resources/extruders`, or in `extruders` the user settings folder.
 
 ## Dual- or multi-extrusion
-If you want to make a definition for a multi-extrusion printer, have a look at [this](https://github.com/Ultimaker/Cura/blob/master/resources/definitions/ultimaker_original_dual.def.json) as a template, along with the two extruder definitions it references [here](https://github.com/Ultimaker/Cura/blob/master/resources/extruders/ultimaker_original_dual_1st.def.json) and [here](https://github.com/Ultimaker/Cura/blob/master/resources/extruders/ultimaker_original_dual_2nd.def.json)
+If you want to make a definition for a multi-extrusion printer, have a look at [this](https://github.com/Ultimaker/Cura/blob/main/resources/definitions/ultimaker_original_dual.def.json) as a template, along with the two extruder definitions it references [here](https://github.com/Ultimaker/Cura/blob/master/resources/extruders/ultimaker_original_dual_1st.def.json) and [here](https://github.com/Ultimaker/Cura/blob/master/resources/extruders/ultimaker_original_dual_2nd.def.json)
 
 ## Examples
- * Other printer definitions can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/definitions)
- * Different extruders can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/extruders)
- * Material and Quality profiles (for the UM3) can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/quality/ultimaker3)
- * Examples of custom nozzle profiles can be found [here](https://github.com/Ultimaker/Cura/tree/master/resources/variants)
+ * Other printer definitions can be found [here](https://github.com/Ultimaker/Cura/tree/main/resources/definitions)
+ * Different extruders can be found [here](https://github.com/Ultimaker/Cura/tree/main/resources/extruders)
+ * Material and Quality profiles (for the UM3) can be found [here](https://github.com/Ultimaker/Cura/tree/main/resources/quality/ultimaker3)
+ * Examples of custom nozzle profiles can be found [here](https://github.com/Ultimaker/Cura/tree/main/resources/variants)
 
 ## Publishing
 
