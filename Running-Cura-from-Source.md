@@ -52,7 +52,7 @@ We recommend using brew to install these dependencies.
 
 ### 1. Configure Conan
 ```bash
-pip install conan --upgrade
+pip install conan==1.56
 conan config install https://github.com/ultimaker/conan-config.git
 conan profile new default --detect --force
 ```
