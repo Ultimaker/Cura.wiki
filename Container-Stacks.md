@@ -10,7 +10,7 @@ A machine instance is a printer that the user has added to his configuration. It
 
 While Uranium defines no specific roles for the entries in a container stack, Cura defines rigid roles for each slot in a container stack. These are the layouts for the container stacks of an example printer with 2 extruders.
 
-![Three container stacks](../resources/machine_instance.svg)
+![Three container stacks](../Resources/machine_instance.svg)
 
 To expand on this a bit further, each extruder stack contains the following profiles:
 * A user profile, where extruder-specific setting changes are stored that are not (yet) saved to a custom profile. If the user changes a setting that can be adjusted per extruder (such as infill density) then it gets stored here. If the user adjusts a setting that is global it will immediately be stored in the user profile of the global stack.
