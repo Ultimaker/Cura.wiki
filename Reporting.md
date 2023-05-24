@@ -9,6 +9,8 @@ It's useful to share your projectfile. It contains the printer and settings we n
 To save a project file go _to File -> Save project_. <br>
 Please make sure to .zip your project file. For big files, you may need to use WeTransfer or similar file-sharing sites.
 
+![ezgif-3-349b3d234f](https://github.com/Ultimaker/Cura/assets/40423138/5a9751f2-bd34-4808-9752-6fde2e27516e)
+
 ## Cura Log
 If your Cura is not behaving as expected, please include a log<br>
 You can find your log file here:<br>
