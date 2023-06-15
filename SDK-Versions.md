@@ -203,6 +203,37 @@ New additions:
 * The `WorkspaceFileHandler` class now has a `setEnabled` and an `enabled` function, to be able to disable them temporarily.
 * The `WorkspaceMetadataStorage` class has an easier to use function `getPluginMetadataEntry` to get a specific metadata entry instead of all of the metadata at once.
 
+### Cura 4.10.0 (SDK 7.6.0)
+
+#### new classes & their methods
+
+* Uranium/UM/CentralFileStorage : This class stores and retrieves items (files or directories) stored in a location central to all versions of the application. Its purpose is to provide a way for plug-ins to store very big items (files or directories) without having those big items copied to the new resource directory at every version upgrade.
+  - [classmethod] `def store(cls, path: str, path_id: str, version: Version = Version("1.0.0"), move_file: bool = True) -> None`
+    _Store a new item (file or directory) into the central file storage. This item will get moved to a storage location that is not specific to this version of the application._
+  - [classmethod] `def retrieve(cls, path_id: str, sha256_hash: str, version: Version = Version("1.0.0")) -> str`
+    _Retrieve the path of a previously stored item (file or directory)._
+  - [classmethod] `def setIsEnterprise(cls, is_enterprise: bool) -> None`
+    _Some things central storage does will only (not) need to happen for enterprise editions of Cura. As of writing, this is only used to do a security check against the hash-values of the files._
+
+#### added method signatures
+
+* in Uranium/UM/FileHandler/FileHandler: `resolveAnySymlink(file_name: str) -> str`
+  _Some linked files (.lnk in Windows for example) aren't always automatically resolved to their base. This method resolves to what they're pointing at, given the link filename._
+* in Uranium/UM/Trust/Trust: [classmethod] `TrustBasics.getCentralStorageFilename(cls) -> str`
+  _See 'CentralFileStorage' in 'new classes and methods'._
+* in Cura/Machines/Models/MaterialManagementModel: [pyqtProperty] `MaterialManagementModel.preferredExportAllPath(self) -> QUrl`
+  _Get the preferred path to export materials to._
+* in Cura/Machines/Models/MaterialManagementModel: [pyqtSlot] `MaterialManagementModel.exportAll(self, file_path: QUrl) -> None`
+  _Export all materials to a certain file path._
+* in Cura/Settings/GlobalStack: [pyqtProperty] `GlobalStack.supportsMaterialExport(self)`
+  _Whether the printer supports Cura's export format of material profiles._
+
+#### added optional parameters and/or typechecking
+
+* in Uranium/UM/Bindings/Theme: Added 'detail_level' to Theme.getIcon [`getIcon(self, icon_name: str, detail_level: str = "default") -> QUrl`]
+  _‘detail_level’: The level of detail of the icon. Choice between "low, "default", "medium", "high"._
+* in Uranium/UM/View/GL/ShaderProgram: Added typechecking to ShaderProgram.setUniformValue [`setUniformValue(self, name: str, value: Union[Vector, Matrix, Color, List[float], List[List[float]], float, int], **kwargs: Any) -> None`]
+
 ### Cura 4.12.0 (SDK 7.8.0)
 * The settings_version has been incremented to 19, up from 17 (skipping over 18, which was used in Arachne).
 * New replacement keys for start/end g-code: material_id, material_type, material_name and material_brand.
