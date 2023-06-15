@@ -558,5 +558,22 @@ External packages
   * Added property shouldOpenAsDialog to MachineAction
   * Added property visible to MachineAction
 
+### Cura 5.4.x (SDK 8.4.0)
+
+#### Changes in Python
+
+* in cura/Settings/CuraFormulaFunctions.py
+  - `def getAnyExtruderPositionWithOrDefault(self, filter_key: str, context: Optional["PropertyEvaluationContext"] = None) -> str`
+  _Returns the first extruder that has the (boolean) 'filter_key' property set to true, and if no such extruders exist, returns the default extruder position (as with getDefaultExtruderPosition). This function can be used in settings-formulas as 'anyExtruderNrWithOrDefault(...)'._ __warning:__ _In its present implementation, this settings-function might slow down the UI if used in often evaluated places within a (printer-)definition._
+
+#### Changes in QML
+
+* in PrintSetupCollectorRecommended/RecommendedQualityProfileSelectorButton.qml
+  - New property `custom_icon`: Use in order to give profile-authors (materials, etc.) the option of supplying a bespoke icon with their custom Intents.
+
+* in WelcomePages/AddLocalPrinterScrollView.qml
+  - Property `currentSections` is now a `var` instead of a `string`.
+  - Function `updateCurrentItemUponSectionChange(...)` now has a parameter called 'section'.
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/main/cura/API/__init__.py).
