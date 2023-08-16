@@ -57,8 +57,6 @@ conan config install https://github.com/ultimaker/conan-config.git
 conan profile new default --detect --force
 ```
 
-External developers must run `conan remote remove cura`. Internal developers can contact IT about getting Artifactory Access.
-
 
 ### 2. Clone Cura
 
