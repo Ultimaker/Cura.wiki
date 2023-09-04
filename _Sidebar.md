@@ -11,8 +11,8 @@
 * Plugins & Material Packages
   * [Getting Started](https://github.com/Ultimaker/Cura/wiki/Plugins-And-Packages)
   * [Getting Your Material Package or Plugin On The Marketplace](https://github.com/Ultimaker/Cura/wiki/Creating-Packages-Plugins-For-The-Marketplace)
-  * [SDK Versions](https://github.com/Ultimaker/Cura/wiki/CuraAPI)
-  * [CuraAPI](https://github.com/Ultimaker/Cura/wiki/SDK-Versions)
+  * [SDK Versions](https://github.com/Ultimaker/Cura/wiki/SDK-Versions)
+  * [CuraAPI](https://github.com/Ultimaker/Cura/wiki/CuraAPI)
     * [UltiMaker Account](https://github.com/Ultimaker/Cura/wiki/SDK-account)
     * [Backups](https://github.com/Ultimaker/Cura/wiki/SDK-backups)
 * Printers
