@@ -7,11 +7,11 @@ Cura has a simple flame graph profiler available as a plugin which can be used t
 Setting up and installing the profiler
 --------------------------------------
 
-The profiler plugin is kept outside of the Cura source code here: https://github.com/sedwards2009/cura-big-flame-graph
+The profiler plugin is kept outside of the Cura source code here: https://github.com/Ultimaker/cura-big-flame-graph
 
 To install it do:
 
-* Use `git clone https://github.com/sedwards2009/cura-big-flame-graph.git` to grab a copy of the code.
+* Use `git clone git@github.com:Ultimaker/cura-big-flame-graph.git` to grab a copy of the code.
 * Copy the `BigFlameGraph` directory into the `plugins` directory in your local Cura.
 * Set the `URANIUM_FLAME_PROFILER` environment variable to something before starting Cura. This flags to the profiler code in Cura to activate and insert the needed hooks into the code.
 
