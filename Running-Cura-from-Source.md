@@ -15,17 +15,16 @@ Make sure that the binaries for the system dependencies can be found on the `PAT
 - sip (Python) 6.5.1
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
-- Conan >=1.54 <=1.56.0 || >=1.58.0 <2.0.0
+- Conan >=1.60.2 <2.0.0
 
 _Executing from the Powershell is preferred._ To be completely safe, start powershell inside of the x64 Native Command Tools Prompt.
 
 ### macOS
-**For M1 Mac users you must follow the build instructions using a Rossetta terminal**
 
 We recommend using brew to install these dependencies.
-- macOS 10.15 or higher
-- xcode 11.4 or higher
-- apple-clang-9.0 or higher
+- macOS 11 or higher
+- xcode 12 or higher
+- apple-clang-12.0 or higher
 - Python 3.6 or higher
 - venv (Python)
 - sip (Python) 6.5.0 or higher
@@ -33,7 +32,7 @@ We recommend using brew to install these dependencies.
 - automake
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
-- Conan >=1.54 <=1.56.0 || >=1.58.0 <2.0.0
+- Conan >=1.56.2 <2.0.0
 
 ### Linux
 
@@ -44,7 +43,7 @@ We recommend using brew to install these dependencies.
 - sip (Python) 6.5.0 or higher
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
-- Conan >=1.54 <=1.56.0 || >=1.58.0 <2.0.0
+- Conan >=1.60.2 <2.0.0
 - autoreconf 
 - ( xtrans )  
 
