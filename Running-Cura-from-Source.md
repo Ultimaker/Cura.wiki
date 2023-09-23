@@ -32,7 +32,7 @@ We recommend using brew to install these dependencies.
 - automake
 - CMake 3.23 or higher
 - Ninja 1.10 or higher
-- Conan >=1.56.2 <2.0.0
+- Conan >=1.60.2 <2.0.0
 
 ### Linux
 
