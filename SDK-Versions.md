@@ -575,5 +575,82 @@ External packages
   - Property `currentSections` is now a `var` instead of a `string`.
   - Function `updateCurrentItemUponSectionChange(...)` now has a parameter called 'section'.
 
+### Cura 5.5.x (SDK 8.5.x)
+
+### Cura
+
+#### Python
+
+Deprecated 3 'static' function-overloads in Nest2DArrange file
+(use similar non-static functions in Nest2DArrange class instead)
+
+* 'static' `def findNodePlacement`
+* 'static' `def createGroupOperationForArrange`
+* 'static' `def arrange`
+
+new class BackendPlugin
+
+new class Arranger (now a superclass of Nest2DArrange)
+
+new class GridArrange
+
+in class BuildVolume
+
++    `def getShape(self) -> str`
+
+in class CuraActions
+
++    `def multiplySelectionToGrid(self, count: int) -> None`
++    `def cut(self) -> None`
++    `def copy(self) -> None`
++    `def paste(self) -> None`
+
+in class CuraApplication
+
++    `def arrangeAllInGrid(self) -> None`
+
+[added parameters to]
++    `def arrange(self, nodes: List[SceneNode], fixed_nodes: List[SceneNode], *,  grid_arrangement: bool = False) -> None`
+
++    `def getBackendPlugins(self) -> List["BackendPlugin"]`
+
+in class MultiplyObjectsJob
+
+[added parameters to]
++    `def __init__(self, objects, count: int, min_offset: int = 8 ,* , grid_arrange: bool = False)`
+
+in class CuraContainerStack
+
+['upgraded' to non-private class-method]
++    `def findInstanceContainerDefinitionId(cls, machine_definition: DefinitionContainerInterface) -> str`
+
+in class CuraFormulaFunctions
+
++    `def getExtruderPositionWithMaterial(self, filter_key: str, context: Optional["PropertyEvaluationContext"] = None) -> str`
+
+#### Qml
+
+Deprecated Cura.ColorDialog workaround (use Qml ColorDialog)
+
+in Actions.qml, ContextMenu.qml, etc.
+
+* Added paste, copy and cut actions
+* Added openSponsershipPageActions
+* Added clamp function to SpinBox.qml
+* Added forceUpdate function to SingleSettingComboBox.qml
+
+### Uranium
+
+#### Python
+
+new class AdditionalSettingDefinitionAppender
+
+in class PackageManager.py
++    `def allEnabledPackages(self) -> List[str]`
+
+#### Qml
+
+Added ScrollableTextArea
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/main/cura/API/__init__.py).
