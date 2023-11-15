@@ -652,5 +652,32 @@ in class PackageManager.py
 
 Added ScrollableTextArea
 
+### Cura 5.6.x (SDK 8.6.x)
+
+### Cura
+
+#### Python functions added
+
+* cura/Snapshot.py
+  * `def isometricSnapshot(width: int = 300, height: int = 300) -> Optional[QImage]`
+  * `def nodeBounds(root_node: SceneNode) -> Optional[AxisAlignedBox]`
+
+### Uranium
+
+#### Python functions changed
+
+* UM/Settings/SettingFunction.py
+  * Add `additional_variables` argument to `def __call__(self, value_provider: ContainerInterface, context: Optional[PropertyEvaluationContext] = None, *, additional_variables: Optional[Dict[str, Any]] = None) -> Any`
+
+#### Python functions added
+
+* UM/Math/AxisAlignedBox.py
+  * `def points(self) -> Tuple[Vector, Vector, Vector, Vector, Vector, Vector, Vector, Vector]`
+
+#### Qml functions added
+
+* UM/Qt/qml/UM/Menu.qml
+  * `function adjustWidth()`
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/main/cura/API/__init__.py).
