@@ -1,6 +1,5 @@
-> **Note:** We're currently still in the process of updating our workflow how to run Cura from source. Although most of the workflow
-> has been determined already, there are bound to be some changes along the way. If you run into any issues, please feel free to
-> to open an issue on our Cura repository.
+> # We're currently experiencing some server issues for our Conan packages.
+> We are working on this
 
 ## System requirements
 
