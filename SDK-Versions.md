@@ -679,5 +679,90 @@ Added ScrollableTextArea
 * UM/Qt/qml/UM/Menu.qml
   * `function adjustWidth()`
 
+### Cura 5.7.x (SDK 8.7.x)
+
+#### Cura
+##### Python functions added
+* Class CuraActions
+  * `def canUndo(self)`
+  * `def canRedo(self)`
+  * `def undo(self)`
+  * `def redo(self)`
+* class CuraApplication
+  * `def setWorkplaceDropToBuildplate(self)`
+  * `def getSupportedActionMachineList(self, definition_id)`
+  * `def exportUcp(self)`
+  * `def readLocalUcpFile(self, file, add_to_recent_files)`
+  * `def isProjectUcp(self, file_url)`
+* class LayerPolygon
+  * `def lineLengths(self)`
+* class PlatformPhysics
+  * `def setAppAllModelDropDown(self)`
+* class MachineListModel
+  * `def getItems(self)`
+* class NetworkedPrinterOutputDevice
+  * `@staticmethod def applyPrinterTypeMapping(printer_type)`
+* class ExtruderConfigurationModel
+  * `def applyNameMappingHotend(hotendId)`
+* class MaterialOutputModel
+  * `@staticmethod def getMaterialFromDefinition(guid, type, brand, name)`
+* class CuraSceneNode
+  * `def printOrder(self)`
+  * `def printOrder(self, new_value)`
+  * `def isDropDownEnabled(self)`
+* class ObjectsModel
+  * `def getNodes(self)`
+
+##### Python functions changed
+* class PreviewPass
+  * Add arguments `*` and `root` to `def __init__(self, width, height, *, root)`
+* class SingleInstance
+  * Add argument `url_to_open` to `def __init__(self, application, files_to_open, url_to_open)`
+* class Snapshot
+  * Add arguments `*` and `root` to `def isometricSnapshot(width, height, *, node)`
+* class MachineListModel
+  * Add argument `showCloudPrinters` to `def __init__(self, parent, machines_filter, listenToChanges, showCloudPrinters)`
+* class AuthorizationService
+  * Add argument `get_user_profile` to `def __init__(self, settings, preferences, get_user_profile)`
+
+##### Qml items added
+* `AskOpenAsProjectOrUcpOrImportModel.qml`
+
+#### Uranium
+##### Python functions added
+* class QtApplication
+  * `def version(self)`
+* class ControllerProxy
+  * `def valid(self)`
+  * `def activeToolPanel(self)`
+  * `def triggerAction(self, action)`
+  * `def triggerActionWithData(self, action, data)`
+  * `def properties(self)`
+  * `def forceUpdate(self)`
+  * `def setProperty(self, property, value)`
+* class HttpRequestManager
+  * `def setDelayRequests(self, delay_requests)`
+* class SelectionPass
+  * `def getIdAtPositionFaceMode(self, x, y)`
+
+##### Python functions changed
+* class HttpRequestManager
+  * Add argument `urgent` to `def get(self, url, headers_dict, callback, error_callback, download_progress_callback, upload_progress_callback, timeout, scope, urgent)`
+  * Add argument `urgent` to `def put(self, url, headers_dict, data, callback, error_callback, download_progress_callback, upload_progress_callback, timeout, scope, urgent)`
+  * Add argument `urgent` to `def post(self, url, headers_dict, data, callback, error_callback, download_progress_callback, upload_progress_callback, timeout, scope, urgent)`
+  * Add argument `urgent` to `def delete(self, url, headers_dict, callback, error_callback, download_progress_callback, upload_progress_callback, timeout, scope, urgent`
+
+##### Python functions deprecated
+* class ActiveToolProxy
+* class ApplicationProxy
+* class Bindings
+  * `def createApplicationProxy(self, engine, script_engine)`
+  * `def createOperationStackProxy(cls, engine, script_engine)`
+* class OperationStackProxy
+
+##### Qml items added
+* `HelpIcon.qml`
+
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/main/cura/API/__init__.py).
