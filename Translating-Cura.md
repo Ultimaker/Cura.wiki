@@ -6,6 +6,13 @@ UltiMaker maintains 11 languages with a professional translation bureau. Other l
 
 Contributing
 ----
+
+---
+
+= **Please Note** When we're in the release-window (so that's when we have the beta out for the next Cura, but not the final release yet), we're also in the process of updating translations. _**If you make a PR with updated or fixed translations within this timespan, it's likely that your additions/changes will be ignored in favour of the 'official' ones, due to how our process is set up.**_ =
+
+---
+
 If you'd like to contribute a translation of Cura, please first look for [any existing translation](https://github.com/Ultimaker/Cura/tree/main/resources/i18n). If your language is already there in the source code but not in Cura's interface, it may be partially translated.
 
 There are four files that need to be translated for Cura:
