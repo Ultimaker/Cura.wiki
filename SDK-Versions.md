@@ -724,6 +724,8 @@ Added ScrollableTextArea
   * Add argument `showCloudPrinters` to `def __init__(self, parent, machines_filter, listenToChanges, showCloudPrinters)`
 * class AuthorizationService
   * Add argument `get_user_profile` to `def __init__(self, settings, preferences, get_user_profile)`
+* class BackendPlugin.py
+  * Add argument `catalog_i18n` to `def __init__(self, catalog_i18n)`
 
 ##### Qml items added
 * `AskOpenAsProjectOrUcpOrImportModel.qml`
