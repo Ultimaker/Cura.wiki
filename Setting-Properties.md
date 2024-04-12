@@ -51,7 +51,8 @@ Each setting in Cura has a number of properties. It's not just a key and a value
 * `settable_per_mesh` (optional boolean): __Whether a setting can be changed per mesh.__  
   * The settings that can be changed per mesh are shown in the list of available settings in the per-object settings tool.
 * `children` (optional list): __A list of child settings.__  
-  * These are displayed with an indentation. If all child settings are overridden by the user, the parent setting gets greyed out to indicate that the parent setting has no effect any more. This is not strictly always the case though, because that would depend on the inheritance functions in the `value`.
+  * These describe the same as their parent, but in a more limited scope. For example, `line_width` is a large-scope setting that has children called `wall_line_width` and `skin_line_width`. By default, child settings usually have the value of their parent. Thus, if all child settings are overridden by the user, the parent setting gets greyed out to indicate that the parent setting has no effect any more. This is not strictly always the case though, because that would depend on the inheritance functions in the `value`.
+  * They are displayed with an indentation.
 * `icon` (optional string): __A path to an icon to be displayed.__  
   * Only applies to setting categories.
 * `allow_empty` (optional bool): __Whether the setting is allowed to be empty.__ 
