@@ -765,6 +765,22 @@ Added ScrollableTextArea
 ##### Qml items added
 * `HelpIcon.qml`
 
+### Cura 5.8.x (SDK 8.8.x)
+
+#### Cura
+##### Qml functions removed (not previously deprecated)
+* `AddLocalPrinterScrollView.qml`
+  * `function getMachineName()`
+  * `function getMachineMetaDataEntry(key)`
+
+##### Qml functions added
+* `AddLocalPrinterScrollView.qml`
+  * `function updateCurrentItem(index)`
+
+##### Qml items changed
+* `AddLocalPrinterScrollView.qml`
+  * Global rework of the inner elements
+
 
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/main/cura/API/__init__.py).
