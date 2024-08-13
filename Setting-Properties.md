@@ -77,6 +77,8 @@ Each setting in Cura has a number of properties. It's not just a key and a value
   * This is used to display errors for non-numerical settings such as checkboxes.
 * `warning_value` (optional): __If the setting value is equal to this value, it will show a setting warning.__  
   * This is used to display warnings for non-numerical settings such as checkboxes.
-* `depends_on_settings` (optional list of strings): __A list of explicitely defined dependencies.__ 
+* `force_depends_on_settings` (optional list of strings): __A list of explicitly defined dependencies.__ 
   * Accepts a list of settings keys, e.g. `["line_width", "prime_tower_size"]` (without outer quotes)
   * This can be useful in cases where a setting is overridden in a profile, with a formula. In such situation, it is not possible to know in advance what other settings we will need to update on. With this list you can add explicit dependencies to other settings.
+  * Another case in which this should be used, is where the dependencies live in different stacks, such as a case where a setting that's locked to one extruder depends on a setting that's currently locked to _another_ extruder.
+  * Note that this _isn't_ needed for 'normal' dependencies otherwise. It _can_ incur a little bit of a performance hit, so use sparingly.
