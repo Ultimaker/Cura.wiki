@@ -32,7 +32,7 @@ G29 ; mesh bed leveling
 
 ### Settings values
 #### Classic settings
-In order to make the custom G-Code more flexible, you can also insert the value of settings that will be resolved at run-time with the proper output. Just use the raw name of the setting (that can be found in the definition files) and add `{}` around it:
+In order to make the custom G-Code more flexible, you can also insert the value of settings that will be resolved at run-time with the proper output. Just use the raw name of the setting (which can be found in [the definition files](https://github.com/Ultimaker/Cura/wiki/Definition-Files-Explained)) and add `{}` around it:
 
 `{<setting_name>}`
 
