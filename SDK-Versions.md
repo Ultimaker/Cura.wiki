@@ -781,6 +781,87 @@ Added ScrollableTextArea
 * `AddLocalPrinterScrollView.qml`
   * Global rework of the inner elements
 
+### Cura 5.9.x (SDK 8.9.x)
+
+#### new functionality
+
+* in UM/Decorators.py
+
+~~~
++ class CachedMemberFunctions
++   @classmethod def clearInstanceCache(cls, instance)
++   @classmethod def deleteInstanceCache(cls, instance)
++   @classmethod def callMemberFunction(cls, instance, function, *args, **kwargs)
++ def cache_per_instance(function)
++ def cache_per_instance_copy_result(function)
+~~~
+
+The new cache_per_instance and cache_per_instance_copy_result decorators cache the result of member-functions.
+Copying the result will give a shallow copy, so that the returned information isn't purged when the cache is.
+Speaking of purging the cache (on a per-instance basis of course), that can be handled with clearInstanceCache (or even deleteInstanceCache).
+
+* in UM/Settings/SettingDefinition
+
+~~~
++ def relationsAsFrozenSet(self) -> frozenset["SettingRelation"]
+~~~
+
+* in cura/PrinterOutput/FormatMaps.py
+
+~~~
++ class FormatMaps
++   PRINTER_TYPE_NAME
++   EXTRUDER_NAME_MAP
++   MATERIAL_MAP
++   @classmethod def getInversePrinterNameMap(cls) -> Dict[str, str]
++   @classmethod def getInverseExtruderTypeMap(cls) -> Dict[str, str]
++   @classmethod def getInverseMaterialMap(cls) -> Dict[str, str]
++   @classmethod def getProductIdMap(cls) -> Dict[str, List[str]]
+~~~
+
+* in cura/Machines/MachineNode.py
+
+~~~
++ def isExcludedMaterialBaseFile(self, material_base_file: str) -> bool
+~~~
+
+* in cura/API/Interface/Settings.py
+
+~~~
++ def getSliceMetadata(self) -> Dict[str, Dict[str, Dict[str, str]]]
+~~~
+
+#### deprecated
+
+* in cura/Machines/MachineNode.py
+
+~~~
+~ @deprecated("Use isExcludedMaterialBaseFile instead.", since = "5.9.0")
+~ def isExcludedMaterial(self, material: MaterialNode) -> bool:
+~~~
+
+#### expanded signatures
+
+* in UM/FileHandler/WriteFileJob.py
+
+~~~
+- def __init__(self, writer: Optional[FileWriter], stream: Union[io.BytesIO, io.StringIO], data: Any, mode: int) -> None
++ def __init__(self, writer: Optional[FileWriter], stream: Union[io.BytesIO, io.StringIO], data: Any, mode: int, writer_args: Optional[Dict[str, Any]] = None) -> None
+~~~
+
+* in UM/Workspace/WorkspaceWriter.py
+
+~~~
+- def write(self, stream, node, mode = FileWriter.OutputMode.BinaryMode)
++ def write(self, stream, node, mode = FileWriter.OutputMode.BinaryMode, **kwargs)
+~~~
+
+* in UM/Settings/InstanceContainer.py
+
+~~~
+- def setName(self, name: str) -> None
++ def setName(self, name: str, *, supress_signals = False) -> None
+~~~
 
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/main/cura/API/__init__.py).
