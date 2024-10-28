@@ -2,6 +2,7 @@
 UltiMaker maintains 11 languages with a professional translation bureau. Other languages are maintained by external contributors. The current translation maintainers are:
 
 * [Patola](https://github.com/Patola) (Brazilian Portuguese)
+* [h1data](https://github.com/h1data) (Japanese)
 
 Contributing
 ----
