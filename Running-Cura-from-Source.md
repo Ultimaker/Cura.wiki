@@ -67,7 +67,7 @@ cura_venv\Scripts\activate.ps1
 ```bash
 pip install conan==2.7.0
 conan config install https://github.com/ultimaker/conan-config.git
-conan profile new default --detect --force
+conan profile detect --force
 ```
 
 
