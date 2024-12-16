@@ -15,7 +15,7 @@ We advise using [PyCharm](https://www.jetbrains.com/products/compare/?product=py
    1. This will install all dependencies required for Cura including CuraEngine, Uranium. This will take over 30 minutes on the first run.
    2. We advise using the -g PyCharmRunEnv argument here to get the PyCharm run configurations.
    
-If you are using PyCharm you are ready to go, otherwise you must [activate the virtual environment](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#3-initialize-the-virtual-python-development-environment) 
+If you are using PyCharm you are ready to go, otherwise you must [activate the virtual environment](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#4-using-the-cura-python-virtual-environment) 
 each time you would like to start development and run cura from [the command line](https://github.com/Ultimaker/Cura/wiki/Running-Cura-from-Source#5-run-cura).
 
 ![Gif of Cura starting](Resources/Cura-First-Start.gif)
