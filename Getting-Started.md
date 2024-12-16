@@ -1,17 +1,5 @@
 The instructions on this page will get you started developing Cura.
 
-:warning: ANNOUNCEMENT TO ALL CURA CONTRIBUTORS
-
-:warning: We are currently in the process of migrating all the workflows from Cura and it related repositories
-
-:warning: in order to use Conan V2 instead of Conan V1, which is now deprecated. Be aware that at some point 
-
-:warning: around September/October 2024, the following procedure will be updated and your current development 
-
-:warning: environment based on Conan V1 will stop working.
-
-:warning: We will try to keep you posted a best as possible about this change, and to provide a comprehensive documentation.
-
 ## 
 
 ## Developing Cura
