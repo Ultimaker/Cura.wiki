@@ -863,5 +863,23 @@ Speaking of purging the cache (on a per-instance basis of course), that can be h
 + def setName(self, name: str, *, supress_signals = False) -> None
 ~~~
 
+### Cura 5.10.x (SDK 8.10.x)
+
+#### Cura
+##### Python functions added
+* Class `PrinterConfigurationModel`
+  * `def validCoresForPinterType(self)`
+* class `OpenSourceDependency`
+* class `OpenSourceDependenciesModel`
+
+##### Qml items added
+* `LicenseDialog.qml`
+
+##### Qml items changed
+* `AboutDialog.qml`
+* `ConfigurationItem.qml`
+* `GeneralPage.qml`
+
+
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/main/cura/API/__init__.py).
