@@ -868,7 +868,7 @@ Speaking of purging the cache (on a per-instance basis of course), that can be h
 #### Cura
 ##### Python functions added
 * Class `PrinterConfigurationModel`
-  * `def validCoresForPinterType(self)`
+  * `def validCoresForPrinterType(self)`
 * class `OpenSourceDependency`
 * class `OpenSourceDependenciesModel`
 
