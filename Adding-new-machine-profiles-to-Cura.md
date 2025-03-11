@@ -12,6 +12,7 @@ For your printer, you need at least 2 types of files which we call definition fi
 
 For your machine, let's say "My Machine", you can follow the steps below:
 
+* _Make sure none of the filenames you make contain a `+`, `%`, ` ` as well as avoid (other) characters that might give trouble on Windows, Mac or Linux._
 * Create a machine definition file and give it a unique machine ID, e.g. `my_machine.def.json`
 * Create extruder definition file(s) and give them unique names, such as `my_machine_extruder_0.def.json`, `my_machine_extruder_1.def.json`, etc. It depends on how many extruders your machine has.
 * Open `my_machine.def.json` and edit it to fit your machine's attributes.
