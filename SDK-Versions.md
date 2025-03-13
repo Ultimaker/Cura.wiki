@@ -880,6 +880,10 @@ Speaking of purging the cache (on a per-instance basis of course), that can be h
 * `ConfigurationItem.qml`
 * `GeneralPage.qml`
 
+##### Note
+
+After 5.10-beta.1, but before the final release, we also deprecated `getLastOutputName()` in `UM/OutputDevice/ProjectOutputDevice.py` (in the Uranium project) in favour of `popLastOutputName()`. The former can, in theory, still be used until the next major release (not recommended, as it caused a subtle bug that would retain an older project name within the same session in rare cases in our own code).
+
 
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/main/cura/API/__init__.py).
