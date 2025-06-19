@@ -11,7 +11,7 @@ As we have multiple types of information (a feature), and we want to store every
 The format is the following:
 ```json
 {
-  "_feature_": [bit_index_start, bit_index_end]
+  "_feature_": ["_bit_index_start_", "_bit_index_end_"]
 }
 ```
 
