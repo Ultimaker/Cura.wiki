@@ -11,16 +11,16 @@ As we have multiple types of information (a feature), and we want to store every
 The format is the following:
 ```json
 {
-  "_feature_": "_bits-range_"
+  "_feature_": [bit_index_start, bit_index_end]
 }
 ```
 
 A full example of this would be:
 ```json
 {
-  "seam": "0-1",
-  "support": "2-3",
-  "extruder": "4-7"
+  "seam": [0, 1],
+  "support": [2, 3],
+  "extruder": [4, 7]
 }
 ```
 
