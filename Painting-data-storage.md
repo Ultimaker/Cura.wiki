@@ -6,7 +6,7 @@ However, an image represents colors, and what we store is some different kind of
 * Extruder to be used
 * ...
 
-As we have multiple types of information, and we want to store everything in a single image, we need to insert a "manifest" in the image metadata, that will indicate how to interpret the pixels of the image. This manifest is written using JSON format, and is designed to be extensible and retro-compatible.
+As we have multiple types of information (a feature), and we want to store everything in a single image. However, not every feature will be used by every print, we might want to add/remove features, and we prefer an efficient representation of data. To that end, we need to insert a "manifest" in the image metadata, that will indicate how to interpret the pixels of the image. This manifest is written using JSON format, and is designed to be extensible and retro-compatible.
 
 The format is the following:
 ```json
@@ -29,4 +29,6 @@ In this example, we will store:
 * Support painting information on 2 bits, this up to 4 different values
 * Extruder information on 4 bits, thus up to 16 different values (which is currently the maximum amount of extruders supported by the engine)
 
-Each pixel can then be stored with only 8 bits, so we can optimize the storage of the image. If we ever add a new feature or need longer bits ranges, the image will be stored with 16, 24 or 32 bits per pixels as necessary. On the opposite, if the support painting data is cleared, the new image can be stored on smaller pixels.
+Each pixel can then be stored with only 8 bits, so we can optimize the storage of the image. If we ever add a new feature or need longer bits ranges, the image will be stored with 16, 24 or 32 bits per pixels as necessary. On the other hand, if then, say, the support painting data is cleared, the new image can be stored on less bits per pixel. (This too, can be done dynamically w.r.t. how many 'features' the user needs.)
+
+Endian-ness and byte-ordering to be determined -- but should be the same across all OS's, since it's saved in an exchange format after all.
