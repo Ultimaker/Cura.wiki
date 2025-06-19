@@ -31,4 +31,6 @@ In this example, we will store:
 
 Each pixel can then be stored with only 8 bits, so we can optimize the storage of the image. If we ever add a new feature or need longer bits ranges, the image will be stored with 16, 24 or 32 bits per pixels as necessary. On the other hand, if then, say, the support painting data is cleared, the new image can be stored on less bits per pixel. (This too, can be done dynamically w.r.t. how many 'features' the user needs.)
 
+The JSON data is stored in the metadata of the image, in a subfield of the `Description` group, called `Data Mapping Description`.
+
 Endian-ness and byte-ordering to be determined -- but should be the same across all OS's, since it's saved in an exchange format after all.
