@@ -9,15 +9,16 @@ The `AdditionalSettingDefinitionsAppender` class is part of the Uranium framewor
 
 ## Implementation Guide
 
-This class is a way for plugins to append additional settings, not defined by/for the main program itself.
-Each plugin needs to register as either a 'setting_definitions_appender' or 'backend_plugin'.
-Any implementation also needs to fill 'self.definition_file_paths' with a list of files with setting definitions.
-Each file should be a json list of setting categories, either matching existing names, or be a new category.
-Each category and setting has the same json structure as the main settings otherwise.
-It's also possible to set the 'self.appender_type', if there are many kinds of plugins to implement this, in order to prevent name-clashes.
-Lastly, if setting-definitions are to be made on the fly by the plugin, override 'getAdditionalSettingDefinitions', instead of providing the files. This should then return a dict, as if parsed by json.
+The `AdditionalSettingDefinitionsAppender` class allows plugins to append additional settings that are not defined by the main program itself. There are two main approaches to implementing custom settings:
+
+1. **File-based approach**: Define settings in JSON files
+2. **Dynamic approach**: Generate settings programmatically
 
 ### Step 1: Create the Settings Definition JSON File
+
+For the file-based approach, create a JSON file that defines your custom settings. Each file should contain a JSON structure of setting categories that either match existing Cura categories or define new ones. Each category and setting follows the same JSON structure as Cura's main settings.
+
+**Important**: You must populate `self.definition_file_paths` with a list of files containing your setting definitions.
 
 First, create a JSON file that defines your custom settings. The structure should match Cura's existing setting categories.
 
@@ -66,10 +67,92 @@ class MyPlugin(AdditionalSettingDefinitionsAppender, PluginObject):
         self._i18n_catalog = catalog
 
         # Define the path to your settings JSON file
+        # This is required - you must populate definition_file_paths with your JSON files
         self.definition_file_paths = [
             Path(__file__).parent.joinpath("my_custom_settings.json").as_posix()
         ]
+        
+        # Optional: Set appender_type to prevent name clashes if multiple plugins 
+        # of the same type exist
+        # self.appender_type = "my_custom_appender"
 ```
+
+#### Alternative: Dynamic Settings Generation
+
+Instead of using JSON files, you can generate settings dynamically by overriding the `getAdditionalSettingDefinitions` method:
+
+```python
+class MyPlugin(AdditionalSettingDefinitionsAppender, PluginObject):
+    def __init__(self):
+        super().__init__(catalog)
+        
+        # Set the plugin ID and version - both are required for proper registration
+        self.setPluginId("MyPluginThatAddsSettings")
+        self.setVersion("1.0.0")
+
+        # Store references to application and i18n catalog
+        self._application = Application.getInstance()
+        self._i18n_catalog = catalog
+
+        # Optional: Set appender_type to prevent name clashes
+        # self.appender_type = "my_custom_appender"
+    
+    def getAdditionalSettingDefinitions(self):
+        """
+        Override this method to generate settings dynamically.
+        Should return a dict as if parsed from JSON.
+        """
+        return {
+            "support": {
+                "children": {
+                    "dynamic_setting": {
+                        "label": "Dynamic setting",
+                        "description": "This setting is generated dynamically",
+                        "type": "bool",
+                        "default_value": False,
+                        "enabled": True
+                    }
+                }
+            }
+        }
+```
+
+### Step 3: Register the Plugin
+
+To make your plugin available to Cura, you need to register it in the `__init__.py` file of your plugin directory. Each plugin must register as either a `'setting_definitions_appender'` or `'backend_plugin'`. This file tells Cura how to load and initialize your plugin.
+
+**Example**: `__init__.py`
+
+```python
+# Copyright (c) 2024 YourName
+# 'My Plugin' is released under the terms of the AGPLv3 or higher.
+
+from . import MyPlugin
+from UM.i18n import i18nCatalog
+
+catalog = i18nCatalog("my_custom_settings")
+
+def getMetaData():
+    return {
+        "plugin": {
+            "name": "My Plugin That Adds Settings",
+            "author": "YourName",
+            "version": "1.0.0",
+            "description": "Plugin to add custom settings to Cura",
+            "api": 8
+        }
+    }
+
+def register(app):
+    return {"setting_definitions_appender": MyPlugin.MyPlugin()}
+```
+
+**Key Registration Points:**
+
+- **`getMetaData()`**: Provides plugin information to Cura
+- **`register(app)`**: Returns a dictionary with the plugin type and instance
+- **`"setting_definitions_appender"`**: The key that tells Cura this plugin adds settings
+- **`MyPlugin.MyPlugin()`**: Creates an instance of your plugin class
 
 ## Accessing Your Custom Settings
 
