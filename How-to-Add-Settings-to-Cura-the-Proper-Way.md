@@ -1,5 +1,3 @@
-# How to Add Settings to Cura the Proper Way
-
 ## Overview
 
 Cura provides a standardized way for plugin developers to add custom settings to the application using the `AdditionalSettingDefinitionsAppender` class. This approach ensures that your settings are properly integrated into Cura's settings system.
