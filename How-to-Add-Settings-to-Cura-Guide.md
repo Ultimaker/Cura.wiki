@@ -16,7 +16,11 @@ The `AdditionalSettingDefinitionsAppender` class allows plugins to append additi
 
 ### Step 1: Create the Settings Definition JSON File
 
-For the file-based approach, create a JSON file that defines your custom settings. Each file should contain a JSON structure of setting categories that either match existing Cura categories or define new ones. Each category and setting follows the same JSON structure as Cura's main settings.
+For the file-based approach, create a JSON file that defines your custom settings. Each file should contain a JSON structure of setting categories. You can either:
+- **Use existing Cura categories** (like "support", "infill", etc.) to add settings to those sections
+- **Create entirely new categories** that will appear as separate sections in Cura's settings
+
+Each category and setting follows the same JSON structure as Cura's main settings.
 
 **Important**: You must populate `self.definition_file_paths` with a list of files containing your setting definitions.
 
@@ -81,6 +85,8 @@ class MyPlugin(AdditionalSettingDefinitionsAppender, PluginObject):
 
 Instead of using JSON files, you can generate settings dynamically by overriding the `getAdditionalSettingDefinitions` method:
 
+> **⚠️ Warning**: When using dynamic settings generation, you are responsible for handling name clashes yourself. Setting names are not automatically mangled, and the `appender_type` setting is ignored. You can access your dynamically generated settings directly by their setting name without the plugin prefix.
+
 ```python
 class MyPlugin(AdditionalSettingDefinitionsAppender, PluginObject):
     def __init__(self):
@@ -94,18 +100,20 @@ class MyPlugin(AdditionalSettingDefinitionsAppender, PluginObject):
         self._application = Application.getInstance()
         self._i18n_catalog = catalog
 
-        # Optional: Set appender_type to prevent name clashes
-        # self.appender_type = "my_custom_appender"
+        # Note: appender_type is ignored when using getAdditionalSettingDefinitions
     
     def getAdditionalSettingDefinitions(self):
         """
         Override this method to generate settings dynamically.
         Should return a dict as if parsed from JSON.
+        
+        WARNING: You must ensure setting names don't clash with existing settings!
         """
         return {
-            "support": {
+            "my_custom_category": {  # This creates a new settings category
+                "label": "My Custom Settings",
                 "children": {
-                    "dynamic_setting": {
+                    "unique_dynamic_setting": {  # Make sure this name is unique!
                         "label": "Dynamic setting",
                         "description": "This setting is generated dynamically",
                         "type": "bool",
@@ -154,7 +162,11 @@ def register(app):
 
 ## Accessing Your Custom Settings
 
-Once your settings are added to Cura, you can access them using a specific naming convention:
+The way you access your custom settings depends on how they were implemented:
+
+### File-based Settings (using definition_file_paths)
+
+Settings defined through JSON files use a specific naming convention with automatic prefixing:
 
 **Pattern**: `_plugin__<plugin_id_lowercase>__<version_with_underscores>__<setting_name>`
 
@@ -163,17 +175,30 @@ Once your settings are added to Cura, you can access them using a specific namin
 _plugin__mypluginthataddssettings__1_0_0__special_setting
 ```
 
+### Dynamic Settings (using getAdditionalSettingDefinitions)
+
+Settings generated dynamically can be accessed directly by their setting name without any plugin prefix:
+
+**Example**: For the setting `unique_dynamic_setting` in the dynamic example:
+```
+unique_dynamic_setting
+```
+
 ## Key Points
 
-- **Plugin ID**: Must be unique and is used in the setting access pattern
-- **Version**: Used in the setting access pattern with dots replaced by underscores
-- **JSON Structure**: Should follow Cura's existing setting categories and hierarchy
+- **Plugin ID**: Must be unique and is used in the setting access pattern (file-based settings only)
+- **Version**: Used in the setting access pattern with dots replaced by underscores (file-based settings only)
+- **Setting Categories**: Can be existing Cura categories or entirely new categories that will appear as separate sections
 - **File Path**: Use absolute paths when specifying the settings definition file location
+- **Dynamic Settings**: Bypass automatic name mangling but require manual clash prevention
+- **appender_type**: Only effective for file-based settings, ignored for dynamic settings
 
 ## Best Practices
 
 1. **Use descriptive plugin IDs** to avoid conflicts with other plugins
 2. **Follow semantic versioning** for your plugin versions
-3. **Organize settings logically** within appropriate categories
+3. **Create new categories** for related custom settings instead of cluttering existing ones
 4. **Provide clear labels and descriptions** for user-friendly settings
-5. **Test your settings** thoroughly before distribution
+5. **For dynamic settings**: Use highly unique setting names to prevent clashes
+6. **Test your settings** thoroughly before distribution
+7. **Consider using file-based approach** for most use cases unless you need truly dynamic behavior
