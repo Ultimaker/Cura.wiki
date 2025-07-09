@@ -124,8 +124,6 @@ To make your plugin available to Cura, you need to register it in the `__init__.
 **Example**: `__init__.py`
 
 ```python
-# Copyright (c) 2024 YourName
-# 'My Plugin' is released under the terms of the AGPLv3 or higher.
 
 from . import MyPlugin
 from UM.i18n import i18nCatalog
