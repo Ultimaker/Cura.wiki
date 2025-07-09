@@ -58,7 +58,7 @@ from UM.i18n import i18nCatalog
 # Initialize the internationalization catalog
 catalog = i18nCatalog("my_custom_settings")
 
-class MyPlugin(AdditionalSettingDefinitionsAppender, PluginObject):
+class MyPlugin(AdditionalSettingDefinitionsAppender):
     def __init__(self):
         super().__init__(catalog)
         
