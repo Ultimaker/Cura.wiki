@@ -50,8 +50,6 @@ Create your plugin class that inherits from both `AdditionalSettingDefinitionsAp
 
 ```python
 from pathlib import Path
-from UM.Application import Application
-from UM.PluginObject import PluginObject
 from UM.Settings.AdditionalSettingDefinitionsAppender import AdditionalSettingDefinitionsAppender
 from UM.i18n import i18nCatalog
 
@@ -65,10 +63,6 @@ class MyPlugin(AdditionalSettingDefinitionsAppender):
         # Set the plugin ID and version - both are required for proper registration
         self.setPluginId("MyPluginThatAddsSettings")
         self.setVersion("1.0.0")
-
-        # Store references to application and i18n catalog
-        self._application = Application.getInstance()
-        self._i18n_catalog = catalog
 
         # Define the path to your settings JSON file
         # This is required - you must populate definition_file_paths with your JSON files
@@ -88,17 +82,13 @@ Instead of using JSON files, you can generate settings dynamically by overriding
 > **⚠️ Warning**: When using dynamic settings generation, you are responsible for handling name clashes yourself. Setting names are not automatically mangled, and the `appender_type` setting is ignored. You can access your dynamically generated settings directly by their setting name without the plugin prefix.
 
 ```python
-class MyPlugin(AdditionalSettingDefinitionsAppender, PluginObject):
+class MyPlugin(AdditionalSettingDefinitionsAppender):
     def __init__(self):
         super().__init__(catalog)
         
         # Set the plugin ID and version - both are required for proper registration
         self.setPluginId("MyPluginThatAddsSettings")
         self.setVersion("1.0.0")
-
-        # Store references to application and i18n catalog
-        self._application = Application.getInstance()
-        self._i18n_catalog = catalog
 
         # Note: appender_type is ignored when using getAdditionalSettingDefinitions
     
