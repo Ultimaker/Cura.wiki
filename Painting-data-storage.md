@@ -1,3 +1,5 @@
+# General case
+
 Model painting data is stored in a PNG image, along with the UV coordinates of the model, which are stored in the mesh data itself.
 
 However, an image represents colors, and what we store is some different kind of information:
@@ -9,18 +11,35 @@ However, an image represents colors, and what we store is some different kind of
 As we have multiple types of information (a feature), and we want to store everything in a single image. However, not every feature will be used by every print, we might want to add/remove features, and we prefer an efficient representation of data. To that end, we need to insert a "manifest" in the image metadata, that will indicate how to interpret the pixels of the image. This manifest is written using JSON format, and is designed to be extensible and retro-compatible.
 
 The format is the following:
-```json
+```
 {
-  "_feature_": ["_bit_index_start_", "_bit_index_end_"]
+  "[feature]": 
+  {
+    "bit_index_start": [int_value],
+    "bit_index_end": [int_value],
+    [other_feature_specific_values]
+  }
 }
 ```
 
 A full example of this would be:
 ```json
 {
-  "seam": [0, 1],
-  "support": [2, 3],
-  "extruder": [4, 7]
+  "seam": 
+  {
+    "bit_index_start": 0,
+    "bit_index_end": 1,
+  }
+  "support": 
+  {
+    "bit_index_start": 2,
+    "bit_index_end": 3,
+  }
+  "extruder":
+  {
+    "bit_index_start": 4,
+    "bit_index_end": 7,
+  }
 }
 ```
 
@@ -34,3 +53,25 @@ Each pixel can then be stored with only 8 bits, so we can optimize the storage o
 The JSON data is stored in the metadata of the image, in the `Description` field.
 
 Endian-ness and byte-ordering to be determined -- but should be the same across all OS's, since it's saved in an exchange format after all.
+
+# Multi-material specific data
+The multi-material painting also includes specific data to indicate the mapping between the values stored in the texture and the actual extruder index to be used. This way, we can easily change the main mesh extruder without having to re-write the whole texture.
+
+Example data:
+```json
+{
+  "extruder":
+  {
+    "bit_index_start": 0,
+    "bit_index_end": 3,
+    "extruders_mapping": [-1, 0, 1]
+  }
+}
+```
+
+The extra `extruders_mapping` is a list, where the index of the element is the value to be found in the texture, and the value is the actual extruder number to be used. The element at index 0 always represents "the mesh extruder", so its value is irrelevant.
+
+In the example, we then have:
+* Value `0` means "the mesh extruder", probably `2` in this case
+* Value `1` means `extruder 0`
+* Value `2` means `extruder 1`
