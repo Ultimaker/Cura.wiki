@@ -884,6 +884,364 @@ Speaking of purging the cache (on a per-instance basis of course), that can be h
 
 After 5.10-beta.1, but before the final release, we also deprecated `getLastOutputName()` in `UM/OutputDevice/ProjectOutputDevice.py` (in the Uranium project) in favour of `popLastOutputName()`. The former can, in theory, still be used until the next major release (not recommended, as it caused a subtle bug that would retain an older project name within the same session in rare cases in our own code).
 
+### Cura 5.11.x (SDK 8.11.x)
+
+#### Cura
+##### Python files added
+* `cura/CuraRenderer.py`
+
+##### Python functions added
+* in `cura/API/Backups.py`
+
+~~~
++ def shouldReinstallDownloadablePlugins(self) -> bool
+~~~
+
+* in `cura/API/Interface/Settings.py`
+
+~~~
++ def getAllGlobalSettings(self) -> Dict[str, Any]
+~~~
+
+* in `cura/Backups/BackupsManager.py`
+
+~~~
++ def shouldReinstallDownloadablePlugins(self) -> bool
+~~~
+
+* in `cura/CuraApplication.py`
+
+~~~
++ def makeRenderer(self) -> CuraRenderer
+~~~
+
+* in `cura/PrinterOutput/PrinterOutputDevice.py`
+
+~~~
++ @pyqtProperty(bool, notify = activeChanged)
++ def active(self) -> bool
+~~~
+
+* in `cura/Scene/SliceableObjectDecorator.py`
+
+~~~
++ def getPaintTexture(self) -> Optional[Texture]
++ def setPaintTexture(self, texture: Texture) -> None
++ def getTextureDataMapping(self) -> Dict[str, tuple[int, int]]
++ def setTextureDataMapping(self, mapping: Dict[str, tuple[int, int]]) -> None
++ def prepareTexture(self, width: int, height: int) -> None
++ def packTexture(self) -> Optional[bytearray]
+~~~
+
+* in `cura/Settings/CuraContainerStack.py`
+
+~~~
++ def getValue(self, key: str, context = None) -> Any
+~~~
+
+* in `cura/Settings/ExtruderManager.py`
+
+~~~
++ def getFirstUsedExtruderStack(self)-> ExtruderStack
+~~~
+
+* in `cura/Settings/MachineManager.py`
+
+~~~
++ @pyqtProperty(bool, notify = printerConnectedStatusChanged)
++ def activeMachineIsActive(self) -> bool
+~~~
+
+##### Python functions changed
+* in `cura/API/Backups.py`
+
+~~~
+- def createBackup(self) -> Tuple[Optional[bytes], Optional[Dict[str, Any]]]
++ def createBackup(self, available_remote_plugins: frozenset[str] = frozenset()) -> Tuple[Optional[bytes], Optional[Dict[str, Any]]]
+~~~
+
+~~~
+- def restoreBackup(self, zip_file: bytes, meta_data: Dict[str, Any]) -> None
++ def restoreBackup(self, zip_file: bytes, meta_data: Dict[str, Any], auto_close: bool = True) -> None
+~~~
+
+* in `cura/Backups/Backup.py`
+
+~~~
+- def makeFromCurrent(self) -> None
++ def makeFromCurrent(self, available_remote_plugins: frozenset[str] = frozenset()) -> None
+~~~
+
+* in `cura/Backups/BackupsManager.py`
+
+~~~
+- def createBackup(self) -> Tuple[Optional[bytes], Optional[Dict[str, str]]]
++ def createBackup(self, available_remote_plugins: frozenset[str] = frozenset()) -> Tuple[Optional[bytes], Optional[Dict[str, str]]]
+~~~
+
+~~~
+- def restoreBackup(self, zip_file: bytes, meta_data: Dict[str, str]) -> None
++ def restoreBackup(self, zip_file: bytes, meta_data: Dict[str, str], auto_close: bool = True) -> None
+~~~
+
+* in `cura/PickingPass.py`
+
+~~~
+- def __init__(self, width: int, height: int) -> None:
++ def __init__(self, width: int, height: int, only_selected_objects: bool = False) -> None
+~~~
+
+* in `cura/PrinterOutput/NetworkedPrinterOutputDevice.py`
+
+~~~
+- def __init__(self, device_id, address: str, properties: Dict[bytes, bytes], connection_type: ConnectionType = ConnectionType.NetworkConnection, parent: QObject = None) -> None
++ def __init__(self, device_id, address: str, properties: Dict[bytes, bytes], connection_type: ConnectionType = ConnectionType.NetworkConnection, parent: QObject = None, active: bool = True) -> None
+~~~
+
+* in `cura/PrinterOutput/PrinterOutputDevice.py`
+
+~~~
+- def __init__(self, device_id: str, connection_type: "ConnectionType" = ConnectionType.NotConnected, parent: QObject = None) -> None
++ def __init__(self, device_id: str, connection_type: "ConnectionType" = ConnectionType.NotConnected, parent: QObject = None, active: bool = True) -> None
+~~~
+
+* in `cura/Stages/CuraStage.py`
+
+~~~
+- def __init__(self, parent = None) -> None
++ def __init__(self, parent = None, active_view: Optional[str] = "SolidView") -> None
+~~~
+
+##### Qml files changed
+* `resources/qml/Cura.qml`
+* `resources/qml/PrintSetupSelector/Recommended/RecommendedQualityProfileSelectorButton.qml`
+* `resources/qml/Preferences/GeneralPage.qml`
+* `resources/qml/PrintSetupSelector/Recommended/RecommendedQualityProfileSelector.qml`
+* `resources/qml/PrintSetupSelector/Recommended/RecommendedSupportSelector.qml`
+* `resources/qml/PrinterSelector/MachineSelector.qml`
+* `resources/qml/ViewsSelector.qml`
+* `resources/qml/WelcomePages/AddUltimakerPrinter.qml`
+* `resources/qml/WelcomePages/CloudContent.qml`
+
+##### Qml files added
+* `resources/qml/Preferences/PreferencesDialog.qml`
+
+#### Uranium
+##### Python files added
+* `UM/Math/AxisAlignedBox2D.py`
+
+##### Python functions added
+* in `UM/Math/Polygon.py`
+
+~~~
++ def __getitem__(self, item)
++ def getBoundingBox(self) -> AxisAlignedBox2D
++ @staticmethod def getGlobalBoundingBox(polygons: List["Polygon"]) -> Optional[AxisAlignedBox2D]
++ def toType(self, new_type: type) -> None:
+~~~
+
+* in `UM/Mesh/MeshBuilder.py`
+
+~~~
++ def setUVCoordinates(self, uv_coordinates: numpy.ndarray)
+~~~
+
+* in `UM/Mesh/MeshData.py`
+
+~~~
++ def getUVCoordinates(self) -> numpy.ndarray
++ def getUVCoordinates(self) -> Optional[numpy.ndarray]
++ def getFacesConnections(self) -> numpy.ndarray
++ def getFaceUvCoords(self, face_id: int) -> Optional[Tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray]]
++ def getFaceNeighbourIDs(self, face_id: int) -> numpy.ndarray
++ def calculateUnwrappedUVCoordinates(self) -> Optional[tuple[int, int]]
+~~~
+
+* in `UM/Qt/QtApplication.py`
+
+~~~
++ def makeRenderer(self) -> QtRenderer
++ def createQmlSubWindow(self, qml_file_path: str, context_properties: Dict[str, "QObject"] = None) -> Optional["QQuickWindow"]
+~~~
+
+* in `UM/Scene/Camera.py`
+
+~~~
++ def projectToViewport(self, position: Vector) -> Tuple[float, float]
++ def getProjectToViewMatrix(self) -> Matrix
+~~~
+
+* in `UM/Scene/Scene.py`
+
+~~~
++ def reloadNodes(self, nodes: List["SceneNode"], file_path: str, on_done: Optional[Callable] = None)
+~~~
+
+* in `UM/Stage.py`
+
+~~~
++ def getActiveView(self) -> Optional[str]
++ def setActiveView(self, name: str) -> None
+~~~
+
+* in `UM/Tool.py`
+
+~~~
++ activeViewChanged = Signal()
++ def getActiveView(self) -> Optional[str]
++ def setActiveView(self, name: str) -> None
++ def getRequiredExtraRenderingPasses(self) -> list[str]
+~~~
+
+* in `UM/View/GL/ShaderProgram.py`
+
+~~~
++ def setUniformValueArray(self, name: str, value: Union[List[List[int]]], **kwargs: Any) -> None
+~~~
+
+* in `UM/View/GL/Texture.py`
+
+~~~
++ def getWidth(self) -> int
++ def getHeight(self) -> int
++ def getImage(self) -> QImage
++ def updateImagePart(self, region: QRect) -> None
+~~~
+
+* in `UM/View/RenderPass.py`
+
+~~~
++ def isEnabled(self)-> bool
++ def setEnabled(self, enabled: bool) -> None
+~~~
+
+* in `UM/View/SelectionPass.py`
+
+~~~
++ def setIgnoreUnselectedObjects(self, ignore_unselected_objects)
++ def renderObjectsMode(self)
++ def renderFacesMode(self)
++ def getFacesIdsUnderMask(self, mask: "QImage", x: int, y: int) -> List[int]
+~~~
+
+
+##### Python functions changed
+* in `UM/Math/Plane.py`
+
+~~~
+- def intersectsRay(self, ray)
++ def intersectsRay(self, ray, forward_only = True)
+~~~
+
+* in `UM/Mesh/MeshWriter.py`
+
+~~~
+- def write(self, stream, node, mode = FileWriter.OutputMode.BinaryMode)
++ def write(self, stream, node, mode = FileWriter.OutputMode.BinaryMode, **kwargs)
+~~~
+
+* in `UM/Stage.py`
+
+~~~
+- def __init__(self, parent: Optional[QObject] = None) -> None
++ def __init__(self, parent: Optional[QObject] = None, active_view: Optional[str] = None) -> None
+~~~
+
+* in `UM/View/GL/OpenGL.py`
+
+~~~
+- def createTexture(self) -> Texture:
++ def createTexture(self, fallback_width: int = 1, fallback_height: int = 1) -> Texture
+~~~
+
+* in `UM/View/GL/Texture.py`
+
+~~~
+- def __init__(self, open_gl_binding_object: QAbstractOpenGLFunctions) -> None
++ def __init__(self, open_gl_binding_object: QAbstractOpenGLFunctions, fallback_width: int = 1, fallback_height: int = 1, aa_filter: QOpenGLTexture.Filter = QOpenGLTexture.Filter.Nearest) -> None
+~~~
+
+* in `UM/View/SelectionPass.py`
+
+~~~
+- def __init__(self, width, height)
++ def __init__(self, width, height, mode: SelectionMode = SelectionMode.OBJECTS)
+~~~
+
+##### Python functions deprecated
+* in `UM/Controller.py`
+
+~~~
+@deprecated("Active view should be set through the Stage", since = "5.11.0")
+def _updateActiveView(self) -> None
+~~~
+
+* in `UM/Qt/Bindings/ControllerProxy.py`
+
+~~~
+@deprecated("Active view should be set through the active Stage", since="5.11.0")
+def setActiveView(self, view)
+~~~
+
+* in `UM/Qt/Bindings/SelectionProxy.py`
+
+~~~
+@deprecated("Face selection using the Selection class is deprecated, please use the Selection Pass for faces in CuraRenderer instead", since="5.11.0")
+@pyqtProperty(bool, notify = selectedFaceChanged)
+def faceSelectMode(self):
+
+@deprecated("Face selection using the Selection class is deprecated, please use the Selection Pass for faces in CuraRenderer instead", since="5.11.0")
+@pyqtSlot(bool)
+def setFaceSelectMode(self, select: bool) -> None:
+
+@deprecated("Face selection using the Selection class is deprecated, please use the Selection Pass for faces in CuraRenderer instead", since="5.11.0")
+@pyqtProperty(bool, notify = selectedFaceChanged)
+def hasFaceSelected(self):
+~~~
+
+* in `UM/Scene/Selection.py`
+
+~~~
+@classmethod
+@deprecated("Face selection using the Selection class is deprecated, please use the Selection Pass for faces in CuraRenderer instead", since="5.11.0")
+def getFaceSelectMode(cls) -> bool
+
+@classmethod
+@deprecated("Face selection using the Selection class is deprecated, please use the Selection Pass for faces in CuraRenderer instead", since="5.11.0")
+def setFaceSelectMode(cls, select: bool) -> None
+
+@classmethod
+@deprecated("Face selection using the Selection class is deprecated, please use the Selection Pass for faces in CuraRenderer instead", since="5.11.0")
+def setFace(cls, object: SceneNode, face_id: int) -> None
+
+@classmethod
+@deprecated("Face selection using the Selection class is deprecated, please use the Selection Pass for faces in CuraRenderer instead", since="5.11.0")
+def unsetFace(cls, object: Optional["SceneNode"] = None) -> None
+
+@classmethod
+@deprecated("Face selection using the Selection class is deprecated, please use the Selection Pass for faces in CuraRenderer instead", since="5.11.0")
+def toggleFace(cls, object: SceneNode, face_id: int) -> None
+
+@classmethod
+@deprecated("Face selection using the Selection class is deprecated, please use the Selection Pass for faces in CuraRenderer instead", since="5.11.0")
+def hoverFace(cls, object: SceneNode, face_id: int) -> None
+
+@classmethod
+@deprecated("Face selection using the Selection class is deprecated, please use the SelectionPass for faces in CuraRenderer instead", since="5.11.0")
+def unhoverFace(cls, object: Optional["SceneNode"] = None) -> None
+~~~
+
+##### Qml files changed
+* `UM/Qt/qml/UM/Dialog.qml`
+* `UM/Qt/qml/UM/Slider.qml`
+* `UM/Qt/qml/UM/ToolTip.qml`
+
+##### Qml files deprecated
+* `UM/Qt/qml/UM/Preferences/GeneralPage.qml`
+* `UM/Qt/qml/UM/Preferences/MachinesPage.qml`
+* `UM/Qt/qml/UM/Preferences/PreferencesDialog.qml`
+
+
 
 ## Feature requests
 Do you want to stably use functionality but there is no API for it yet? Feel free to submit a pull request or talk to one of the developers via the GitHub issues board about getting it supported. To get started, have a look at the [current API implementation](https://github.com/Ultimaker/Cura/blob/main/cura/API/__init__.py).
