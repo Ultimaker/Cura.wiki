@@ -46,5 +46,5 @@ $HOME/.config/cura/$CURA_VERSION/cura.cfg
 
 **Settings**
 ```
-$HOME/.local/share/cura/$CURA_VERSION/settings/
+$HOME/.local/share/cura/$CURA_VERSION/
 ```
