@@ -89,6 +89,9 @@ In addition to settings that are declared in definition files, some extra settin
 * `day`: First three letters of the current day, e.g. `Fri`
 * `initial_extruder_nr`: Index of the first used extruder (which may sometimes be incorrect)
 
+Starting with Cura 5.12, some additional variables are also provided in the extruder GCode:
+* `previous_extruder_nr`: in the extruder start/prestart GCode, contains the ID of the extruder we are switching from
+* `next_extruder_nr`: in the extruder end GCode, contains the ID of the extruder we are switching to
 
 ### Formulas
 Starting with Cura 5.6, you can also write simple formulas to tweak the values of the setting for a specific purpose. Formulas are based on Python syntax and are widely used in printers settings definitions. For example, you can write:
@@ -119,3 +122,5 @@ M140 S{material_bed_temperature_layer_0}
 M140 S{material_bed_temperature_layer_0}
 {endif}
 ```
+
+:warning: Note that this functionality is limited to one level of condition. Nested conditions are not supported (yet).
