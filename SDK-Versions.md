@@ -1241,6 +1241,67 @@ def unhoverFace(cls, object: Optional["SceneNode"] = None) -> None
 * `UM/Qt/qml/UM/Preferences/MachinesPage.qml`
 * `UM/Qt/qml/UM/Preferences/PreferencesDialog.qml`
 
+### Cura 5.12.x (SDK 8.12.x)
+
+#### Cura
+##### Python functions added
+* in `cura/Settings/CuraContainerRegistry.py`:
+
+~~~
+def findGlobalStacks(self, **kwargs: Any) -> List[GlobalStack.GlobalStack]:
+def findGlobalStacksMetadata(self, **kwargs: Any) -> List[Dict[str, Any]]:
+~~~
+
+* in `cura/UI/PrintInformation.py`:
+
+~~~
+userTimeAdjustedChanged = pyqtSignal()
+
+@pyqtProperty(bool, notify=userTimeAdjustedChanged)
+def userTimeAdjusted(self) -> bool:
+~~~
+
+##### Python functions changed
+* in `cura/Machines/Models/IntentTranslations.py`:
+
+~~~
+intent_translations = collections.OrderedDict()
+~~~
+has been replaced by
+
+~~~
+@singleton
+class IntentTranslations:
+~~~
+
+The former list of translations can still be retrieved by calling the `intent_translations` pseudo-attribute or by using the `IntentTranslations.getTranslations` method, but this behavior is deprecated and will be removed in the future.
+
+* in `cura/Settings/MachineManager.py`:
+
+The property `stacksHaveErrors` is now deprecated in favor of `MachineErrorChecker.hasError`
+
+##### Qml files changed
+* in `resources/qml/ActionPanel/OutputProcessWidget.qml`:
+
+~~~
++property bool userTimeAdjusted
+~~~
+
+* in `resources/qml/Actions.qml`:
+
+~~~
++property alias openCuraLogFile
++ Action { id: openCuraLogFileAction }
+~~~
+
+#### Uranium
+##### Python functions added
+* in `UM/Decorators.py`:
+
+~~~
+def singleton
+~~~
+
 
 
 ## Feature requests
