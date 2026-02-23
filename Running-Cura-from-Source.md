@@ -46,7 +46,7 @@ We recommend using brew to install these dependencies.
 
 # Installation
 
-## 1. Configure Conan
+## 1. Install Python dependencies and setup Conan
 1. First we will create a Python virtual environment (venv) so that your work with Cura will not mess up with the rest of the system. You could skip this, but e.g. on Ubuntu 24.04 this is almost mandatory.
 ```bash
 python -m venv cura_venv
@@ -63,9 +63,13 @@ source cura_venv/bin/activate
 cura_venv\Scripts\activate.ps1
 ```
 
-3. Finally, install and setup conan inside the venv
+3. Install required Python dependencies in the venv
+```base
+pip install -r https://raw.githubusercontent.com/Ultimaker/cura-workflows/main/.github/workflows/requirements-runner.txt
+```
+
+4. Finally, setup conan
 ```bash
-pip install conan==2.7.0
 conan config install https://github.com/ultimaker/conan-config.git
 conan profile detect --force
 ```
