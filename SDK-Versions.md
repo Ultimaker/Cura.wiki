@@ -1241,7 +1241,7 @@ def unhoverFace(cls, object: Optional["SceneNode"] = None) -> None
 * `UM/Qt/qml/UM/Preferences/MachinesPage.qml`
 * `UM/Qt/qml/UM/Preferences/PreferencesDialog.qml`
 
-### Cura 5.12.x (SDK 8.12.x)
+### SDK 8.12.x (Cura 5.12.x & 5.13.x)
 
 #### Cura
 ##### Python functions added
