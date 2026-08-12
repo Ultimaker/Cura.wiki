@@ -93,6 +93,26 @@ Starting with Cura 5.12, some additional variables are also provided in the extr
 * `previous_extruder_nr`: in the extruder start/prestart GCode, contains the ID of the extruder we are switching from
 * `next_extruder_nr`: in the extruder end GCode, contains the ID of the extruder we are switching to
 
+Starting with Cura 5.14, more additional variables will be provided:
+* Variables starting with `initial_layer_bb_...` contain the 2D bounding box of the effective print on the first layer (this includes every helper; e.g. brim, skirt, prime tower, etc.)
+  - `initial_layer_bb_min_x` Has the minimum X-coordinate of the axis-aligned bounding rectangle of the first layer.
+  - `initial_layer_bb_max_x` Has the maximum X-coordinate of the axis-aligned bounding rectangle of the first layer.
+  - `initial_layer_bb_min_y` Has the minimum Y-coordinate of the axis-aligned bounding rectangle of the first layer.
+  - `initial_layer_bb_max_y` Has the maximum Y-coordinate of the axis-aligned bounding rectangle of the first layer.
+  - `initial_layer_bb_width` Has the total width of the first layer.
+  - `initial_layer_bb_height` Has the total 'height' of the first layer (not the actual height of the print or layer, just the extents in the Y-direction).
+* Variables starting with `total_bb_...` which contain the 3D bounding box of the models to be printed.
+  - `total_bb_min_x` Has the minimum X-coordinate of the total axis-aligned bounding box of the model.
+  - `total_bb_max_x` Has the maximum X-coordinate of the total axis-aligned bounding box of the model.
+  - `total_bb_min_y` Has the minimum Y-coordinate of the total axis-aligned bounding box of the model.
+  - `total_bb_max_y` Has the maximum Y-coordinate of the total axis-aligned bounding box of the model.
+  - `total_bb_min_z` Has the minimum Z-coordinate of the total axis-aligned bounding box of the model.
+  - `total_bb_max_z` Has the maximum Z-coordinate of the total axis-aligned bounding box of the model.
+  - `total_bb_width` Has the total width of the axis-aligned bounding-box of the model.
+  - `total_bb_depth` Has the total depth of the axis-aligned bounding-box of the model.
+  - `total_bb_height` Has the total height of the axis-aligned bounding-box of the model.
+* `is_extruder_used` Whether or not the extruder is used (per extruder)
+
 ### Formulas
 Starting with Cura 5.6, you can also write simple formulas to tweak the values of the setting for a specific purpose. Formulas are based on Python syntax and are widely used in printers settings definitions. For example, you can write:
 
