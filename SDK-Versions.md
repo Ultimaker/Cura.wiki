@@ -1302,6 +1302,373 @@ The property `stacksHaveErrors` is now deprecated in favor of `MachineErrorCheck
 def singleton
 ~~~
 
+### SDK 8.13.x (Cura 5.14.x)
+
+#### Cura
+##### Python files added
+* `cura/PrintSegmentAttributes.py`
+* `cura/Settings/InstanceContainerVisibilityHandler.py`
+* `cura/Settings/PerCategoryVisibilityHandler.py`
+* `cura/Settings/TabbedSettingsManager.py`
+* `cura/UI/WhatsNewSubPagesModel.py`
+* `resources/qml/Settings/CategoryHeader.qml`
+* `resources/qml/Settings/TabColumn.qml`
+* `resources/qml/Settings/TabColumnButton.qml`
+* `resources/qml/Settings/TabContentItem.qml`
+
+##### Python functions added
+* in `cura/API/Interface/Settings.py`:
+
+~~~
+def getSettingDisplayValue(self, setting_key: str, value, stack, i18n_catalog: Optional[i18nCatalog] = None) -> str
+~~~
+
+* in `cura/CuraActions.py`:
+
+~~~
+showFileLocationEnabledChanged = pyqtSignal()
+
+@pyqtProperty(bool, notify = showFileLocationEnabledChanged)
+def canShowFileLocation(self) -> bool
+
+@pyqtSlot()
+def showFileLocation(self) -> None:
+~~~
+
+* in `cura/Machines/MachineNode.py`:
+
+~~~
+@property
+def preferred_variant_name(self) -> str:
+
+@property
+def preferred_material(self) -> str:
+
+def preferredVariantName(self, position: int) -> str:
+
+def preferredMaterialName(self, position: int) -> str:
+~~~
+
+* in `cura/Scene/SliceableObjectDecorator.py`:
+
+~~~
+def setPaintedCountsDirty(self, bitrange: tuple[int, int]) -> None
+def getPaintedSupportTexels(self) -> bool
+~~~
+
+* in `cura/UI/PrintInformation.py`:
+
+~~~
+def initialExtruderNr(self) -> int
+~~~
+
+##### Python functions deprecated
+* in `cura/CuraApplication.py`:
+
+~~~
+@deprecated("This should no more be called, you should directly create a new model instead", since="5.14.0")
+@pyqtSlot(result = QObject)
+def getWelcomePagesModel(self, *args) -> "WelcomePagesModel":
+
+@deprecated("This should no more be called, you should directly create a new model instead", since="5.14.0")
+@pyqtSlot(result = QObject)
+def getAddPrinterPagesModel(self, *args) -> "AddPrinterPagesModel":
+
+@deprecated("This should no more be called, you should directly create a new model instead", since="5.14.0")
+@pyqtSlot(result = QObject)
+def getAddPrinterPagesModelWithoutCancel(self, *args) -> "AddPrinterPagesModel":
+
+@deprecated("This should no more be called, you should directly create a new model instead", since="5.14.0")
+@pyqtSlot(result = QObject)
+def getWhatsNewPagesModel(self, *args) -> "WhatsNewPagesModel":
+~~~
+
+* in `cura/Scene/SliceableObjectDecorator.py`:
+
+~~~
+@deprecated("Replaced by 'setPaintedCountsDirty', since that now also counts the painted 'support' texels.", since="5.14.0")
+def setPaintedExtrudersCountDirty(self) -> None:
+~~~
+
+* in `cura/Settings/ExtruderManager.py`:
+
+~~~
+@deprecated("This method is deprecated because it does not always return the actual initial extruder, use PrintInformation.initialExtruderNr", since="5.14.0")
+def getInitialExtruderNr(self) -> int
+~~~
+
+* in `cura/UI/AddPrinterPagesModel.py`:
+
+~~~
+@deprecated_argument(1, "cancellable", "Argument 'cancellable' is unused and will be removed. It was actually effectless already since many versions.", since="5.14.0")
+def initialize(self, cancellable: bool = True) -> None
+~~~
+
+* in `cura/UI/WelcomePagesModel.py`:
+
+~~~
+@deprecated_argument(1, "application", "It is unused and will be removed", since="5.14.0")
+def __init__(self, application: "CuraApplication" = None, parent: Optional["QObject"] = None) -> None
+
+@deprecated("This should no more be called, you should create a new model for each view instead", since = "5.14.0")
+@pyqtSlot()
+def resetState(self) -> None
+~~~
+
+* in `cura/UI/WhatsNewPagesModel.py`:
+
+~~~
+@deprecated("Argument 'application' is unused and will be removed", since="5.14.0")
+def __init__(self, application: "CuraApplication" = None, parent: Optional["QObject"] = None) -> None
+~~~
+
+##### Python functions changed
+* in `cura/LayerPolygon.py`:
+
+~~~
+-def __init__(self, extruder: int, line_types: numpy.ndarray, data: numpy.ndarray,
+-             line_widths: numpy.ndarray, line_thicknesses: numpy.ndarray, line_feedrates: numpy.ndarray) -> None:
++def __init__(self, extruder: int, line_types: numpy.ndarray, data: numpy.ndarray,
++             line_widths: numpy.ndarray, line_thicknesses: numpy.ndarray, line_feedrates: numpy.ndarray,
++             print_attributes: List["PrintSegmentAttributes"]) -> None:
+
+-def getColorMap(cls) -> numpy.ndarray:
++def getColorMap(cls) -> List[List[Tuple[float, float, float, float]]]:
+~~~
+
+* in `cura/Machines/VariantNode.py`:
+
+~~~
+-def preferredMaterial(self, approximate_diameter: int) -> MaterialNode
++def preferredMaterial(self, approximate_diameter: int, preferred_material: Optional[str] = None) -> MaterialNode
+~~~
+
+##### ⚠️ Python functions removed
+* in `cura/UI/WhatsNewPagesModel.py`:
+
+~~~
+@pyqtProperty(int, constant = True)
+def subpageCount(self) -> int:
+
+@pyqtSlot(int, result = str)
+def getSubpageImageSource(self, page: int) -> str:
+
+@pyqtSlot(int, result = str)
+def getSubpageText(self, page: int) -> str:
+~~~
+
+Those property and methods don't make sense here anymore. The sub-pages logic has been externalized to the `WhatsNewSubPagesModel` class, where they can be found.
+
+##### Qml files changed
+* in `resources/qml/Actions.qml`, added the following properties:
+
+~~~
+property alias saveUCP
+property alias exportAll
+property alias exportSelection
+
+property alias showFileLocation
+ 
+property list<Action> extraOpenFileActions
+property bool hasExtraOpenFileActions
+ 
+property list<Action> saveWorkspaceActions
+property bool hasExtraSaveWorkspaceActions
+ 
+property list<Action> setExtruderActions
+
+Action { id: saveUCPAction }
+Action { id: exportAllAction }
+Action { id: exportSelectionAction }
+Action { id: showFileLocationAction }
+~~~
+
+The logic behind this change is that all actions presented by menus should be declared in Cura.Actions, so that their shortcut work globally, on all platforms, and they can be presented by various menus or contextual menus.
+
+* in `resources/qml/Cura.qml`, added the following elements:
+
+~~~
+Component { id: welcomeDialogComponent }
+Component { id: whatsNewModalComponent }
+Component { id: addPrinterModalModalComponent }
+Component { id: exitConfirmationDialogComponent }
+Component { id: openDialogComponent }
+Component { id: saveWorkspaceDialogComponent }
+Component { id: packageInstallDialogComponent }
+Component { id: infoMultipleFilesWithGcodeDialogComponent }
+Component { id: askOpenAsProjectOrModelsDialogComponent }
+
+Instantiator { model: CuraApplication.getFileProviderModel() }
+Instantiator { model: UM.ProjectOutputDevicesModel {} }
+Instantiator { model: CuraApplication.getExtrudersModel() }
+~~~
+
+The associated dialogs live now in the components. The idea is that all the dialogs are now loaded when required and destroyed after use, which saves resources and improves the application loading time (slightly).
+
+The instantiators are there to handle the global actions linked to dynamic models, so that they work properly on all platforms.
+
+* ⚠️ in `resources/qml/Dialogs/OpenFilesIncludingProjectsDialog.qml`, removed the following methods:
+
+~~~
+function loadProjectFile(projectFile)
+function loadModelFiles(fileUrls)
+~~~
+
+Those are now handled by the global actions
+
+* in `resources/qml/Menus/ContextMenu.qml`, added the following elements:
+
+~~~
+Cura.MenuItem { action: Cura.Actions.showFileLocation; }
+
+Component {id: multiplyDialogComponent }
+~~~
+
+* ⚠️ in `resources/qml/Menus/FileMenu.qml`, remove the following propertty:
+
+~~~
+property var fileProviderModel
+~~~
+
+* ⚠️ removed `resources/qml/Menus/MaterialBrandSubMenu.qml`
+
+* ⚠️ major rework of `resources/qml/Settings/SettingView.qml`
+
+#### Uranium
+##### Python functions added
+* in `UM/Decorators.py`:
+
+~~~
+def deprecated_argument(argument_index: int, argument_name: str, message, since = "Unknown")
+~~~
+
+* in `UM/FileProvider.py`:
+
+~~~
+def setShortcut(self, shortcut: str)
+ 
+@pyqtProperty(str, fset=setShortcut, constant=True)
+def shortcut(self) -> str
+ 
+def setMenuItemDisplayText(self, text: str)
+ 
+@pyqtProperty(str, fset=setMenuItemDisplayText, constant=True)
+def menuItemDisplayText(self) -> str
+ 
+@pyqtProperty(str, fset=setMenuItemDisplayText, constant=True)
+def menu_item_display_text(self) -> str
+ 
+def setEnabled(self, enabled: bool)
+ 
+@pyqtProperty(bool, fset=setEnabled, notify=enabledChanged)
+def enabled(self) -> bool
+
+@pyqtSlot()
+def runSlot(self) -> None
+~~~
+
+* in `UM/OutputDevice/OutputDeviceManager.py`:
+
+~~~
+projectOutputDeviceAdded = Signal()
+projectOutputDeviceRemoved = Signal()
+~~~
+
+* in `UM/OutputDevice/ProjectOutputDevice.py`:
+
+~~~
+def setEnabled(self, enabled: bool) -> None
+@pyqtProperty(bool, fset=setEnabled, notify=enabledChanged)
+def enabled(self) -> bool
+
+@pyqtProperty(str, constant=True)
+def id(self) -> str
+ 
+def setMenuEntryText(self, menu_entry_text: str) -> None
+@pyqtProperty(str, fset=setMenuEntryText, constant=True)
+def menu_entry_text(self)
+@pyqtProperty(str, fset=setMenuEntryText, constant=True)
+def menuEntryText(self)
+
+def setShortcut(self, shortcut: str) -> None
+@pyqtProperty(str, fset=setShortcut, constant=True)
+def shortcut(self) -> str
+
+@pyqtProperty(str, constant=True)
+def iconName(self) -> str
+~~~
+
+* in `UM/Settings/Models/SettingVisibilityHandler.py`:
+
+~~~
+@pyqtSlot(str, result = bool)
+def getSettingVisible(self, key: str) -> bool
+
+@pyqtSlot(str, bool)
+def setSettingVisible(self, key: str, visible: bool) -> None
+~~~
+
+##### Python functions changed
+* in `UM/Controller.py`:
+
+The event propagation order has changed from `selection tool => active tool => camera tool` to `active tool => selection tool => camera tool`. As a notable effect, all the model manipulation tools now can handle non-selected models. To restore the previous behavior, the tool needs to explicitly ignore non-selected objects in their `event` method:
+
+~~~
+node = self.getController().getScene().findObject(id)
+if node and not Selection.isSelected(node):
+    return False
+~~~
+
+* in `UM/Qt/QtApplication.py`:
+
+~~~
+-def createQmlSubWindow(self, qml_file_path: str, context_properties: Dict[str, "QObject"] = None) -> Optional["QQuickWindow"]
++def createQmlSubWindow(self, qml_file_path: str, context_properties: Dict[str, "QObject"] = None, initial_properties: Dict[str, "QObject"] = {}) -> Optional["QQuickWindow"]
+
+-def createQmlComponent(self, qml_file_path: str, context_properties: Dict[str, "QObject"] = None) -> Optional["QObject"]
++def createQmlComponent(self, qml_file_path: str, context_properties: Dict[str, "QObject"] = None, initial_properties: Dict[str, "QObject"] = {}) -> Optional["QObject"]
+~~~
+
+##### ⚠️ Python functions removed
+* in `UM/Qt/Bindings/FileProviderModel.py`:
+
+~~~
+-def initialize(self, file_provider_enabled_call_function: Optional[Callable]) -> None
++def initialize(self) -> None
+
+-def update(self) -> None
+
+-@pyqtSlot(str)
+-def trigger(self, file_provider_name) -> None:
+~~~
+
+Globally, the `FileProviderModel` has changed its behavior as a model: instead of providing the properties of each file provider individually, it now provides the `FileProvider` objects directly, which have dynamic properties that can be linked to QML properties. The overall process is then much simpler.
+
+* in `UM/Qt/Bindings/ProjectOutputDevicesModel.py`:
+
+~~~
+-projectOutputDevicesChanged = pyqtSignal()
+~~~
+
+Globally, the `ProjectOutputDevicesModel` has changed its behavior as a model: instead of providing the properties of each output device individually, it now provides the `OutputDevice` objects directly, which have dynamic properties that can be linked to QML properties. The overall process is then much simpler.
+
+##### Qml files changed
+* in `UM/Qt/qml/UM/Dialog.qml`:
+
+~~~
++function centerOnParent()
+~~~
+
+This function was added because dialogs tend to not center automatically with the update to Qt 6.10 on Linux platforms. Although it is called automatically at proper times, it may be useful to call it manually in some cases.
+
+* ⚠️ in `UM/Qt/qml/UM/MenuItem.qml`:
+
+~~~
+-property alias shortcut
+~~~
+
+The `shortcut` property is no more available on menu items. Only menu items that are linked to an `Action` have the shortcut of this action. This change was necessary because menu-item-wide shortcuts could not work reliably on all platforms.
+
 
 
 ## Feature requests
