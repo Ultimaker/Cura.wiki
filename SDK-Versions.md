@@ -1366,19 +1366,19 @@ def initialExtruderNr(self) -> int
 * in `cura/CuraApplication.py`:
 
 ~~~
-@deprecated("This should no more be called, you should directly create a new model instead", since="5.14.0")
+@deprecated("This shouldn't be called anymore, you should directly create a new model instead", since="5.14.0")
 @pyqtSlot(result = QObject)
 def getWelcomePagesModel(self, *args) -> "WelcomePagesModel":
 
-@deprecated("This should no more be called, you should directly create a new model instead", since="5.14.0")
+@deprecated("This shouldn't be called anymore, you should directly create a new model instead", since="5.14.0")
 @pyqtSlot(result = QObject)
 def getAddPrinterPagesModel(self, *args) -> "AddPrinterPagesModel":
 
-@deprecated("This should no more be called, you should directly create a new model instead", since="5.14.0")
+@deprecated("This shouldn't be called anymore, you should directly create a new model instead", since="5.14.0")
 @pyqtSlot(result = QObject)
 def getAddPrinterPagesModelWithoutCancel(self, *args) -> "AddPrinterPagesModel":
 
-@deprecated("This should no more be called, you should directly create a new model instead", since="5.14.0")
+@deprecated("This shouldn't be called anymore, you should directly create a new model instead", since="5.14.0")
 @pyqtSlot(result = QObject)
 def getWhatsNewPagesModel(self, *args) -> "WhatsNewPagesModel":
 ~~~
@@ -1410,7 +1410,7 @@ def initialize(self, cancellable: bool = True) -> None
 @deprecated_argument(1, "application", "It is unused and will be removed", since="5.14.0")
 def __init__(self, application: "CuraApplication" = None, parent: Optional["QObject"] = None) -> None
 
-@deprecated("This should no more be called, you should create a new model for each view instead", since = "5.14.0")
+@deprecated("This shouldn't be called anymore, you should create a new model for each view instead", since = "5.14.0")
 @pyqtSlot()
 def resetState(self) -> None
 ~~~
